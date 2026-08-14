@@ -1,0 +1,36 @@
+# El vecindario tipado de un tema: exactamente lo que un agente debería leer
+# antes de responder sobre él.
+#
+# Ésta es LA consulta que justifica la ontología. En el bundle markdown, un
+# agente tiene que abrir la página, leer los encabezados de sección e inferir
+# qué significa cada enlace. Aquí la relación viene tipada, en ambos sentidos,
+# y con una sola consulta.
+#
+# Cambia el filtro por el tema que te interese.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?direccion ?relacion ?vecino ?definicion
+WHERE {
+    ?pagina okf:conceptId "concepts/retrieval-augmented-generation" ;
+            <http://xmlns.com/foaf/0.1/primaryTopic> ?tema .
+
+    {
+        ?tema ?p ?vecinoTema .
+        BIND("saliente" AS ?direccion)
+    } UNION {
+        ?vecinoTema ?p ?tema .
+        BIND("entrante" AS ?direccion)
+    }
+
+    ?p rdfs:subPropertyOf* kbw:topicallyRelatedTo .
+    FILTER (?p != kbw:topicallyRelatedTo)
+    ?p rdfs:label ?relacion .
+
+    ?vecinoTema skos:prefLabel ?vecino .
+    OPTIONAL { ?vecinoTema skos:definition ?definicion }
+}
+ORDER BY ?direccion ?relacion

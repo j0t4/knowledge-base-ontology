@@ -1,0 +1,30 @@
+# ¿Qué puedo creerme, y por qué?
+#
+# El nivel de confianza no se almacena como juicio: se deriva de quién verificó
+# qué y cuándo. Esta consulta lo reconstruye y muestra la evidencia al lado del
+# veredicto, que es lo que un consumidor necesita para decidir si mostrar algo.
+#
+# En markdown esto es un grep por `verified:` y leer a ojo. Aquí es una tabla
+# ordenada por confianza descendente.
+
+PREFIX okf:     <https://w3id.org/okf/ns#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pagina ?nivel (GROUP_CONCAT(DISTINCT ?actor; separator=", ") AS ?verificadores) (MAX(?fecha) AS ?ultima)
+WHERE {
+    ?doc a/rdfs:subClassOf* okf:ConceptDocument ;
+         okf:conceptId ?pagina ;
+         okf:trustTier ?tier .
+    BIND(REPLACE(STR(?tier), "^.*#", "") AS ?nivel)
+    OPTIONAL {
+        ?doc okf:wasVerifiedBy ?v .
+        ?v prov:wasAssociatedWith/okf:actorString ?quien .
+        OPTIONAL { ?v prov:endedAtTime ?cuando }
+    }
+    BIND(COALESCE(?quien, "-") AS ?actor)
+    BIND(COALESCE(STR(?cuando), "") AS ?fecha)
+}
+GROUP BY ?pagina ?nivel
+ORDER BY DESC(?nivel) ?pagina

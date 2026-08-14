@@ -1,0 +1,170 @@
+@prefix kbr:     <https://w3id.org/kbw/profile/research#> .
+@prefix kbw:     <https://w3id.org/kbw/ns#> .
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <https://schema.org/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#  Perfil de dominio de EJEMPLO: literatura de investigación
+#
+#  Demuestra las cinco maneras de especializar la ontología sin tocar
+#  ni kbw-core.ttl ni una línea del lifter. Un fichero como este, más
+#  su bundle de .md, es todo lo que hace falta para llevar el patrón a
+#  un dominio nuevo (tu biblioteca, tus reuniones, tus proveedores...).
+#
+#    1. tipos de página nuevos ........ okf:typeName
+#    2. clases de tema nuevas ......... kbw:topicClass / kbw:subtypeName
+#    3. aristas tipadas nuevas ........ kbw:sectionHeading
+#    4. campos de frontmatter nuevos .. kbw:frontmatterKey
+#    5. alias de dominio .............. anotar una propiedad genérica
+#
+#  El perfil es DESCARTABLE: quítalo y el bundle sigue siendo un bundle
+#  OKF válido, solo que con menos detalle semántico.
+#################################################################
+
+<https://w3id.org/kbw/profile/research>
+    a                             owl:Ontology ;
+    dcterms:title                 "Perfil KBW — literatura de investigación"@es ;
+    dcterms:description           "Perfil de ejemplo que especializa la capa KBW para una wiki construida a partir de papers: métodos, conjuntos de datos, benchmarks, investigadores y laboratorios."@es ;
+    vann:preferredNamespacePrefix "kbr" ;
+    vann:preferredNamespaceUri    "https://w3id.org/kbw/profile/research#" ;
+    owl:versionInfo               "1.0.0" ;
+    owl:imports                   <https://w3id.org/kbw/ns> .
+
+#################################################################
+#  1 y 2. Tipos de página y clases de tema
+#################################################################
+
+kbr:PaperPage a owl:Class ;
+    rdfs:label      "Página de paper"@es ;
+    rdfs:comment    "Resumen sintetizado de un artículo científico. Es una página de fuente OKF con metadatos bibliográficos."@es ;
+    rdfs:subClassOf kbw:SourcePage ;
+    okf:typeName    "paper" ;
+    kbw:topicClass  kbr:Paper .
+
+kbr:Paper a owl:Class ;
+    rdfs:label      "Artículo científico"@es ;
+    rdfs:subClassOf kbw:SourceWork , schema:ScholarlyArticle .
+
+kbr:MethodPage a owl:Class ;
+    rdfs:label      "Página de método"@es ;
+    rdfs:subClassOf kbw:ConceptPage ;
+    okf:typeName    "method" ;
+    kbw:topicClass  kbr:Method .
+
+kbr:Method a owl:Class ;
+    rdfs:label      "Método"@es ;
+    rdfs:comment    "Técnica, arquitectura o procedimiento que un paper propone o emplea."@es ;
+    rdfs:subClassOf kbw:Idea .
+
+kbr:Dataset a owl:Class ;
+    rdfs:label      "Conjunto de datos"@es ;
+    rdfs:subClassOf kbw:Entity , schema:Dataset ;
+    kbw:subtypeName "dataset" .
+
+kbr:Benchmark a owl:Class ;
+    rdfs:label      "Banco de pruebas"@es ;
+    rdfs:comment    "Tarea de evaluación estandarizada con la que se comparan métodos."@es ;
+    rdfs:subClassOf kbw:Entity ;
+    kbw:subtypeName "benchmark" .
+
+kbr:Researcher a owl:Class ;
+    rdfs:label      "Investigador"@es ;
+    rdfs:subClassOf kbw:Person ;
+    kbw:subtypeName "researcher" .
+
+kbr:Lab a owl:Class ;
+    rdfs:label      "Laboratorio"@es ;
+    rdfs:subClassOf kbw:Organization ;
+    kbw:subtypeName "lab" .
+
+#################################################################
+#  3. Aristas tipadas propias del dominio
+#
+#  Cada una hereda de kbw:topicallyRelatedTo, así que las consultas
+#  genéricas sobre el grafo de la wiki siguen viéndolas.
+#################################################################
+
+kbr:evaluatedOn a owl:ObjectProperty ;
+    rdfs:label   "evaluado en"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Method ; rdfs:range kbr:Benchmark ;
+    owl:inverseOf kbr:evaluates ;
+    kbw:sectionHeading "Evaluated on" ;
+    kbw:sectionHeading "Evaluado en" .
+
+kbr:evaluates a owl:ObjectProperty ;
+    rdfs:label   "evalúa"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Benchmark ; rdfs:range kbr:Method ;
+    kbw:sectionHeading "Evaluates" ;
+    kbw:sectionHeading "Evalúa" .
+
+kbr:trainedOn a owl:ObjectProperty ;
+    rdfs:label   "entrenado con"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Method ; rdfs:range kbr:Dataset ;
+    kbw:sectionHeading "Trained on" ;
+    kbw:sectionHeading "Entrenado con" .
+
+kbr:outperforms a owl:ObjectProperty ;
+    rdfs:label   "supera a"@es ;
+    rdfs:comment "Afirmación de superioridad empírica de un método sobre otro. Es exactamente el tipo de arista que conviene poder contrastar: una wiki sana marca como contradicción dos papers que se superan mutuamente en el mismo benchmark."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Method ; rdfs:range kbr:Method ;
+    kbw:sectionHeading "Outperforms" ;
+    kbw:sectionHeading "Supera a" .
+
+kbr:authoredBy a owl:ObjectProperty ;
+    rdfs:label   "escrito por"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Paper ; rdfs:range kbr:Researcher ;
+    rdfs:subPropertyOf dcterms:creator ;
+    kbw:sectionHeading "Authors" ;
+    kbw:sectionHeading "Autores" .
+
+kbr:affiliatedWith a owl:ObjectProperty ;
+    rdfs:label   "afiliado a"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbr:Researcher ; rdfs:range kbr:Lab ;
+    kbw:sectionHeading "Affiliation" ;
+    kbw:sectionHeading "Afiliación" .
+
+#################################################################
+#  4. Campos de frontmatter propios del dominio
+#################################################################
+
+kbr:doi a owl:DatatypeProperty ;
+    rdfs:label   "DOI"@es ;
+    rdfs:domain  kbr:Paper ; rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    kbw:frontmatterKey "doi" .
+
+kbr:venue a owl:DatatypeProperty ;
+    rdfs:label   "publicado en"@es ;
+    rdfs:comment "Congreso, revista o repositorio de preprints."@es ;
+    rdfs:domain  kbr:Paper ; rdfs:range xsd:string ;
+    kbw:frontmatterKey "venue" .
+
+kbr:citationCount a owl:DatatypeProperty ;
+    rdfs:label   "número de citas"@es ;
+    rdfs:comment "Señal de adopción del dominio, análoga al okf:usageCount de OKF: comparable por orden de magnitud, jamás como puntuación de calidad."@es ;
+    rdfs:domain  kbr:Paper ; rdfs:range xsd:integer ;
+    kbw:frontmatterKey "citations" .
+
+#################################################################
+#  5. Alias de dominio sobre propiedades genéricas
+#
+#  No hace falta una propiedad nueva para que el bundle escriba
+#  `papers:` en vez de `source_pages:`: basta anotar la propiedad
+#  genérica con la clave que este dominio prefiere. Las consultas
+#  siguen funcionando contra kbw:citesSource.
+#################################################################
+
+kbw:citesSource kbw:frontmatterKey "papers" .
+
+kbw:extent kbw:frontmatterKey "pages" .

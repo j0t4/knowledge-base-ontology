@@ -1,0 +1,29 @@
+# La pasada de salud, como una sola consulta.
+#
+# Es el «lint» semántico del patrón: páginas huérfanas, poco enlazadas, sin
+# fuentes o rancias. Los shapes SHACL dan lo mismo con mensajes; esta consulta
+# lo da como tabla, que es lo que quieres cuando lo estás mirando tú y no una
+# tubería de integración continua.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+
+SELECT ?pagina ?salientes ?entrantes ?fuentes ?estado ?rancia
+WHERE {
+    ?doc a/rdfs:subClassOf* kbw:Page ; okf:conceptId ?pagina .
+
+    { SELECT ?doc (COUNT(DISTINCT ?o) AS ?salientes) WHERE {
+        ?doc a/rdfs:subClassOf* kbw:Page . OPTIONAL { ?doc okf:linksTo ?o } } GROUP BY ?doc }
+    { SELECT ?doc (COUNT(DISTINCT ?i) AS ?entrantes) WHERE {
+        ?doc a/rdfs:subClassOf* kbw:Page . OPTIONAL { ?i okf:linksTo ?doc . FILTER NOT EXISTS { ?i a okf:IndexDocument } } } GROUP BY ?doc }
+    { SELECT ?doc (COUNT(DISTINCT ?s) AS ?fuentes) WHERE {
+        ?doc a/rdfs:subClassOf* kbw:Page . OPTIONAL { ?doc kbw:citesSource ?s } } GROUP BY ?doc }
+
+    OPTIONAL { ?doc okf:status ?st BIND(REPLACE(STR(?st), "^.*#", "") AS ?estado) }
+    OPTIONAL {
+        ?doc okf:staleAfter ?fecha .
+        BIND(IF(STR(?fecha) <= SUBSTR(STR(NOW()), 1, 10), "sí", "no") AS ?rancia)
+    }
+}
+ORDER BY ?entrantes ?salientes

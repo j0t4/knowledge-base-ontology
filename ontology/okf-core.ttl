@@ -1,0 +1,551 @@
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#  Open Knowledge Format — capa de formato (OKF core)
+#
+#  Formaliza el ARTEFACTO: bundle, documentos, frontmatter,
+#  procedencia, confianza, ciclo de vida y atestación, tal y como
+#  los define OKF v0.2. No dice nada sobre el CONTENIDO del
+#  conocimiento; de eso se ocupa la capa kbw (kbw-core.ttl).
+#
+#  Regla de oro: los .md son la fuente de verdad. Este grafo es una
+#  proyección regenerable — no se edita a mano.
+#################################################################
+
+<https://w3id.org/okf/ns>
+    a                            owl:Ontology ;
+    dcterms:title                "Open Knowledge Format — ontología de formato"@es ;
+    dcterms:description          """Vocabulario RDF/OWL para bundles OKF v0.2: árboles de ficheros markdown
+con frontmatter YAML que representan conocimiento curado por humanos y agentes.
+Modela la estructura del bundle y las familias de frontmatter (provenance, trust,
+lifecycle, attestation), alineado con PROV-O, DCTERMS, DCAT, SKOS y FOAF."""@es ;
+    vann:preferredNamespacePrefix "okf" ;
+    vann:preferredNamespaceUri   "https://w3id.org/okf/ns#" ;
+    owl:versionInfo              "0.2.0" ;
+    rdfs:seeAlso                 <https://www.w3.org/TR/prov-o/> .
+
+#################################################################
+#  1. Estructura del bundle
+#################################################################
+
+okf:Directory a owl:Class ;
+    rdfs:label       "Directorio"@es ;
+    rdfs:comment     "Un directorio dentro de un bundle. Puede contener documentos y otros directorios, y puede llevar su propio index.md y log.md."@es ;
+    rdfs:subClassOf  dcat:Catalog .
+
+okf:Bundle a owl:Class ;
+    rdfs:label       "Bundle de conocimiento"@es ;
+    rdfs:comment     "Colección autocontenida y jerárquica de documentos de conocimiento; la unidad de distribución. Es el directorio raíz del árbol."@es ;
+    rdfs:subClassOf  okf:Directory , prov:Collection .
+
+okf:Document a owl:Class ;
+    rdfs:label       "Documento"@es ;
+    rdfs:comment     "Cualquier fichero markdown del bundle. Es un prov:Entity: se genera, se verifica, se deriva de fuentes y tiene versiones."@es ;
+    rdfs:subClassOf  foaf:Document , prov:Entity .
+
+okf:ConceptDocument a owl:Class ;
+    rdfs:label       "Documento de concepto"@es ;
+    rdfs:comment     """Un documento no reservado: una unidad de conocimiento con frontmatter YAML cuyo
+único campo obligatorio es `type`. Puede describir un activo tangible, una idea
+abstracta o cualquier cosa entre medias."""@es ;
+    rdfs:subClassOf  okf:Document ;
+    rdfs:subClassOf  [ a owl:Restriction ;
+                       owl:onProperty     okf:frontmatterType ;
+                       owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+okf:ReservedDocument a owl:Class ;
+    rdfs:label       "Documento reservado"@es ;
+    rdfs:comment     "Documento con nombre de fichero reservado (index.md, log.md). No es un documento de concepto y no lleva frontmatter, salvo el index.md raíz, que puede declarar okf_version."@es ;
+    rdfs:subClassOf  okf:Document ;
+    owl:disjointWith okf:ConceptDocument .
+
+okf:IndexDocument a owl:Class ;
+    rdfs:label       "Índice (index.md)"@es ;
+    rdfs:comment     "Listado del contenido de un directorio, para divulgación progresiva: permite ver qué hay disponible antes de abrir cada documento."@es ;
+    rdfs:subClassOf  okf:ReservedDocument .
+
+okf:LogDocument a owl:Class ;
+    rdfs:label       "Registro (log.md)"@es ;
+    rdfs:comment     "Historial cronológico de cambios de un ámbito del bundle, en entradas agrupadas por fecha, de más reciente a más antigua."@es ;
+    rdfs:subClassOf  okf:ReservedDocument .
+
+okf:LogEntry a owl:Class ;
+    rdfs:label       "Entrada de registro"@es ;
+    rdfs:comment     "Una entrada fechada dentro de un log.md."@es .
+
+# --- propiedades estructurales ---
+
+okf:hasDocument a owl:ObjectProperty ;
+    rdfs:label   "contiene documento"@es ;
+    rdfs:comment "Relaciona un bundle con cualquier documento de su árbol, a cualquier profundidad."@es ;
+    rdfs:domain  okf:Bundle ;
+    rdfs:range   okf:Document ;
+    rdfs:subPropertyOf prov:hadMember ;
+    owl:inverseOf okf:inBundle .
+
+okf:inBundle a owl:ObjectProperty ;
+    rdfs:label   "pertenece al bundle"@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   okf:Bundle .
+
+okf:inDirectory a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label   "está en el directorio"@es ;
+    rdfs:comment "El directorio inmediato que contiene el documento. Junto con okf:hasSubdirectory reconstruye la jerarquía implícita padre/hijo del bundle."@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   okf:Directory .
+
+okf:hasSubdirectory a owl:ObjectProperty ;
+    rdfs:label   "tiene subdirectorio"@es ;
+    rdfs:domain  okf:Directory ;
+    rdfs:range   okf:Directory .
+
+okf:indexes a owl:ObjectProperty ;
+    rdfs:label   "indexa"@es ;
+    rdfs:comment "Un index.md lista este documento. La cobertura de índice es una propiedad de calidad del bundle, comprobable con SHACL."@es ;
+    rdfs:domain  okf:IndexDocument ;
+    rdfs:range   okf:Document .
+
+okf:hasLogEntry a owl:ObjectProperty ;
+    rdfs:label   "tiene entrada"@es ;
+    rdfs:domain  okf:LogDocument ;
+    rdfs:range   okf:LogEntry .
+
+okf:mentions a owl:ObjectProperty ;
+    rdfs:label   "menciona"@es ;
+    rdfs:comment "Documento del bundle enlazado desde una entrada de registro."@es ;
+    rdfs:domain  okf:LogEntry ;
+    rdfs:range   okf:Document .
+
+okf:entryKind a owl:DatatypeProperty ;
+    rdfs:label   "tipo de entrada"@es ;
+    rdfs:comment "La palabra en negrita que abre una entrada de log por convención: Update, Creation, Deprecation…"@es ;
+    rdfs:domain  okf:LogEntry ;
+    rdfs:range   xsd:string .
+
+# --- identidad y metadatos de fichero ---
+
+okf:conceptId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "identificador de concepto"@es ;
+    rdfs:comment "La ruta del fichero dentro del bundle sin el sufijo .md. La ruta ES la identidad: los ficheros no se renombran a la ligera."@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   xsd:string .
+
+okf:filePath a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "ruta del fichero"@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   xsd:string .
+
+okf:okfVersion a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "versión de OKF"@es ;
+    rdfs:comment "Versión del formato a la que apunta el bundle, declarada en el frontmatter del index.md raíz."@es ;
+    rdfs:domain  okf:Bundle ;
+    rdfs:range   xsd:string .
+
+okf:frontmatterType a owl:DatatypeProperty ;
+    rdfs:label   "type del frontmatter"@es ;
+    rdfs:comment """El valor literal del campo `type`, único campo obligatorio de OKF. Se conserva
+siempre tal cual, además de traducirse a un rdf:type cuando un perfil de dominio
+declara la clase correspondiente mediante okf:typeName. Los valores no están
+registrados centralmente: los consumidores toleran tipos desconocidos."""@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   xsd:string .
+
+okf:typeName a owl:DatatypeProperty ;
+    rdfs:label   "nombre de tipo mapeado"@es ;
+    rdfs:comment """Gancho de extensibilidad: declarado SOBRE UNA CLASE (no sobre una instancia),
+asocia un valor de `type` del frontmatter con la clase OWL que lo representa.
+El lifter carga las ontologías, construye el mapa valor→clase y tipa los
+documentos en consecuencia. Así un perfil de dominio se enchufa sin tocar el código."""@es ;
+    rdfs:domain  owl:Class ;
+    rdfs:range   xsd:string .
+
+okf:describes a owl:ObjectProperty ;
+    rdfs:label   "describe el recurso"@es ;
+    rdfs:comment "El campo `resource`: URI que identifica unívocamente el activo subyacente que el documento describe. Ausente en conceptos que describen ideas abstractas."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:subPropertyOf foaf:primaryTopic .
+
+okf:hasTag a owl:ObjectProperty ;
+    rdfs:label   "etiqueta"@es ;
+    rdfs:comment "Una entrada de `tags`, materializada como skos:Concept dentro del esquema de etiquetas del bundle. El literal se conserva además en dcat:keyword."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   skos:Concept ;
+    rdfs:subPropertyOf dcterms:subject .
+
+okf:linksTo a owl:ObjectProperty ;
+    rdfs:label   "enlaza a"@es ;
+    rdfs:comment """Un enlace markdown ordinario de un documento a otro. En OKF el enlace es una
+arista dirigida SIN TIPAR: afirma que hay una relación, no cuál. La capa kbw
+recupera el tipo a partir del encabezado de sección bajo el que vive el enlace."""@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   okf:Document .
+
+okf:unresolvedLinkTarget a owl:DatatypeProperty ;
+    rdfs:label   "enlace sin resolver"@es ;
+    rdfs:comment "Destino de un enlace relativo que no existe en el bundle. No es un error de formato: puede representar conocimiento aún no escrito. Se conserva como literal para poder auditarlo."@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   xsd:string .
+
+# --- claves de frontmatter no reconocidas ---
+#  «Los productores PUEDEN incluir claves adicionales; los consumidores
+#  DEBERÍAN preservarlas al ir y volver y NO DEBEN rechazar documentos con
+#  campos no reconocidos.» Se reifican para no inventar predicados ni
+#  perder información.
+
+okf:ExtraField a owl:Class ;
+    rdfs:label   "Campo adicional"@es ;
+    rdfs:comment "Par clave/valor del frontmatter que ninguna capa cargada sabe interpretar."@es .
+
+okf:extraField a owl:ObjectProperty ;
+    rdfs:domain okf:Document ; rdfs:range okf:ExtraField ;
+    rdfs:label "campo adicional"@es .
+
+okf:fieldName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:ExtraField ; rdfs:range xsd:string ; rdfs:label "clave"@es .
+
+okf:fieldValue a owl:DatatypeProperty ;
+    rdfs:domain okf:ExtraField ; rdfs:label "valor"@es ;
+    rdfs:comment "Valor serializado tal cual. Varios valores para una lista."@es .
+
+#################################################################
+#  2. Actores
+#################################################################
+
+okf:Actor a owl:Class ;
+    rdfs:label       "Actor"@es ;
+    rdfs:comment     "Quien o qué realizó una acción, según la convención OKF: `<productor>/<versión>` para agentes, `human:<id>` para personas, `process:<id>` para procesos automáticos."@es ;
+    rdfs:subClassOf  prov:Agent .
+
+okf:actorString a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "cadena del actor"@es ;
+    rdfs:comment "La forma literal del actor tal como aparece en el frontmatter, conservada para round-trip exacto."@es ;
+    rdfs:domain  okf:Actor ;
+    rdfs:range   xsd:string .
+
+okf:HumanActor a owl:Class ;
+    rdfs:label       "Actor humano"@es ;
+    rdfs:comment     "Actor con prefijo `human:`. Es el discriminante de la confianza: solo un actor humano eleva un documento al nivel revisado-por-humano."@es ;
+    rdfs:subClassOf  okf:Actor , prov:Person , foaf:Person .
+
+okf:SoftwareActor a owl:Class ;
+    rdfs:label       "Agente software"@es ;
+    rdfs:comment     "Actor en forma `<productor>/<versión>`, típicamente un agente LLM."@es ;
+    rdfs:subClassOf  okf:Actor , prov:SoftwareAgent .
+
+okf:ProcessActor a owl:Class ;
+    rdfs:label       "Proceso automático"@es ;
+    rdfs:comment     "Actor con prefijo `process:`, un proceso automatizado no interactivo."@es ;
+    rdfs:subClassOf  okf:Actor , prov:SoftwareAgent .
+
+okf:TeamActor a owl:Class ;
+    rdfs:label       "Equipo u organización"@es ;
+    rdfs:comment     "Actor con prefijo `team:` o `org:`, usado sobre todo como autoría de fuentes."@es ;
+    rdfs:subClassOf  okf:Actor , prov:Organization , foaf:Group .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( okf:HumanActor okf:SoftwareActor okf:ProcessActor okf:TeamActor ) .
+
+#################################################################
+#  3. Procedencia (familia `sources`)
+#################################################################
+
+okf:Source a owl:Class ;
+    rdfs:label       "Fuente"@es ;
+    rdfs:comment     "Material del que deriva un documento, externo o interno al bundle."@es ;
+    rdfs:subClassOf  prov:Entity .
+
+okf:ScopeDescriptor a owl:Class ;
+    rdfs:label       "Descriptor de ámbito"@es ;
+    rdfs:comment     """Fuente que NO es un artefacto seguible sino una población o ámbito
+(p. ej. «todas las consultas del proyecto X»). Se distingue de una fuente
+dereferenciable porque un consumidor no puede abrirla: solo puede razonar sobre ella."""@es ;
+    rdfs:subClassOf  okf:Source .
+
+okf:SourceReference a owl:Class ;
+    rdfs:label       "Referencia a fuente"@es ;
+    rdfs:comment     """Una entrada de `sources`. Es la ARISTA de derivación reificada, no la fuente:
+lleva las señales que solo tienen sentido en el contexto de esta cita
+(el id de anclaje y el recuento de uso medido en una ventana). Las señales
+intrínsecas de la fuente (autoría, última modificación) viven en la okf:Source."""@es ;
+    rdfs:subClassOf  prov:Derivation .
+
+okf:UsageWindow a owl:Class ;
+    rdfs:label       "Ventana de uso"@es ;
+    rdfs:comment     "Rango de fechas {from, to} que enmarca un okf:usageCount."@es .
+
+okf:hasSourceReference a owl:ObjectProperty ;
+    rdfs:label   "tiene referencia a fuente"@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:SourceReference ;
+    rdfs:subPropertyOf prov:qualifiedDerivation .
+
+okf:derivedFromSource a owl:ObjectProperty ;
+    rdfs:label   "deriva de la fuente"@es ;
+    rdfs:comment """Atajo del documento a la fuente, saltándose la referencia reificada. Cuando el
+`resource` de una fuente apunta a otro concepto del bundle, esta arista ya existe
+en el grafo, de modo que un consumidor puede recorrer recursivamente las
+`sources` de esa fuente y dejar que la credibilidad se propague."""@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:Source ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    owl:propertyChainAxiom ( okf:hasSourceReference prov:entity ) .
+
+okf:sourceId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "id de la fuente"@es ;
+    rdfs:comment """Clave estable con la que el cuerpo atribuye afirmaciones concretas mediante
+notas al pie de markdown. Es una clave, no un índice posicional, precisamente
+porque los agentes reescriben estos documentos constantemente y una posición
+se desincroniza en silencio al reordenar la lista."""@es ;
+    rdfs:domain  okf:SourceReference ;
+    rdfs:range   xsd:string .
+
+okf:citesSourceId a owl:DatatypeProperty ;
+    rdfs:label   "atribuye a la fuente"@es ;
+    rdfs:comment """Etiqueta de nota al pie usada en el cuerpo para atribuir una afirmación concreta.
+Se registra por separado del okf:sourceId declarado para que una comprobación
+mecánica pueda detectar atribuciones a fuentes que no existen."""@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   xsd:string .
+
+okf:usageCount a owl:DatatypeProperty ;
+    rdfs:label   "recuento de uso"@es ;
+    rdfs:comment """Cuántas veces se ejercitó la fuente durante la ventana de uso. Señal gruesa:
+comparable a nivel de vivo-frente-a-muerto, de orden de magnitud y contra la
+propia historia de la fuente, pero NO como ranking preciso entre tipos distintos."""@es ;
+    rdfs:domain  okf:SourceReference ;
+    rdfs:range   xsd:integer .
+
+okf:usageWindow a owl:ObjectProperty ;
+    rdfs:label   "ventana de uso"@es ;
+    rdfs:domain  okf:SourceReference ;
+    rdfs:range   okf:UsageWindow .
+
+okf:windowFrom a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "desde"@es ; rdfs:domain okf:UsageWindow ; rdfs:range xsd:date .
+
+okf:windowTo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "hasta"@es ; rdfs:domain okf:UsageWindow ; rdfs:range xsd:date .
+
+okf:sourceScope a owl:DatatypeProperty ;
+    rdfs:label   "descripción del ámbito"@es ;
+    rdfs:comment "Texto del descriptor de población cuando la fuente no es dereferenciable."@es ;
+    rdfs:domain  okf:ScopeDescriptor ;
+    rdfs:range   xsd:string .
+
+#  Señales de credibilidad intrínsecas de la fuente. OKF registra las señales,
+#  nunca un veredicto: una puntuación es subjetiva, no portable entre
+#  consumidores y se queda obsoleta. La credibilidad se INFIERE, no se almacena.
+okf:sourceAuthor a owl:ObjectProperty ;
+    rdfs:label   "autoría de la fuente"@es ;
+    rdfs:domain  okf:Source ;
+    rdfs:range   okf:Actor ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+#################################################################
+#  4. Confianza (familia `generated` / `verified`)
+#################################################################
+
+okf:generatedBy a owl:ObjectProperty ;
+    rdfs:label   "generado por"@es ;
+    rdfs:comment "Quién o qué produjo el contenido actual. Distinto de quién lo verificó: escribir y confirmar son actos separados."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:Actor ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+okf:generatedAt a owl:DatatypeProperty ;
+    rdfs:label   "generado en"@es ;
+    rdfs:comment "Marca del último cambio significativo del contenido. Permite distinguir una edición reciente de un hecho rancio."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   xsd:dateTime ;
+    rdfs:subPropertyOf prov:generatedAtTime .
+
+okf:Verification a owl:Class ;
+    rdfs:label       "Verificación"@es ;
+    rdfs:comment     """Un acto de confirmación del contenido contra sus fuentes o su recurso. Se reifica
+porque `verified` es una LISTA: varias entradas capturan comprobaciones
+independientes (una firma humana más un proceso nocturno, por ejemplo)."""@es ;
+    rdfs:subClassOf  prov:Activity .
+
+okf:wasVerifiedBy a owl:ObjectProperty ;
+    rdfs:label   "fue verificado por"@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:Verification .
+
+okf:verifiedByActor a owl:ObjectProperty ;
+    rdfs:label   "verificado por el actor"@es ;
+    rdfs:comment "Atajo documento→actor verificador, definido como cadena de propiedades sobre la verificación reificada."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:Actor ;
+    owl:propertyChainAxiom ( okf:wasVerifiedBy prov:wasAssociatedWith ) .
+
+# --- niveles de confianza ---
+#  Se DERIVAN de `verified`, nunca se almacenan como juicio. Las definiciones OWL
+#  siguientes dan el significado; el veredicto operativo lo calculan SPARQL/SHACL,
+#  porque bajo mundo abierto OWL no concluye «no verificado» sin cerrar el mundo.
+
+okf:TrustTier a owl:Class ;
+    rdfs:label   "Nivel de confianza"@es ;
+    rdfs:comment "Nivel derivado del campo `verified`. Es una señal orientativa, nunca control de acceso."@es .
+
+okf:Unverified      a okf:TrustTier ; rdfs:label "sin verificar"@es ;      skos:notation "0" .
+okf:MachineConfirmed a okf:TrustTier ; rdfs:label "confirmado por máquina"@es ; skos:notation "1" .
+okf:HumanReviewed    a okf:TrustTier ; rdfs:label "revisado por humano"@es ;   skos:notation "2" .
+
+okf:trustTier a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label   "nivel de confianza"@es ;
+    rdfs:comment "Nivel materializado por el lifter para que sea consultable con un patrón de triple simple. Es redundante por construcción: siempre recalculable desde okf:wasVerifiedBy."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:TrustTier .
+
+okf:HumanReviewedDocument a owl:Class ;
+    rdfs:label       "Documento revisado por humano"@es ;
+    owl:equivalentClass [ a owl:Restriction ;
+                          owl:onProperty     okf:verifiedByActor ;
+                          owl:someValuesFrom okf:HumanActor ] ;
+    rdfs:subClassOf  okf:ConceptDocument .
+
+okf:MachineConfirmedDocument a owl:Class ;
+    rdfs:label       "Documento confirmado por máquina"@es ;
+    rdfs:comment     "Tiene alguna verificación, pero ninguna de un actor humano."@es ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                            [ a owl:Restriction ;
+                              owl:onProperty     okf:wasVerifiedBy ;
+                              owl:someValuesFrom okf:Verification ]
+                            [ a owl:Class ;
+                              owl:complementOf [ a owl:Restriction ;
+                                                 owl:onProperty     okf:verifiedByActor ;
+                                                 owl:someValuesFrom okf:HumanActor ] ] ) ] ;
+    rdfs:subClassOf  okf:ConceptDocument .
+
+okf:UnverifiedDocument a owl:Class ;
+    rdfs:label       "Documento sin verificar"@es ;
+    rdfs:comment     "Sin ninguna verificación. Sigue siendo perfectamente consumible: la ausencia de confianza registrada nunca es motivo de rechazo."@es ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                            okf:ConceptDocument
+                            [ a owl:Class ;
+                              owl:complementOf [ a owl:Restriction ;
+                                                 owl:onProperty     okf:wasVerifiedBy ;
+                                                 owl:someValuesFrom owl:Thing ] ] ) ] .
+
+#################################################################
+#  5. Ciclo de vida (`status`, `stale_after`)
+#################################################################
+
+okf:Status a owl:Class ;
+    rdfs:label "Estado"@es ;
+    rdfs:subClassOf skos:Concept .
+
+okf:Draft      a okf:Status ; rdfs:label "borrador"@es ;   rdfs:comment "Aún sin revisar; posiblemente incompleto."@es .
+okf:Stable     a okf:Status ; rdfs:label "estable"@es ;    rdfs:comment "Valor por defecto: listo para consumo."@es .
+okf:Deprecated a okf:Status ; rdfs:label "obsoleto"@es ;   rdfs:comment "Se conserva por los enlaces y la historia; ya no es actual."@es .
+
+okf:status a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label   "estado"@es ;
+    rdfs:comment "Ausente equivale a okf:Stable; el lifter materializa ese valor por defecto."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:Status .
+
+okf:staleAfter a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "caduca el"@es ;
+    rdfs:comment """Fecha absoluta a partir de la cual (inclusive) el contenido se considera rancio.
+Absoluta y no un TTL relativo, para que la decisión sea una comparación de fechas
+sin referencia al momento en que se leyó el documento."""@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   xsd:date .
+
+#################################################################
+#  6. Computaciones atestadas
+#################################################################
+
+okf:AttestedComputation a owl:Class ;
+    rdfs:label       "Computación atestada"@es ;
+    rdfs:comment     """Concepto que no solo dice qué SIGNIFICA un valor, sino la manera sancionada de
+CALCULARLO, para que un consumidor pueda confirmar que el agente ejecutó la
+computación bendecida en vez de improvisar la suya. La procedencia responde a
+«de dónde salió esta afirmación»; la atestación, a «¿se produjo este número como
+dijimos que debía producirse?»."""@es ;
+    rdfs:subClassOf  okf:ConceptDocument ;
+    okf:typeName     "Attested Computation" ;
+    rdfs:subClassOf  [ a owl:Restriction ;
+                       owl:onProperty     okf:runtimeName ;
+                       owl:cardinality    "1"^^xsd:nonNegativeInteger ] .
+
+okf:runtimeName a owl:DatatypeProperty ;
+    rdfs:label   "runtime"@es ;
+    rdfs:comment "El único campo que dice cómo se ejecuta la computación, y por tanto qué significan los parámetros: un bind de SQL, una var de dbt o un argumento de Python."@es ;
+    rdfs:domain  okf:AttestedComputation ;
+    rdfs:range   xsd:string .
+
+okf:Parameter a owl:Class ;
+    rdfs:label   "Parámetro"@es ;
+    rdfs:comment "Hueco tipado y nombrado que el agente puede rellenar. El agente solo puede aportar VALORES: no puede escribir ni editar la computación."@es .
+
+okf:hasParameter a owl:ObjectProperty ;
+    rdfs:domain okf:AttestedComputation ; rdfs:range okf:Parameter ;
+    rdfs:label "tiene parámetro"@es .
+
+okf:parameterName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:Parameter ; rdfs:range xsd:string ; rdfs:label "nombre"@es .
+okf:parameterType a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:Parameter ; rdfs:range xsd:string ; rdfs:label "tipo"@es .
+okf:required a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:Parameter ; rdfs:range xsd:boolean ; rdfs:label "obligatorio"@es .
+okf:position a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:integer ; rdfs:label "posición"@es ;
+    rdfs:comment "Índice de orden dentro de una lista del frontmatter. Solo sirve para round-trip fiel; no tiene carga semántica."@es .
+
+okf:computationResource a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label   "fichero de la computación"@es ;
+    rdfs:comment "Ruta al fichero que contiene la computación, alternativa al bloque de código en el cuerpo."@es ;
+    rdfs:domain  okf:AttestedComputation .
+
+okf:computationText a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "computación en línea"@es ;
+    rdfs:comment "El bloque de código bajo el encabezado `# Computation` cuando la computación vive en el propio documento."@es ;
+    rdfs:domain  okf:AttestedComputation ;
+    rdfs:range   xsd:string .
+
+okf:Executor a owl:Class ;
+    rdfs:label   "Ejecutor"@es ;
+    rdfs:comment "Instrucciones o código que ejecutan la computación y devuelven un recibo. Qué hay detrás del recurso (una Skill, un script, un contenedor) es una decisión de empaquetado: OKF fija la interfaz, no el empaquetado."@es .
+
+okf:hasExecutor a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:AttestedComputation ; rdfs:range okf:Executor ; rdfs:label "ejecutor"@es .
+
+okf:executorResource a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:Executor ; rdfs:label "recurso del ejecutor"@es .
+
+okf:receiptField a owl:DatatypeProperty ;
+    rdfs:label   "campo del recibo"@es ;
+    rdfs:comment "Campo que una ejecución debe devolver: la evidencia que el atestador inspecciona (p. ej. el job_id y el SQL realmente ejecutado). El recibo es un artefacto de tiempo de ejecución y NO se almacena en el bundle."@es ;
+    rdfs:domain  okf:Executor ;
+    rdfs:range   xsd:string .
+
+okf:Attester a owl:Class ;
+    rdfs:label   "Atestador"@es ;
+    rdfs:comment "Código determinista (sin LLM) que toma un recibo y devuelve un veredicto. Se ejecuta del lado del consumidor."@es .
+
+okf:hasAttester a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:AttestedComputation ; rdfs:range okf:Attester ; rdfs:label "atestador"@es .
+
+okf:attesterResource a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain okf:Attester ; rdfs:label "recurso del atestador"@es .
+
+okf:usesComputation a owl:ObjectProperty ;
+    rdfs:label   "usa la computación"@es ;
+    rdfs:comment "Un documento que necesita el valor (una métrica, una tabla) enlaza con la computación atestada que lo produce. Cada computación es su propio concepto, así que cada una verifica, caduca y atesta por separado."@es ;
+    rdfs:domain  okf:ConceptDocument ;
+    rdfs:range   okf:AttestedComputation ;
+    rdfs:subPropertyOf okf:linksTo .

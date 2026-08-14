@@ -1,0 +1,25 @@
+# Si esta fuente resulta ser falsa, ¿qué se cae?
+#
+# La pregunta que decide si una base de conocimiento es auditable. Cuenta, por
+# fuente, cuántas páginas dependen de ella y cuántas de esas páginas están
+# revisadas por un humano (las que sobrevivirían a una retractación con menos
+# daño). Requiere recorrer la procedencia hacia atrás desde cada página: en
+# markdown, un grep y mucha paciencia.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX okf:     <https://w3id.org/okf/ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?fuente
+       (COUNT(DISTINCT ?pagina) AS ?paginas_dependientes)
+       (COUNT(DISTINCT ?revisada) AS ?de_ellas_revisadas_por_humano)
+WHERE {
+    ?paginaDoc kbw:citesSource ?src ; okf:conceptId ?pagina .
+    ?src dcterms:title ?fuente .
+    OPTIONAL {
+        ?paginaDoc okf:trustTier okf:HumanReviewed ;
+                   okf:conceptId ?revisada .
+    }
+}
+GROUP BY ?fuente
+ORDER BY DESC(?paginas_dependientes)

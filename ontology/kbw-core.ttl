@@ -1,0 +1,519 @@
+@prefix kbw:     <https://w3id.org/kbw/ns#> .
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <https://schema.org/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#  Knowledge Base Wiki — capa de contenido (KBW core)
+#
+#  Formaliza el PATRÓN de wiki mantenida por LLM sobre un bundle OKF:
+#  el conocimiento sintetizado, no las fuentes brutas; ideas y entidades
+#  como páginas atómicas; y —lo que OKF deja deliberadamente fuera—
+#  las ARISTAS TIPADAS entre ellas.
+#
+#  Es agnóstica de dominio. Un perfil de dominio la especializa
+#  (ver profile-research.ttl) sin tocar ni esta capa ni el lifter.
+#################################################################
+
+<https://w3id.org/kbw/ns>
+    a                             owl:Ontology ;
+    dcterms:title                 "Knowledge Base Wiki — ontología de contenido"@es ;
+    dcterms:description           """Vocabulario para bases de conocimiento sintetizadas y densamente
+interconectadas, mantenidas incrementalmente por agentes sobre ficheros markdown.
+Añade a OKF lo que OKF deja sin tipar: la semántica de los enlaces, la separación
+entre documento y tema, las citas verbatim con su anclaje, y las contradicciones
+declaradas."""@es ;
+    vann:preferredNamespacePrefix "kbw" ;
+    vann:preferredNamespaceUri    "https://w3id.org/kbw/ns#" ;
+    owl:versionInfo               "1.0.0" ;
+    rdfs:seeAlso                  <https://w3id.org/okf/ns> .
+
+#################################################################
+#  0. Ganchos de mapeo (cómo el lifter aprende de la ontología)
+#
+#  Estas anotaciones se declaran SOBRE clases y propiedades, y son lo
+#  que permite que un perfil de dominio se enchufe sin tocar el código:
+#  el lifter carga los .ttl, lee estas anotaciones y construye su mapa.
+#################################################################
+
+kbw:sectionHeading a owl:AnnotationProperty ;
+    rdfs:label   "encabezado de sección"@es ;
+    rdfs:comment """Texto del encabezado markdown bajo el cual un enlace produce esta propiedad.
+Este es el mecanismo que recupera la semántica que OKF pierde: como los enlaces
+markdown no están tipados, el TIPO de la relación lo aporta la sección en la que
+vive el enlace. Una propiedad puede declarar varios encabezados sinónimos."""@es .
+
+kbw:frontmatterKey a owl:AnnotationProperty ;
+    rdfs:label   "clave de frontmatter"@es ;
+    rdfs:comment "Clave del frontmatter YAML que produce esta propiedad. Permite que un perfil declare alias de dominio (`videos:`, `papers:`) sobre una propiedad genérica."@es .
+
+kbw:topicClass a owl:AnnotationProperty ;
+    rdfs:label   "clase del tema"@es ;
+    rdfs:comment """Declarada sobre una CLASE DE PÁGINA: qué clase se asigna al tema que esa página
+describe. Es lo que materializa el desdoblamiento documento/tema sin que el
+lifter tenga cableado ningún tipo concreto."""@es .
+
+kbw:subtypeName a owl:AnnotationProperty ;
+    rdfs:label   "nombre de subtipo"@es ;
+    rdfs:comment "Declarada sobre una clase de tema: valor del campo `subtype` del frontmatter que la selecciona, afinando la clase que kbw:topicClass indica por defecto."@es .
+
+kbw:subjectLevel a owl:AnnotationProperty ;
+    rdfs:label   "nivel del sujeto"@es ;
+    rdfs:comment "\"document\" o \"topic\": si el extremo sujeto de la arista es la página o el tema que la página describe. Por defecto \"topic\"."@es .
+
+kbw:objectLevel a owl:AnnotationProperty ;
+    rdfs:label   "nivel del objeto"@es ;
+    rdfs:comment "\"document\" o \"topic\" para el extremo objeto. Por defecto \"topic\"."@es .
+
+#################################################################
+#  1. El desdoblamiento documento / tema
+#
+#  DECISIÓN CENTRAL. Una página como `concepts/piv-loop.md` es dos cosas
+#  a la vez, y confundirlas hace incoherente la ontología:
+#
+#   · el DOCUMENTO — fue generado por un agente el martes, lo verificó
+#     una persona, caduca en septiembre, deriva de tres fuentes;
+#   · el TEMA — el bucle PIV, que se construye sobre otra idea, contrasta
+#     con una tercera y lo implementan dos herramientas.
+#
+#  «Este fichero lo escribió Claude» y «esta idea se apoya en aquella» son
+#  afirmaciones sobre cosas distintas. Confianza y procedencia se predican
+#  del documento; las aristas semánticas, del tema. Un salto por
+#  foaf:primaryTopic une ambos mundos.
+#
+#  IDENTIDAD DEL TEMA: si el frontmatter trae `resource`, ESE URI es el
+#  tema (el recurso ES la cosa descrita). Si no, se acuña <IRI-página>#topic.
+#################################################################
+
+kbw:Page a owl:Class ;
+    rdfs:label       "Página de wiki"@es ;
+    rdfs:comment     "Documento de concepto OKF que participa en la disciplina de wiki: tiene un tema principal, aristas tipadas y una sección de fuentes."@es ;
+    rdfs:subClassOf  okf:ConceptDocument ;
+    rdfs:subClassOf  [ a owl:Restriction ;
+                       owl:onProperty  foaf:primaryTopic ;
+                       owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+kbw:Topic a owl:Class ;
+    rdfs:label       "Tema"@es ;
+    rdfs:comment     "Aquello de lo que trata una página: una idea, una entidad o una obra fuente. Es el sujeto de las relaciones semánticas."@es .
+
+kbw:describedByPage a owl:ObjectProperty ;
+    rdfs:label       "descrito por la página"@es ;
+    rdfs:comment     "Atajo tema→página. Equivalente a foaf:isPrimaryTopicOf, replicado aquí por comodidad de consulta."@es ;
+    rdfs:domain      kbw:Topic ;
+    rdfs:range       kbw:Page ;
+    rdfs:subPropertyOf foaf:isPrimaryTopicOf ;
+    owl:inverseOf    foaf:primaryTopic .
+
+# --- tipos de página ---
+
+kbw:ConceptPage a owl:Class ;
+    rdfs:label       "Página de concepto"@es ;
+    rdfs:comment     "Página sobre una idea, técnica, patrón o modelo mental. Sintetiza TODAS las fuentes que hablan de ella; nunca es el resumen de una sola."@es ;
+    rdfs:subClassOf  kbw:Page ;
+    okf:typeName     "concept" ;
+    kbw:topicClass   kbw:Idea .
+
+kbw:EntityPage a owl:Class ;
+    rdfs:label       "Página de entidad"@es ;
+    rdfs:comment     "Página sobre algo nombrable que existe: una herramienta, una persona, una organización."@es ;
+    rdfs:subClassOf  kbw:Page ;
+    okf:typeName     "entity" ;
+    kbw:topicClass   kbw:Entity .
+
+kbw:SourcePage a owl:Class ;
+    rdfs:label       "Página de fuente"@es ;
+    rdfs:comment     """Resumen sintetizado de UNA obra fuente, más su registro de procedencia.
+No es donde vive el conocimiento: es el recibo de que la fuente se procesó y el
+punto de anclaje de las citas."""@es ;
+    rdfs:subClassOf  kbw:Page ;
+    okf:typeName     "source" ;
+    kbw:topicClass   kbw:SourceWork .
+
+kbw:RawDocument a owl:Class ;
+    rdfs:label       "Documento bruto"@es ;
+    rdfs:comment     """Captura verbatim e inmutable de una fuente. La capa bruta se deja intacta a
+propósito, incluso cuando la capa sintetizada se pule: así se obtienen páginas
+legibles y, a la vez, procedencia auditable palabra por palabra."""@es ;
+    rdfs:subClassOf  okf:ConceptDocument ;
+    okf:typeName     "raw" ;
+    okf:typeName     "raw-transcript" .
+
+kbw:OverviewPage a owl:Class ;
+    rdfs:label       "Página de meta-documentación"@es ;
+    rdfs:comment     "Documento sobre el propio bundle: contrato de esquema, hoja de ruta, guía de consulta, README."@es ;
+    rdfs:subClassOf  okf:ConceptDocument ;
+    okf:typeName     "overview" .
+
+# --- tipos de tema ---
+
+kbw:Idea a owl:Class ;
+    rdfs:label       "Idea"@es ;
+    rdfs:comment     """Unidad de pensamiento: una técnica, un patrón, un modelo mental, una definición.
+Es lo único que se declara skos:Concept, porque una idea SÍ es una unidad de
+pensamiento; una herramienta o una persona son cosas del mundo, no conceptos de
+un tesauro, y conflarlas sería reintroducir la confusión que el desdoblamiento
+documento/tema viene a resolver."""@es ;
+    rdfs:subClassOf  kbw:Topic , skos:Concept .
+
+kbw:Entity a owl:Class ;
+    rdfs:label       "Entidad"@es ;
+    rdfs:comment     "Cosa nombrable que existe en el mundo y de la que la base de conocimiento habla."@es ;
+    rdfs:subClassOf  kbw:Topic ;
+    owl:disjointWith kbw:Idea .
+
+kbw:Tool a owl:Class ;
+    rdfs:label       "Herramienta"@es ;
+    rdfs:comment     "Producto, biblioteca, servicio o instrumento que realiza una o más ideas."@es ;
+    rdfs:subClassOf  kbw:Entity ;
+    kbw:subtypeName  "tool" .
+
+kbw:Person a owl:Class ;
+    rdfs:label       "Persona"@es ;
+    rdfs:subClassOf  kbw:Entity , foaf:Person ;
+    kbw:subtypeName  "person" .
+
+kbw:Organization a owl:Class ;
+    rdfs:label       "Organización"@es ;
+    rdfs:subClassOf  kbw:Entity , foaf:Organization ;
+    kbw:subtypeName  "organization" .
+
+kbw:SourceWork a owl:Class ;
+    rdfs:label       "Obra fuente"@es ;
+    rdfs:comment     """La obra de la que se extrajo conocimiento: un vídeo, un artículo, un paper,
+una transcripción de reunión. Es un tema (se puede hablar de ella y relacionarla)
+y a la vez una fuente OKF (de ella se deriva contenido)."""@es ;
+    rdfs:subClassOf  kbw:Topic , okf:Source , schema:CreativeWork .
+
+kbw:sourceUrl a owl:ObjectProperty ;
+    rdfs:label   "URL de la obra"@es ;
+    rdfs:domain  kbw:SourceWork ;
+    rdfs:subPropertyOf foaf:page ;
+    kbw:frontmatterKey "url" .
+
+kbw:publishedOn a owl:DatatypeProperty ;
+    rdfs:label   "publicada el"@es ;
+    rdfs:domain  kbw:SourceWork ;
+    rdfs:range   xsd:date ;
+    rdfs:subPropertyOf dcterms:issued ;
+    kbw:frontmatterKey "published" .
+
+kbw:extent a owl:DatatypeProperty ;
+    rdfs:label   "extensión"@es ;
+    rdfs:comment "Duración, número de páginas o medida equivalente del tamaño de la obra, tal como se declare."@es ;
+    rdfs:domain  kbw:SourceWork ;
+    rdfs:range   xsd:string ;
+    kbw:frontmatterKey "duration" ;
+    kbw:frontmatterKey "extent" .
+
+#################################################################
+#  2. Las tres capas (bruta / sintetizada / contrato)
+#################################################################
+
+kbw:Layer a owl:Class ;
+    rdfs:label   "Capa"@es ;
+    rdfs:comment "La arquitectura de tres capas del patrón: fuentes brutas inmutables, wiki sintetizada que el agente posee por completo, y contrato que le dice cómo mantenerla."@es .
+
+kbw:Raw a kbw:Layer ;
+    rdfs:label   "capa bruta"@es ;
+    rdfs:comment "Fuentes originales. El agente lee de aquí y nunca escribe. Es la fuente de verdad."@es .
+
+kbw:Synthesized a kbw:Layer ;
+    rdfs:label   "capa sintetizada"@es ;
+    rdfs:comment "La wiki. El agente la posee entera: crea páginas, las actualiza al llegar fuentes nuevas y mantiene las referencias cruzadas."@es .
+
+kbw:Contract a kbw:Layer ;
+    rdfs:label   "capa de contrato"@es ;
+    rdfs:comment "El documento que le dice al agente cómo está estructurada la wiki y qué flujo seguir. Es lo que convierte a un chatbot genérico en un mantenedor disciplinado."@es .
+
+kbw:layer a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label   "capa"@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   kbw:Layer .
+
+kbw:immutable a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "inmutable"@es ;
+    rdfs:comment "El documento se escribe una vez desde su origen y nunca se edita a mano. Verdadero en la capa bruta."@es ;
+    rdfs:domain  okf:Document ;
+    rdfs:range   xsd:boolean ;
+    kbw:frontmatterKey "immutable" .
+
+#################################################################
+#  3. Aristas tipadas entre temas
+#
+#  El corazón de la aportación de RDF a este formato. En markdown la
+#  relación se infiere del encabezado bajo el que cae el enlace; aquí
+#  queda explícita, con dominio, rango, inversa y simetría.
+#
+#  Regla de reciprocidad: si A enlaza a B bajo un encabezado tipado,
+#  B debe enlazar de vuelta a A. En RDF eso deja de ser disciplina
+#  manual y pasa a ser una inversa declarada.
+#################################################################
+
+kbw:topicallyRelatedTo a owl:ObjectProperty ;
+    rdfs:label   "relacionado con"@es ;
+    rdfs:comment "Superpropiedad de todas las aristas semánticas. Consultarla da el grafo de la wiki sin comprometerse con un tipo de relación concreto."@es ;
+    rdfs:domain  kbw:Topic ;
+    rdfs:range   kbw:Topic .
+
+kbw:requiresPrerequisite a owl:ObjectProperty ;
+    rdfs:label   "requiere como prerrequisito"@es ;
+    rdfs:comment "Lo que hay que entender antes."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    owl:inverseOf kbw:isPrerequisiteFor ;
+    kbw:sectionHeading "Prerequisites" ;
+    kbw:sectionHeading "Prerrequisitos" .
+
+kbw:isPrerequisiteFor a owl:ObjectProperty ;
+    rdfs:label   "es prerrequisito de"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Required by" ;
+    kbw:sectionHeading "Requerido por" .
+
+kbw:buildsOn a owl:ObjectProperty ;
+    rdfs:label   "se construye sobre"@es ;
+    rdfs:comment "La idea de la que esta parte y a la que extiende. No es una relación de generalización, sino de dependencia conceptual."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    owl:inverseOf kbw:extendedBy ;
+    kbw:sectionHeading "Builds on" ;
+    kbw:sectionHeading "Se construye sobre" .
+
+kbw:extendedBy a owl:ObjectProperty ;
+    rdfs:label   "extendido por"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Extended by" ;
+    kbw:sectionHeading "Extendido por" .
+
+kbw:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label   "parte de"@es ;
+    rdfs:comment "El tema padre del que este es un componente. Transitiva: si el paso es parte del bucle y el bucle parte del método, el paso es parte del método."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    owl:inverseOf kbw:hasPart ;
+    kbw:sectionHeading "Part of" ;
+    kbw:sectionHeading "Parte de" .
+
+kbw:hasPart a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label   "tiene como parte"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Components" ;
+    kbw:sectionHeading "Componentes" .
+
+kbw:contrastsWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label   "contrasta con"@es ;
+    rdfs:comment "Aquello frente a lo cual el tema se define. Simétrica por naturaleza: si A se define contra B, B se define contra A."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Contrasts with" ;
+    kbw:sectionHeading "Contrasta con" .
+
+kbw:implementedBy a owl:ObjectProperty ;
+    rdfs:label   "implementado por"@es ;
+    rdfs:comment "Entidades que realizan la idea en la práctica."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Idea ; rdfs:range kbw:Entity ;
+    owl:inverseOf kbw:realizes ;
+    kbw:sectionHeading "Implemented by" ;
+    kbw:sectionHeading "Tools" ;
+    kbw:sectionHeading "Implementado por" .
+
+kbw:realizes a owl:ObjectProperty ;
+    rdfs:label   "realiza"@es ;
+    rdfs:comment "La idea que la entidad pone en práctica."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Entity ; rdfs:range kbw:Idea ;
+    kbw:sectionHeading "Realizes" ;
+    kbw:sectionHeading "Realiza" .
+
+kbw:worksWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label   "funciona con"@es ;
+    rdfs:comment "Entidades que se combinan o interoperan."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Entity ; rdfs:range kbw:Entity ;
+    kbw:sectionHeading "Works with" ;
+    kbw:sectionHeading "Funciona con" .
+
+kbw:supersedes a owl:ObjectProperty ;
+    rdfs:label   "sustituye a"@es ;
+    rdfs:comment "El tema deja obsoleto al que sustituye. Es la contrapartida semántica de marcar una página como obsoleta en el ciclo de vida."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    owl:inverseOf kbw:supersededBy ;
+    kbw:sectionHeading "Supersedes" ;
+    kbw:sectionHeading "Sustituye a" .
+
+kbw:supersededBy a owl:ObjectProperty ;
+    rdfs:label   "sustituido por"@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Superseded by" ;
+    kbw:sectionHeading "Sustituido por" .
+
+kbw:relatedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label   "relacionado"@es ;
+    rdfs:comment "Todo lo demás que merece un salto. Cajón de sastre deliberado: sin él, los mantenedores fuerzan relaciones en tipos que no les corresponden."@es ;
+    rdfs:subPropertyOf kbw:topicallyRelatedTo ;
+    rdfs:domain  kbw:Topic ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Related" ;
+    kbw:sectionHeading "See also" ;
+    kbw:sectionHeading "Relacionado" ;
+    kbw:sectionHeading "Véase también" .
+
+#################################################################
+#  4. Procedencia del conocimiento (nivel documento)
+#################################################################
+
+kbw:citesSource a owl:ObjectProperty ;
+    rdfs:label   "cita la fuente"@es ;
+    rdfs:comment """La sección `## Sources` con la que TODA página termina: qué obras enseñaron
+lo que la página afirma. Es la disciplina que separa una wiki sintetizada de una
+alucinación bien redactada."""@es ;
+    rdfs:domain  kbw:Page ; rdfs:range kbw:SourcePage ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    owl:inverseOf kbw:sourceFor ;
+    kbw:sectionHeading "Sources" ;
+    kbw:sectionHeading "Fuentes" ;
+    kbw:frontmatterKey "source_pages" ;
+    kbw:subjectLevel "document" ;
+    kbw:objectLevel  "document" .
+
+kbw:sourceFor a owl:ObjectProperty ;
+    rdfs:label   "es fuente de"@es ;
+    rdfs:domain  kbw:SourcePage ; rdfs:range kbw:Page ;
+    kbw:subjectLevel "document" ;
+    kbw:objectLevel  "document" .
+
+kbw:coversTopic a owl:ObjectProperty ;
+    rdfs:label   "cubre el tema"@es ;
+    rdfs:comment "Temas que la obra fuente trata, listados en su página de fuente."@es ;
+    rdfs:domain  kbw:SourcePage ; rdfs:range kbw:Topic ;
+    kbw:sectionHeading "Concepts covered" ;
+    kbw:sectionHeading "Entities" ;
+    kbw:sectionHeading "Temas tratados" ;
+    kbw:subjectLevel "document" ;
+    kbw:objectLevel  "topic" .
+
+kbw:hasRawCapture a owl:ObjectProperty ;
+    rdfs:label   "tiene captura bruta"@es ;
+    rdfs:comment "El documento inmutable con el texto verbatim de la obra que esta página resume. La paridad página-de-fuente ↔ documento-bruto es comprobable."@es ;
+    rdfs:domain  kbw:SourcePage ; rdfs:range kbw:RawDocument ;
+    kbw:frontmatterKey "raw" ;
+    kbw:subjectLevel "document" ;
+    kbw:objectLevel  "document" .
+
+kbw:capturedFrom a owl:ObjectProperty ;
+    rdfs:label   "capturado de"@es ;
+    rdfs:comment "La obra de la que el documento bruto es transcripción o volcado literal."@es ;
+    rdfs:domain  kbw:RawDocument ; rdfs:range kbw:SourceWork ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+#################################################################
+#  5. Citas verbatim
+#
+#  El antídoto contra el mayor riesgo de una base de conocimiento escrita
+#  por un LLM: citas confiadas y fabricadas. Reificar la cita con su texto
+#  exacto y su anclaje permite comprobar mecánicamente que aparece en la
+#  fuente que dice, donde dice.
+#################################################################
+
+kbw:Quotation a owl:Class ;
+    rdfs:label   "Cita"@es ;
+    rdfs:subClassOf prov:Entity .
+
+kbw:quoteText a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label   "texto de la cita"@es ;
+    rdfs:comment "Texto verbatim, nunca parafraseado. Su integridad se comprueba contra la capa bruta."@es ;
+    rdfs:domain  kbw:Quotation ; rdfs:range xsd:string .
+
+kbw:locator a owl:DatatypeProperty ;
+    rdfs:label   "anclaje"@es ;
+    rdfs:comment "Dónde aparece la cita dentro de la obra: una marca de tiempo, una página, una sección. Genérico a propósito: el tipo de anclaje depende del medio."@es ;
+    rdfs:domain  kbw:Quotation ; rdfs:range xsd:string .
+
+kbw:quotedFrom a owl:ObjectProperty ;
+    rdfs:label   "citado de"@es ;
+    rdfs:domain  kbw:Quotation ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+kbw:supportsClaim a owl:ObjectProperty ;
+    rdfs:label   "respalda"@es ;
+    rdfs:comment "La página cuya afirmación de carga descansa sobre esta cita."@es ;
+    rdfs:domain  kbw:Quotation ; rdfs:range kbw:Page .
+
+kbw:hasQuotation a owl:ObjectProperty ;
+    rdfs:label   "tiene cita"@es ;
+    rdfs:domain  kbw:Page ; rdfs:range kbw:Quotation ;
+    owl:inverseOf kbw:supportsClaim .
+
+#################################################################
+#  6. Contradicciones
+#
+#  Cuando dos fuentes chocan, se MARCA la contradicción; no se resuelve en
+#  silencio. Que el conflicto sea un nodo del grafo, y no una nota en prosa,
+#  lo hace consultable: «enséñame todo lo que está en disputa».
+#################################################################
+
+kbw:Contradiction a owl:Class ;
+    rdfs:label   "Contradicción"@es ;
+    rdfs:comment "Conflicto declarado entre lo que afirman dos o más fuentes sobre un mismo tema. Se distingue de una postura que EVOLUCIONA con el tiempo, que se narra en vez de marcarse."@es .
+
+kbw:hasContradiction a owl:ObjectProperty ;
+    rdfs:label   "presenta contradicción"@es ;
+    rdfs:domain  kbw:Page ; rdfs:range kbw:Contradiction .
+
+kbw:aboutTopic a owl:ObjectProperty ;
+    rdfs:label   "sobre el tema"@es ;
+    rdfs:domain  kbw:Contradiction ; rdfs:range kbw:Topic .
+
+kbw:conflictingSource a owl:ObjectProperty ;
+    rdfs:label   "fuente en conflicto"@es ;
+    rdfs:comment "Cada una de las fuentes enfrentadas. Una contradicción bien formada tiene al menos dos."@es ;
+    rdfs:domain  kbw:Contradiction ; rdfs:range okf:Source .
+
+kbw:contradictionNote a owl:DatatypeProperty ;
+    rdfs:label   "nota de la contradicción"@es ;
+    rdfs:comment "La explicación en prosa. Deliberadamente sin resolver: que juzgue quien lee."@es ;
+    rdfs:domain  kbw:Contradiction ; rdfs:range xsd:string .
+
+#################################################################
+#  7. Operaciones de mantenimiento
+#
+#  Las tres operaciones del patrón, como actividades PROV. Permiten
+#  preguntarle al grafo qué se hizo, cuándo y sobre qué.
+#################################################################
+
+kbw:MaintenanceActivity a owl:Class ;
+    rdfs:label   "Actividad de mantenimiento"@es ;
+    rdfs:subClassOf prov:Activity .
+
+kbw:Ingestion a owl:Class ;
+    rdfs:label   "Ingesta"@es ;
+    rdfs:comment "Entra una fuente nueva: se lee, se resume, y se actualizan las páginas que toca. Una sola fuente puede tocar diez o quince páginas."@es ;
+    rdfs:subClassOf kbw:MaintenanceActivity .
+
+kbw:QueryFiling a owl:Class ;
+    rdfs:label   "Archivado de consulta"@es ;
+    rdfs:comment "Una buena respuesta se archiva como página nueva en vez de perderse en el historial del chat. Así las exploraciones capitalizan igual que las fuentes ingeridas."@es ;
+    rdfs:subClassOf kbw:MaintenanceActivity .
+
+kbw:LintPass a owl:Class ;
+    rdfs:label   "Revisión de salud"@es ;
+    rdfs:comment "Pasada periódica en busca de contradicciones, afirmaciones rancias, páginas huérfanas, conceptos mencionados sin página propia y referencias cruzadas que faltan."@es ;
+    rdfs:subClassOf kbw:MaintenanceActivity .
+
+kbw:recordedIn a owl:ObjectProperty ;
+    rdfs:label   "registrada en"@es ;
+    rdfs:domain  kbw:MaintenanceActivity ; rdfs:range okf:LogEntry .

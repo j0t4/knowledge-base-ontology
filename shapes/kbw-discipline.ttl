@@ -1,0 +1,230 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix kbwsh:   <https://w3id.org/kbw/shapes#> .
+@prefix kbw:     <https://w3id.org/kbw/ns#> .
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+#################################################################
+#  Disciplina de wiki, en SHACL
+#
+#  Esto es el `lint.py` del patrón, escrito de forma declarativa. La
+#  diferencia con los shapes de conformidad es de naturaleza: OKF dice
+#  que un consumidor DEBE tolerar enlaces rotos, índices ausentes y
+#  páginas huérfanas. Una wiki que se toma en serio no se apoya en esa
+#  tolerancia. Nada de esto es un error del formato; todo es una señal
+#  de que la base de conocimiento se está degradando.
+#
+#  De ahí que casi todo sea sh:Warning: no invalidan el bundle, informan
+#  de su salud. Lo que aquí se comprueba mecánicamente es exactamente lo
+#  que un humano deja de hacer cuando la wiki crece.
+#################################################################
+
+kbwsh: a owl:Ontology ;
+    rdfs:label "Disciplina de wiki (SHACL)"@es ;
+    sh:declare [ sh:prefix "kbw"  ; sh:namespace "https://w3id.org/kbw/ns#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "okf"  ; sh:namespace "https://w3id.org/okf/ns#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "foaf" ; sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ] .
+
+#################################################################
+#  Procedencia: toda página termina en `## Sources`
+#################################################################
+
+kbwsh:CitationShape a sh:NodeShape ;
+    sh:targetClass kbw:ConceptPage , kbw:EntityPage ;
+    rdfs:label "Cita de fuentes"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Página estable sin ninguna fuente citada. Una afirmación sin procedencia es indistinguible de una alucinación bien redactada." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this kbw:citesSource ?src }
+                FILTER NOT EXISTS { $this okf:status okf:Draft }
+            }
+        """ ;
+    ] .
+
+kbwsh:SourceRawParityShape a sh:NodeShape ;
+    sh:targetClass kbw:SourcePage ;
+    rdfs:label "Paridad fuente ↔ capa bruta"@es ;
+    sh:property [
+        sh:path     kbw:hasRawCapture ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message  "Página de fuente sin captura bruta: se pierde la posibilidad de auditar las citas contra el original." ;
+    ] .
+
+kbwsh:OrphanRawShape a sh:NodeShape ;
+    sh:targetClass kbw:RawDocument ;
+    rdfs:label "Documento bruto sin página"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Documento bruto que ninguna página de fuente resume: material ingerido y nunca sintetizado." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { ?page kbw:hasRawCapture $this }
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path     kbw:immutable ;
+        sh:hasValue true ;
+        sh:severity sh:Warning ;
+        sh:message  "La capa bruta se declara inmutable. Si se puede editar, deja de ser procedencia auditable." ;
+    ] .
+
+#################################################################
+#  Salud del grafo
+#################################################################
+
+kbwsh:OrphanPageShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Página huérfana"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Página huérfana: ninguna otra página la enlaza. Nadie llegará a ella navegando." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    ?other okf:linksTo $this .
+                    FILTER (?other != $this)
+                    FILTER NOT EXISTS { ?other a okf:IndexDocument }
+                    FILTER NOT EXISTS { ?other a okf:LogDocument }
+                }
+            }
+        """ ;
+    ] .
+
+kbwsh:LinkDensityShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Densidad de enlaces"@es ;
+    sh:property [
+        sh:path     okf:linksTo ;
+        sh:minCount 2 ;
+        sh:severity sh:Warning ;
+        sh:message  "Menos de dos enlaces salientes: la densidad de enlaces es una señal de calidad, y esta página está infradesarrollada." ;
+    ] .
+
+kbwsh:IndexCoverageShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Cobertura de índice"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Página que ningún index.md lista: invisible en la divulgación progresiva, que es como un agente decide dónde mirar." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { ?index okf:indexes $this }
+            }
+        """ ;
+    ] .
+
+kbwsh:ReciprocityShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Reciprocidad de enlaces"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Enlace tipado sin vuelta: la página enlazada no enlaza de vuelta, y el grafo queda dirigido donde debería ser navegable en ambos sentidos." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this ?other WHERE {
+                $this foaf:primaryTopic ?topic .
+                ?topic ?edge ?otherTopic .
+                ?edge rdfs:subPropertyOf* kbw:topicallyRelatedTo .
+                ?otherTopic kbw:describedByPage ?other .
+                FILTER (?other != $this)
+                FILTER NOT EXISTS { ?other okf:linksTo $this }
+            }
+        """ ;
+    ] .
+
+kbwsh:UnresolvedLinkShape a sh:NodeShape ;
+    sh:targetClass okf:Document ;
+    rdfs:label "Enlaces sin resolver"@es ;
+    sh:property [
+        sh:path     okf:unresolvedLinkTarget ;
+        sh:maxCount 0 ;
+        sh:severity sh:Info ;
+        sh:message  "Enlace a una página que no existe. No es un error —puede ser conocimiento aún no escrito—, pero si el término se repite conviene crear el esbozo." ;
+    ] .
+
+kbwsh:DeprecatedLinkShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Enlace a página obsoleta"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "Una página vigente enlaza a una obsoleta sin estarlo ella misma. Lo obsoleto se conserva por la historia, no para seguir alimentando la wiki." ;
+        sh:prefixes kbwsh: ;
+        sh:select   """
+            SELECT $this ?target WHERE {
+                $this okf:linksTo ?target .
+                ?target okf:status okf:Deprecated .
+                FILTER NOT EXISTS { $this okf:status okf:Deprecated }
+            }
+        """ ;
+    ] .
+
+#################################################################
+#  Citas y contradicciones
+#################################################################
+
+kbwsh:QuotationShape a sh:NodeShape ;
+    sh:targetClass kbw:Quotation ;
+    rdfs:label "Cita verbatim"@es ;
+    sh:property [
+        sh:path     kbw:quoteText ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:message  "Una cita sin texto no es una cita." ;
+    ] ;
+    sh:property [
+        sh:path     kbw:locator ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message  "Cita sin anclaje: no se puede comprobar contra la fuente en el punto que dice." ;
+    ] .
+
+kbwsh:ContradictionShape a sh:NodeShape ;
+    sh:targetClass kbw:Contradiction ;
+    rdfs:label "Contradicción declarada"@es ;
+    sh:property [
+        sh:path     kbw:conflictingSource ;
+        sh:minCount 2 ;
+        sh:severity sh:Warning ;
+        sh:message  "Una contradicción necesita al menos dos fuentes enfrentadas y citadas; si no, es una opinión con formato de aviso." ;
+    ] ;
+    sh:property [
+        sh:path      kbw:contradictionNote ;
+        sh:minCount  1 ;
+        sh:minLength 20 ;
+        sh:severity  sh:Warning ;
+        sh:message   "Explica en qué consiste el conflicto. No lo resuelvas: que juzgue quien lee." ;
+    ] .
+
+#################################################################
+#  Coherencia del desdoblamiento documento / tema
+#################################################################
+
+kbwsh:TopicSplitShape a sh:NodeShape ;
+    sh:targetClass kbw:Page ;
+    rdfs:label "Desdoblamiento documento/tema"@es ;
+    sh:property [
+        sh:path     foaf:primaryTopic ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message  "Toda página de wiki describe exactamente un tema: es lo que separa «lo escribió un agente el martes» de «esta idea se apoya en aquella»." ;
+    ] .
+
+kbwsh:TopicShape a sh:NodeShape ;
+    sh:targetClass kbw:Topic ;
+    rdfs:label "Tema"@es ;
+    sh:property [
+        sh:path     kbw:describedByPage ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message  "Tema sin página que lo describa: aparece en las aristas pero nadie lo define." ;
+    ] .

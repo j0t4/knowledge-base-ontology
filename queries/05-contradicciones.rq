@@ -1,0 +1,24 @@
+# Enséñame todo lo que está en disputa.
+#
+# El patrón exige marcar las contradicciones y no resolverlas en silencio. Que
+# el conflicto sea un nodo del grafo, y no una nota en prosa dentro de una
+# página, es lo que convierte esa disciplina en algo consultable: puedes pedir
+# de golpe todo lo que la base de conocimiento sabe que no sabe.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX okf:     <https://w3id.org/okf/ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?pagina ?tema (GROUP_CONCAT(?fuente; separator=" ⟷ ") AS ?enfrentadas) ?nota
+WHERE {
+    ?doc okf:conceptId ?pagina ;
+         kbw:hasContradiction ?c .
+    ?c kbw:contradictionNote ?nota .
+    OPTIONAL { ?c kbw:aboutTopic/skos:prefLabel ?tema }
+    OPTIONAL {
+        ?c kbw:conflictingSource ?src .
+        ?src dcterms:title ?fuente .
+    }
+}
+GROUP BY ?pagina ?tema ?nota

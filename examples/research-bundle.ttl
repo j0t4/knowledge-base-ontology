@@ -1,0 +1,900 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix kb: <https://kb.example.org/research/> .
+@prefix kbr: <https://w3id.org/kbw/profile/research#> .
+@prefix kbw: <https://w3id.org/kbw/ns#> .
+@prefix okf: <https://w3id.org/okf/ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://kb.example.org/research/computations/index> a okf:IndexDocument ;
+    okf:conceptId "computations/index" ;
+    okf:filePath "computations/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/computations/> ;
+    okf:indexes <https://kb.example.org/research/computations/recall-at-10> .
+
+<https://kb.example.org/research/computations/recall-at-10#attester> a okf:Attester ;
+    okf:attesterResource <https://kb.example.org/research/references/attesters/recall.py> .
+
+<https://kb.example.org/research/computations/recall-at-10#executor> a okf:Executor ;
+    okf:executorResource <https://kb.example.org/research/references/skills/run-eval> ;
+    okf:receiptField "executed_code",
+        "result",
+        "run_id" .
+
+<https://kb.example.org/research/computations/recall-at-10#param-model-id> a okf:Parameter ;
+    okf:parameterName "model_id" ;
+    okf:parameterType "string" ;
+    okf:position 1 ;
+    okf:required true .
+
+<https://kb.example.org/research/computations/recall-at-10#param-split> a okf:Parameter ;
+    okf:parameterName "split" ;
+    okf:parameterType "string" ;
+    okf:position 0 ;
+    okf:required true .
+
+<https://kb.example.org/research/computations/recall-at-10#source-protocolo> a okf:SourceReference ;
+    prov:entity <https://ejemplo.org/benchmarks/mteb/protocolo> ;
+    okf:sourceId "protocolo" .
+
+<https://kb.example.org/research/computations/recall-at-10#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-05T10:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/human/jota> .
+
+<https://kb.example.org/research/concepts/agentic-search#contradiction-0> a kbw:Contradiction ;
+    kbw:aboutTopic <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    kbw:conflictingSource <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:contradictionNote "Ardilla Lab (2026) sostiene que la recuperación en una pasada es insuficiente en tareas de varios saltos, mientras que Lewis et al. (2020) reporta resultados sólidos precisamente con una sola pasada. Los bancos de pruebas no son los mismos y ninguno de los dos replica al otro; se deja sin resolver a propósito." .
+
+<https://kb.example.org/research/concepts/agentic-search#quote-0> a kbw:Quotation ;
+    kbw:locator "§4" ;
+    kbw:quoteText "El agente emitió una media de 3,7 consultas por pregunta; la primera casi nunca fue la que trajo el pasaje decisivo." ;
+    kbw:supportsClaim <https://kb.example.org/research/concepts/agentic-search> .
+
+<https://kb.example.org/research/concepts/agentic-search#source-ardilla> a okf:SourceReference ;
+    prov:entity <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    okf:sourceId "ardilla" .
+
+<https://kb.example.org/research/concepts/agentic-search#source-trazas> a okf:SourceReference ;
+    prov:entity <https://kb.example.org/research/scope/todas-las-trazas-de-agente-del-banco-interno-de-evaluacion> ;
+    okf:sourceId "trazas" ;
+    okf:usageCount 118000 ;
+    okf:usageWindow <https://kb.example.org/research/concepts/agentic-search#source-trazas-window> .
+
+<https://kb.example.org/research/concepts/agentic-search#source-trazas-window> a okf:UsageWindow ;
+    okf:windowFrom "2026-06-01"^^xsd:date ;
+    okf:windowTo "2026-06-30"^^xsd:date .
+
+<https://kb.example.org/research/concepts/agentic-search#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-13T02:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/process/nightly-citation-check> .
+
+<https://kb.example.org/research/concepts/index> a okf:IndexDocument ;
+    okf:conceptId "concepts/index" ;
+    okf:filePath "concepts/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/concepts/> ;
+    okf:indexes <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/context-compaction>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation> .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#field-reading-time> a okf:ExtraField ;
+    okf:fieldName "reading_time" ;
+    okf:fieldValue "8 min" .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#quote-0> a kbw:Quotation ;
+    kbw:locator "§3.1" ;
+    kbw:quoteText "Recuperamos los documentos latentes con un recuperador denso y los marginalizamos sobre la salida del generador." ;
+    kbw:supportsClaim <https://kb.example.org/research/concepts/retrieval-augmented-generation> .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#source-encuesta-rag> a okf:SourceReference ;
+    prov:entity <https://ejemplo.org/encuestas/rag-2025> ;
+    okf:sourceId "encuesta-rag" ;
+    okf:usageCount 4200 ;
+    okf:usageWindow <https://kb.example.org/research/concepts/retrieval-augmented-generation#source-encuesta-rag-window> .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#source-encuesta-rag-window> a okf:UsageWindow ;
+    okf:windowFrom "2026-07-01"^^xsd:date ;
+    okf:windowTo "2026-07-31"^^xsd:date .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#source-lewis-rag> a okf:SourceReference ;
+    prov:entity <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:sourceId "lewis-rag" .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-05T09:30:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/human/jota> .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#verified-1> a okf:Verification ;
+    prov:endedAtTime "2026-08-13T02:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/process/nightly-citation-check> .
+
+<https://kb.example.org/research/entities/index> a okf:IndexDocument ;
+    okf:conceptId "entities/index" ;
+    okf:filePath "entities/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:indexes <https://kb.example.org/research/entities/ardilla-lab>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/entities/indice-denso>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/entities/rosa-nogales> .
+
+<https://kb.example.org/research/entities/indice-denso#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-05T09:50:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/human/jota> .
+
+<https://kb.example.org/research/entities/mteb#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-05T09:45:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/human/jota> .
+
+kb:index a okf:IndexDocument ;
+    okf:conceptId "index" ;
+    okf:filePath "index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory kb: ;
+    okf:indexes kb:SCHEMA,
+        <https://kb.example.org/research/computations/recall-at-10>,
+        <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/context-compaction>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/ardilla-lab>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/entities/indice-denso>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/entities/rosa-nogales>,
+        <https://kb.example.org/research/raw/index>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> .
+
+kb:log a okf:LogDocument ;
+    okf:conceptId "log" ;
+    okf:filePath "log.md" ;
+    okf:hasLogEntry <https://kb.example.org/research/log#entry-2026-08-01-5>,
+        <https://kb.example.org/research/log#entry-2026-08-02-3>,
+        <https://kb.example.org/research/log#entry-2026-08-02-4>,
+        <https://kb.example.org/research/log#entry-2026-08-03-2>,
+        <https://kb.example.org/research/log#entry-2026-08-05-0>,
+        <https://kb.example.org/research/log#entry-2026-08-05-1> ;
+    okf:inBundle kb: ;
+    okf:inDirectory kb: .
+
+<https://kb.example.org/research/log#entry-2026-08-01-5> a okf:LogEntry ;
+    dcterms:date "2026-08-01"^^xsd:date ;
+    rdfs:comment "Estructura de directorios y contrato SCHEMA." ;
+    okf:entryKind "Initialization" ;
+    okf:mentions kb:SCHEMA .
+
+<https://kb.example.org/research/log#entry-2026-08-02-3> a okf:LogEntry ;
+    dcterms:date "2026-08-02"^^xsd:date ;
+    rdfs:comment "Ingesta de Ardilla Lab (2026); crea Búsqueda agéntica y extiende Recuperación aumentada por generación." ;
+    okf:entryKind "Creation" ;
+    okf:mentions <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic> .
+
+<https://kb.example.org/research/log#entry-2026-08-02-4> a okf:LogEntry ;
+    dcterms:date "2026-08-02"^^xsd:date ;
+    rdfs:comment "Ingesta de Lewis et al. (2020)." ;
+    okf:entryKind "Creation" ;
+    okf:mentions <https://kb.example.org/research/sources/lewis-2020-rag> .
+
+<https://kb.example.org/research/log#entry-2026-08-03-2> a okf:LogEntry ;
+    dcterms:date "2026-08-03"^^xsd:date ;
+    rdfs:comment "Se marca la contradicción entre las dos fuentes en Búsqueda agéntica." ;
+    okf:entryKind "Update" ;
+    okf:mentions <https://kb.example.org/research/concepts/agentic-search> .
+
+<https://kb.example.org/research/log#entry-2026-08-05-0> a okf:LogEntry ;
+    dcterms:date "2026-08-05"^^xsd:date ;
+    rdfs:comment "Verificación humana de Recuperación aumentada por generación y de MTEB." ;
+    okf:entryKind "Update" ;
+    okf:mentions <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/mteb> .
+
+<https://kb.example.org/research/log#entry-2026-08-05-1> a okf:LogEntry ;
+    dcterms:date "2026-08-05"^^xsd:date ;
+    rdfs:comment "Se establece la computación atestada Recall@10 sobre MTEB." ;
+    okf:entryKind "Creation" ;
+    okf:mentions <https://kb.example.org/research/computations/recall-at-10> .
+
+<https://kb.example.org/research/references/index> a okf:IndexDocument ;
+    okf:conceptId "references/index" ;
+    okf:filePath "references/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/references/> ;
+    okf:indexes <https://kb.example.org/research/references/skills/run-eval> .
+
+<https://kb.example.org/research/sources/ardilla-2026-agentic#quote-0> a kbw:Quotation ;
+    kbw:locator "§4" ;
+    kbw:quoteText "El agente emitió una media de 3,7 consultas por pregunta; la primera casi nunca fue la que trajo el pasaje decisivo." ;
+    kbw:supportsClaim <https://kb.example.org/research/sources/ardilla-2026-agentic> .
+
+<https://kb.example.org/research/sources/ardilla-2026-agentic#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-13T02:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/process/nightly-citation-check> .
+
+<https://kb.example.org/research/sources/index> a okf:IndexDocument ;
+    okf:conceptId "sources/index" ;
+    okf:filePath "sources/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/sources/> ;
+    okf:indexes <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> .
+
+<https://kb.example.org/research/sources/lewis-2020-rag#quote-0> a kbw:Quotation ;
+    kbw:locator "§3.1" ;
+    kbw:quoteText "Recuperamos los documentos latentes con un recuperador denso y los marginalizamos sobre la salida del generador." ;
+    kbw:supportsClaim <https://kb.example.org/research/sources/lewis-2020-rag> .
+
+<https://kb.example.org/research/sources/lewis-2020-rag#quote-1> a kbw:Quotation ;
+    kbw:locator "§5.2" ;
+    kbw:quoteText "El conocimiento paramétrico y el no paramétrico se pueden actualizar de forma independiente." ;
+    kbw:supportsClaim <https://kb.example.org/research/sources/lewis-2020-rag> .
+
+<https://kb.example.org/research/sources/lewis-2020-rag#verified-0> a okf:Verification ;
+    prov:endedAtTime "2026-08-05T09:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://w3id.org/okf/actor/human/jota> .
+
+<https://kb.example.org/research/tags/contexto> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "contexto" .
+
+<https://kb.example.org/research/tags/contrato> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "contrato" .
+
+<https://kb.example.org/research/tags/datos> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "datos" .
+
+<https://kb.example.org/research/tags/fundacional> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "fundacional" .
+
+<https://kb.example.org/research/tags/generacion> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "generacion" .
+
+<https://kb.example.org/research/tags/infraestructura> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "infraestructura" .
+
+<https://kb.example.org/research/tags/meta> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "meta" .
+
+<https://kb.example.org/research/tags/metrica> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "metrica" .
+
+<https://kb.example.org/research/tags/nucleo> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "nucleo" .
+
+<https://kb.example.org/research/tags/organizacion> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "organizacion" .
+
+<https://kb.example.org/research/tags/persona> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "persona" .
+
+<https://kb.example.org/research/tags/web> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "web" .
+
+<https://w3id.org/okf/actor/process/eval-harness> a okf:ProcessActor ;
+    rdfs:label "eval-harness" ;
+    okf:actorString "process:eval-harness" .
+
+<https://w3id.org/okf/actor/team/ir-survey> a okf:TeamActor ;
+    rdfs:label "ir-survey" ;
+    okf:actorString "team:ir-survey" .
+
+<https://w3id.org/okf/actor/team/mteb-maintainers> a okf:TeamActor ;
+    rdfs:label "mteb-maintainers" ;
+    okf:actorString "team:mteb-maintainers" .
+
+<https://ejemplo.org/benchmarks/mteb/protocolo> a okf:Source ;
+    dcterms:modified "2026-02-14"^^xsd:date ;
+    dcterms:title "Protocolo de evaluación de MTEB" ;
+    okf:sourceAuthor <https://w3id.org/okf/actor/team/mteb-maintainers> .
+
+<https://ejemplo.org/encuestas/rag-2025> a okf:Source ;
+    dcterms:modified "2026-03-11"^^xsd:date ;
+    dcterms:title "Encuesta de sistemas de recuperación aumentada" ;
+    okf:sourceAuthor <https://w3id.org/okf/actor/team/ir-survey> .
+
+<https://kb.example.org/research/raw/index> a okf:IndexDocument ;
+    okf:conceptId "raw/index" ;
+    okf:filePath "raw/index.md" ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/raw/> ;
+    okf:indexes <https://kb.example.org/research/raw/ardilla-2026-agentic>,
+        <https://kb.example.org/research/raw/lewis-2020-rag> .
+
+<https://kb.example.org/research/references/> a okf:Directory ;
+    okf:hasSubdirectory <https://kb.example.org/research/references/skills/> .
+
+<https://kb.example.org/research/references/skills/> a okf:Directory .
+
+<https://kb.example.org/research/scope/todas-las-trazas-de-agente-del-banco-interno-de-evaluacion> a okf:ScopeDescriptor ;
+    okf:sourceAuthor <https://w3id.org/okf/actor/process/eval-harness> ;
+    okf:sourceScope "todas las trazas de agente del banco interno de evaluación" .
+
+<https://kb.example.org/research/tags/evaluacion> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "evaluacion" .
+
+<https://w3id.org/okf/actor/process/corpus-export> a okf:ProcessActor ;
+    rdfs:label "corpus-export" ;
+    okf:actorString "process:corpus-export" .
+
+kb:SCHEMA a kbw:OverviewPage ;
+    dcterms:created "2026-08-01"^^xsd:date ;
+    dcterms:description "Cómo está estructurado el bundle y qué reglas obedece cada página." ;
+    dcterms:modified "2026-08-14"^^xsd:date ;
+    dcterms:title "SCHEMA — el contrato de este bundle" ;
+    dcat:keyword "contrato",
+        "meta" ;
+    kbw:layer kbw:Contract ;
+    okf:conceptId "SCHEMA" ;
+    okf:filePath "SCHEMA.md" ;
+    okf:frontmatterType "overview" ;
+    okf:generatedAt "2026-08-01T09:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/human/jota> ;
+    okf:hasTag <https://kb.example.org/research/tags/contrato>,
+        <https://kb.example.org/research/tags/meta> ;
+    okf:inBundle kb: ;
+    okf:inDirectory kb: ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/computations/> a okf:Directory .
+
+<https://kb.example.org/research/entities/ardilla-lab#topic> a kbr:Lab ;
+    rdfs:label "Laboratorio Ardilla" ;
+    skos:definition "Grupo de investigación ficticio al que se atribuyen los papers de ejemplo." ;
+    skos:prefLabel "Laboratorio Ardilla" ;
+    kbw:describedByPage <https://kb.example.org/research/entities/ardilla-lab> ;
+    kbw:relatedTo <https://kb.example.org/research/concepts/agentic-search#topic>,
+        <https://kb.example.org/research/entities/rosa-nogales#topic> .
+
+<https://kb.example.org/research/entities/indice-denso#topic> a kbw:Tool ;
+    rdfs:label "Índice vectorial denso" ;
+    skos:definition "Estructura que almacena incrustaciones y responde consultas por vecino más cercano." ;
+    skos:prefLabel "Índice vectorial denso" ;
+    kbw:describedByPage <https://kb.example.org/research/entities/indice-denso> ;
+    kbw:realizes <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:worksWith <https://ejemplo.org/datasets/common-crawl> .
+
+<https://kb.example.org/research/references/skills/run-eval> a okf:ConceptDocument ;
+    dcterms:description "Instrucciones de ejecución que un runner sigue para producir un recibo." ;
+    dcterms:title "Cómo ejecutar la evaluación" ;
+    okf:conceptId "references/skills/run-eval" ;
+    okf:filePath "references/skills/run-eval.md" ;
+    okf:frontmatterType "reference" ;
+    okf:generatedAt "2026-08-03T07:50:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/human/jota> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/references/skills/> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/tags/agentes> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "agentes" .
+
+<https://kb.example.org/research/concepts/context-compaction#topic> a kbw:Idea ;
+    rdfs:label "Compactación de contexto" ;
+    skos:broaderTransitive <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    skos:definition "Resumir el historial de trabajo para que quepa en la ventana sin perder lo decisivo." ;
+    skos:prefLabel "Compactación de contexto" ;
+    skos:related <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:describedByPage <https://kb.example.org/research/concepts/context-compaction> ;
+    kbw:partOf <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    kbw:relatedTo <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> .
+
+<https://kb.example.org/research/entities/rosa-nogales#topic> a kbr:Researcher ;
+    rdfs:label "Rosa Nogales" ;
+    skos:definition "Autora ficticia del paper de búsqueda agéntica de 2026." ;
+    skos:prefLabel "Rosa Nogales" ;
+    kbw:describedByPage <https://kb.example.org/research/entities/rosa-nogales> ;
+    kbw:relatedTo <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    kbr:affiliatedWith <https://kb.example.org/research/entities/ardilla-lab#topic> .
+
+<https://kb.example.org/research/raw/> a okf:Directory .
+
+<https://kb.example.org/research/raw/ardilla-2026-agentic> a kbw:RawDocument ;
+    dcterms:description "Fragmentos literales del preprint, tal como se capturaron. No se editan nunca." ;
+    dcterms:title "Ardilla Lab (2026) — extracto verbatim" ;
+    kbw:capturedFrom <https://ejemplo.org/papers/ardilla-2026-agentic> ;
+    kbw:immutable true ;
+    kbw:layer kbw:Raw ;
+    okf:conceptId "raw/ardilla-2026-agentic" ;
+    okf:describes <https://ejemplo.org/papers/ardilla-2026-agentic> ;
+    okf:filePath "raw/ardilla-2026-agentic.md" ;
+    okf:frontmatterType "raw" ;
+    okf:generatedAt "2026-08-01T06:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/process/corpus-export> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/raw/> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/raw/lewis-2020-rag> a kbw:RawDocument ;
+    dcterms:description "Fragmentos literales del paper, tal como se capturaron. No se editan nunca." ;
+    dcterms:title "Lewis et al. (2020), RAG — extracto verbatim" ;
+    kbw:capturedFrom <https://ejemplo.org/papers/lewis-2020-rag> ;
+    kbw:immutable true ;
+    kbw:layer kbw:Raw ;
+    okf:conceptId "raw/lewis-2020-rag" ;
+    okf:describes <https://ejemplo.org/papers/lewis-2020-rag> ;
+    okf:filePath "raw/lewis-2020-rag.md" ;
+    okf:frontmatterType "raw" ;
+    okf:generatedAt "2026-08-01T06:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/process/corpus-export> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/raw/> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/sources/> a okf:Directory .
+
+<https://ejemplo.org/datasets/common-crawl> a kbr:Dataset ;
+    rdfs:label "Common Crawl" ;
+    skos:definition "Volcado abierto y periódico de la web." ;
+    skos:prefLabel "Common Crawl" ;
+    kbw:describedByPage <https://kb.example.org/research/entities/common-crawl> ;
+    kbw:relatedTo <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:worksWith <https://kb.example.org/research/entities/indice-denso#topic> .
+
+<https://ejemplo.org/papers/ardilla-2026-agentic> a kbw:SourceWork,
+        kbr:Paper ;
+    rdfs:label "Ardilla Lab (2026), búsqueda agéntica" ;
+    skos:definition "Sostiene que la recuperación en una pasada se queda corta en tareas de varios saltos." ;
+    skos:prefLabel "Ardilla Lab (2026), búsqueda agéntica" ;
+    kbw:describedByPage <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    kbw:extent "12 pp." ;
+    kbw:publishedOn "2026-03-04"^^xsd:date ;
+    kbw:sourceUrl <https://ejemplo.org/papers/ardilla-2026-agentic> ;
+    kbr:authoredBy <https://kb.example.org/research/entities/rosa-nogales#topic> ;
+    kbr:citationCount 42 ;
+    kbr:doi "10.0000/ejemplo.2026.agentic" ;
+    kbr:venue "Preprint (ficticio)" .
+
+<https://ejemplo.org/papers/lewis-2020-rag> a kbw:SourceWork,
+        kbr:Paper ;
+    rdfs:label "Lewis et al. (2020), RAG" ;
+    skos:definition "El paper que fija la formulación canónica de la recuperación aumentada." ;
+    skos:prefLabel "Lewis et al. (2020), RAG" ;
+    kbw:describedByPage <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:extent "19 pp." ;
+    kbw:publishedOn "2020-05-22"^^xsd:date ;
+    kbw:sourceUrl <https://ejemplo.org/papers/lewis-2020-rag> ;
+    kbr:citationCount 18400 ;
+    kbr:doi "10.0000/ejemplo.2020.rag" ;
+    kbr:venue "NeurIPS (ficticio)" .
+
+<https://kb.example.org/research/concepts/> a okf:Directory .
+
+<https://kb.example.org/research/concepts/context-compaction> a kbw:ConceptPage ;
+    dcterms:description "Resumir el historial de trabajo para que quepa en la ventana sin perder lo decisivo." ;
+    dcterms:title "Compactación de contexto" ;
+    dcat:keyword "agentes",
+        "contexto" ;
+    foaf:primaryTopic <https://kb.example.org/research/concepts/context-compaction#topic> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "concepts/context-compaction" ;
+    okf:filePath "concepts/context-compaction.md" ;
+    okf:frontmatterType "concept" ;
+    okf:generatedAt "2026-08-02T11:25:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/agentes>,
+        <https://kb.example.org/research/tags/contexto> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/concepts/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation> ;
+    okf:status okf:Draft ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/entities/ardilla-lab> a kbw:EntityPage ;
+    dcterms:description "Grupo de investigación ficticio al que se atribuyen los papers de ejemplo." ;
+    dcterms:title "Laboratorio Ardilla" ;
+    dcat:keyword "organizacion" ;
+    foaf:primaryTopic <https://kb.example.org/research/entities/ardilla-lab#topic> ;
+    kbw:citesSource <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "entities/ardilla-lab" ;
+    okf:filePath "entities/ardilla-lab.md" ;
+    okf:frontmatterType "entity" ;
+    okf:generatedAt "2026-08-02T12:10:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/organizacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/entities/rosa-nogales>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/entities/indice-denso> a kbw:EntityPage ;
+    dcterms:description "Estructura que almacena incrustaciones y responde consultas por vecino más cercano." ;
+    dcterms:title "Índice vectorial denso" ;
+    dcat:keyword "infraestructura",
+        "recuperacion" ;
+    foaf:primaryTopic <https://kb.example.org/research/entities/indice-denso#topic> ;
+    kbw:citesSource <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "entities/indice-denso" ;
+    okf:filePath "entities/indice-denso.md" ;
+    okf:frontmatterType "entity" ;
+    okf:generatedAt "2026-08-02T12:20:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/infraestructura>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:HumanReviewed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/human/jota> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/entities/indice-denso#verified-0> .
+
+<https://kb.example.org/research/tags/recuperacion> a skos:Concept ;
+    skos:inScheme <https://kb.example.org/research/tags/> ;
+    skos:prefLabel "recuperacion" .
+
+<https://w3id.org/okf/actor/process/nightly-citation-check> a okf:ProcessActor ;
+    rdfs:label "nightly-citation-check" ;
+    okf:actorString "process:nightly-citation-check" .
+
+<https://ejemplo.org/benchmarks/mteb> a kbr:Benchmark ;
+    rdfs:label "MTEB" ;
+    skos:definition "Banco de pruebas agregado para modelos de incrustación." ;
+    skos:prefLabel "MTEB" ;
+    kbw:describedByPage <https://kb.example.org/research/entities/mteb> ;
+    kbw:relatedTo <https://kb.example.org/research/computations/recall-at-10> ;
+    kbr:evaluates <https://kb.example.org/research/concepts/agentic-search#topic>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> .
+
+<https://kb.example.org/research/entities/> a okf:Directory .
+
+<https://kb.example.org/research/entities/common-crawl> a kbw:EntityPage ;
+    dcterms:description "Volcado abierto y periódico de la web." ;
+    dcterms:title "Common Crawl" ;
+    dcat:keyword "datos",
+        "web" ;
+    foaf:primaryTopic <https://ejemplo.org/datasets/common-crawl> ;
+    kbw:citesSource <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "entities/common-crawl" ;
+    okf:describes <https://ejemplo.org/datasets/common-crawl> ;
+    okf:filePath "entities/common-crawl.md" ;
+    okf:frontmatterType "entity" ;
+    okf:generatedAt "2026-08-02T12:05:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/datos>,
+        <https://kb.example.org/research/tags/web> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/indice-denso>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/entities/rosa-nogales> a kbw:EntityPage ;
+    dcterms:description "Autora ficticia del paper de búsqueda agéntica de 2026." ;
+    dcterms:title "Rosa Nogales" ;
+    dcat:keyword "persona" ;
+    foaf:primaryTopic <https://kb.example.org/research/entities/rosa-nogales#topic> ;
+    kbw:citesSource <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "entities/rosa-nogales" ;
+    okf:filePath "entities/rosa-nogales.md" ;
+    okf:frontmatterType "entity" ;
+    okf:generatedAt "2026-08-02T12:12:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/persona> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/entities/ardilla-lab>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:Unverified .
+
+<https://kb.example.org/research/computations/recall-at-10> a okf:AttestedComputation ;
+    dcterms:description "La manera sancionada de calcular la métrica de recuperación que citan estas páginas." ;
+    dcterms:title "Recall@10 sobre MTEB" ;
+    dcat:keyword "evaluacion",
+        "metrica" ;
+    kbw:relatedTo <https://ejemplo.org/benchmarks/mteb>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    okf:citesSourceId "protocolo" ;
+    okf:computationText """def recall_at_10(split: str, model_id: str) -> float:
+    hits = load_runs(split=split, model=model_id)
+    return sum(1 for h in hits if h.rank <= 10) / len(hits)""" ;
+    okf:conceptId "computations/recall-at-10" ;
+    okf:derivedFromSource <https://ejemplo.org/benchmarks/mteb/protocolo> ;
+    okf:filePath "computations/recall-at-10.md" ;
+    okf:frontmatterType "Attested Computation" ;
+    okf:generatedAt "2026-08-03T08:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasAttester <https://kb.example.org/research/computations/recall-at-10#attester> ;
+    okf:hasExecutor <https://kb.example.org/research/computations/recall-at-10#executor> ;
+    okf:hasParameter <https://kb.example.org/research/computations/recall-at-10#param-model-id>,
+        <https://kb.example.org/research/computations/recall-at-10#param-split> ;
+    okf:hasSourceReference <https://kb.example.org/research/computations/recall-at-10#source-protocolo> ;
+    okf:hasTag <https://kb.example.org/research/tags/evaluacion>,
+        <https://kb.example.org/research/tags/metrica> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/computations/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/mteb> ;
+    okf:runtimeName "python" ;
+    okf:staleAfter "2027-01-31"^^xsd:date ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:HumanReviewed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/human/jota> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/computations/recall-at-10#verified-0> .
+
+<https://kb.example.org/research/concepts/agentic-search#topic> a kbr:Method ;
+    rdfs:label "Búsqueda agéntica" ;
+    skos:definition "Dejar que el agente emita sus propias consultas iterativamente en lugar de recuperar una vez." ;
+    skos:prefLabel "Búsqueda agéntica" ;
+    skos:related <https://kb.example.org/research/concepts/context-compaction#topic> ;
+    kbw:buildsOn <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:contrastsWith <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:describedByPage <https://kb.example.org/research/concepts/agentic-search> ;
+    kbw:relatedTo <https://kb.example.org/research/concepts/context-compaction#topic>,
+        <https://kb.example.org/research/entities/ardilla-lab#topic>,
+        <https://kb.example.org/research/entities/rosa-nogales#topic> ;
+    kbr:evaluatedOn <https://ejemplo.org/benchmarks/mteb> ;
+    kbr:outperforms <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> .
+
+<https://kb.example.org/research/entities/mteb> a kbw:EntityPage ;
+    dcterms:description "Banco de pruebas agregado para modelos de incrustación." ;
+    dcterms:title "MTEB" ;
+    dcat:keyword "evaluacion",
+        "recuperacion" ;
+    foaf:primaryTopic <https://ejemplo.org/benchmarks/mteb> ;
+    kbw:citesSource <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "entities/mteb" ;
+    okf:describes <https://ejemplo.org/benchmarks/mteb> ;
+    okf:filePath "entities/mteb.md" ;
+    okf:frontmatterType "entity" ;
+    okf:generatedAt "2026-08-02T12:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/evaluacion>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/entities/> ;
+    okf:linksTo <https://kb.example.org/research/computations/recall-at-10>,
+        <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:HumanReviewed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/human/jota> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/entities/mteb#verified-0> .
+
+<https://w3id.org/okf/actor/agent/reference_agent/opus-5> a okf:SoftwareActor ;
+    rdfs:label "reference_agent/opus-5" ;
+    okf:actorString "reference_agent/opus-5" .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> a kbr:Method ;
+    rdfs:label "Recuperación aumentada por generación" ;
+    skos:definition "Recuperar pasajes de un índice externo y condicionar la generación con ellos." ;
+    skos:prefLabel "Recuperación aumentada por generación" ;
+    kbw:contrastsWith <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    kbw:describedByPage <https://kb.example.org/research/concepts/retrieval-augmented-generation> ;
+    kbw:implementedBy <https://kb.example.org/research/entities/indice-denso#topic> ;
+    kbw:relatedTo <https://kb.example.org/research/computations/recall-at-10> ;
+    kbw:requiresPrerequisite <https://kb.example.org/research/concepts/context-compaction#topic> ;
+    kbr:evaluatedOn <https://ejemplo.org/benchmarks/mteb> ;
+    kbr:trainedOn <https://ejemplo.org/datasets/common-crawl> .
+
+<https://w3id.org/okf/actor/human/jota> a okf:HumanActor ;
+    rdfs:label "jota" ;
+    okf:actorString "human:jota" .
+
+<https://kb.example.org/research/concepts/agentic-search> a kbr:MethodPage ;
+    dcterms:description "Dejar que el agente emita sus propias consultas iterativamente en lugar de recuperar una vez." ;
+    dcterms:title "Búsqueda agéntica" ;
+    dcat:keyword "agentes",
+        "recuperacion" ;
+    foaf:primaryTopic <https://kb.example.org/research/concepts/agentic-search#topic> ;
+    kbw:citesSource <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    kbw:hasContradiction <https://kb.example.org/research/concepts/agentic-search#contradiction-0> ;
+    kbw:hasQuotation <https://kb.example.org/research/concepts/agentic-search#quote-0> ;
+    kbw:layer kbw:Synthesized ;
+    okf:citesSourceId "ardilla",
+        "trazas" ;
+    okf:conceptId "concepts/agentic-search" ;
+    okf:derivedFromSource <https://kb.example.org/research/scope/todas-las-trazas-de-agente-del-banco-interno-de-evaluacion>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    okf:filePath "concepts/agentic-search.md" ;
+    okf:frontmatterType "method" ;
+    okf:generatedAt "2026-08-02T11:20:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasSourceReference <https://kb.example.org/research/concepts/agentic-search#source-ardilla>,
+        <https://kb.example.org/research/concepts/agentic-search#source-trazas> ;
+    okf:hasTag <https://kb.example.org/research/tags/agentes>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/concepts/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/context-compaction>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/ardilla-lab>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/entities/rosa-nogales>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic> ;
+    okf:staleAfter "2026-12-31"^^xsd:date ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:MachineConfirmed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/process/nightly-citation-check> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/concepts/agentic-search#verified-0> .
+
+<https://kb.example.org/research/concepts/retrieval-augmented-generation> a kbr:MethodPage ;
+    dcterms:description "Recuperar pasajes de un índice externo y condicionar la generación con ellos." ;
+    dcterms:title "Recuperación aumentada por generación" ;
+    dcat:keyword "generacion",
+        "nucleo",
+        "recuperacion" ;
+    foaf:primaryTopic <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:citesSource <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    kbw:hasQuotation <https://kb.example.org/research/concepts/retrieval-augmented-generation#quote-0> ;
+    kbw:layer kbw:Synthesized ;
+    okf:citesSourceId "encuesta-rag",
+        "lewis-rag" ;
+    okf:conceptId "concepts/retrieval-augmented-generation" ;
+    okf:derivedFromSource <https://ejemplo.org/encuestas/rag-2025>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:extraField <https://kb.example.org/research/concepts/retrieval-augmented-generation#field-reading-time> ;
+    okf:filePath "concepts/retrieval-augmented-generation.md" ;
+    okf:frontmatterType "method" ;
+    okf:generatedAt "2026-08-02T11:15:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasSourceReference <https://kb.example.org/research/concepts/retrieval-augmented-generation#source-encuesta-rag>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#source-lewis-rag> ;
+    okf:hasTag <https://kb.example.org/research/tags/generacion>,
+        <https://kb.example.org/research/tags/nucleo>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/concepts/> ;
+    okf:linksTo <https://kb.example.org/research/computations/recall-at-10>,
+        <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/context-compaction>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/entities/indice-denso>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:staleAfter "2027-02-01"^^xsd:date ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:HumanReviewed ;
+    okf:unresolvedLinkTarget "./cross-encoder-reranking.md" ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/human/jota>,
+        <https://w3id.org/okf/actor/process/nightly-citation-check> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/concepts/retrieval-augmented-generation#verified-0>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#verified-1> .
+
+<https://kb.example.org/research/tags/> a skos:ConceptScheme .
+
+<https://kb.example.org/research/sources/lewis-2020-rag> a kbr:PaperPage,
+        okf:Source ;
+    dcterms:description "El paper que fija la formulación canónica de la recuperación aumentada." ;
+    dcterms:title "Lewis et al. (2020), RAG" ;
+    dcat:keyword "fundacional",
+        "recuperacion" ;
+    foaf:primaryTopic <https://ejemplo.org/papers/lewis-2020-rag> ;
+    kbw:coversTopic <https://ejemplo.org/benchmarks/mteb>,
+        <https://ejemplo.org/datasets/common-crawl>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:hasQuotation <https://kb.example.org/research/sources/lewis-2020-rag#quote-0>,
+        <https://kb.example.org/research/sources/lewis-2020-rag#quote-1> ;
+    kbw:hasRawCapture <https://kb.example.org/research/raw/lewis-2020-rag> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "sources/lewis-2020-rag" ;
+    okf:describes <https://ejemplo.org/papers/lewis-2020-rag> ;
+    okf:filePath "sources/lewis-2020-rag.md" ;
+    okf:frontmatterType "paper" ;
+    okf:generatedAt "2026-08-02T10:00:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/fundacional>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/sources/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/raw/lewis-2020-rag> ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:HumanReviewed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/human/jota> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/sources/lewis-2020-rag#verified-0> .
+
+<https://kb.example.org/research/sources/ardilla-2026-agentic> a kbr:PaperPage,
+        okf:Source ;
+    dcterms:description "Sostiene que la recuperación en una pasada se queda corta en tareas de varios saltos." ;
+    dcterms:title "Ardilla Lab (2026), búsqueda agéntica" ;
+    dcat:keyword "agentes",
+        "recuperacion" ;
+    foaf:primaryTopic <https://ejemplo.org/papers/ardilla-2026-agentic> ;
+    kbw:coversTopic <https://ejemplo.org/benchmarks/mteb>,
+        <https://kb.example.org/research/concepts/agentic-search#topic>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation#topic> ;
+    kbw:hasQuotation <https://kb.example.org/research/sources/ardilla-2026-agentic#quote-0> ;
+    kbw:hasRawCapture <https://kb.example.org/research/raw/ardilla-2026-agentic> ;
+    kbw:layer kbw:Synthesized ;
+    okf:conceptId "sources/ardilla-2026-agentic" ;
+    okf:describes <https://ejemplo.org/papers/ardilla-2026-agentic> ;
+    okf:filePath "sources/ardilla-2026-agentic.md" ;
+    okf:frontmatterType "paper" ;
+    okf:generatedAt "2026-08-02T10:30:00+00:00"^^xsd:dateTime ;
+    okf:generatedBy <https://w3id.org/okf/actor/agent/reference_agent/opus-5> ;
+    okf:hasTag <https://kb.example.org/research/tags/agentes>,
+        <https://kb.example.org/research/tags/recuperacion> ;
+    okf:inBundle kb: ;
+    okf:inDirectory <https://kb.example.org/research/sources/> ;
+    okf:linksTo <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/entities/rosa-nogales>,
+        <https://kb.example.org/research/raw/ardilla-2026-agentic> ;
+    okf:staleAfter "2027-03-04"^^xsd:date ;
+    okf:status okf:Stable ;
+    okf:trustTier okf:MachineConfirmed ;
+    okf:verifiedByActor <https://w3id.org/okf/actor/process/nightly-citation-check> ;
+    okf:wasVerifiedBy <https://kb.example.org/research/sources/ardilla-2026-agentic#verified-0> .
+
+kb: a okf:Bundle ;
+    dcterms:title "research-bundle" ;
+    okf:hasDocument kb:SCHEMA,
+        <https://kb.example.org/research/computations/index>,
+        <https://kb.example.org/research/computations/recall-at-10>,
+        <https://kb.example.org/research/concepts/agentic-search>,
+        <https://kb.example.org/research/concepts/context-compaction>,
+        <https://kb.example.org/research/concepts/index>,
+        <https://kb.example.org/research/concepts/retrieval-augmented-generation>,
+        <https://kb.example.org/research/entities/ardilla-lab>,
+        <https://kb.example.org/research/entities/common-crawl>,
+        <https://kb.example.org/research/entities/index>,
+        <https://kb.example.org/research/entities/indice-denso>,
+        <https://kb.example.org/research/entities/mteb>,
+        <https://kb.example.org/research/entities/rosa-nogales>,
+        kb:index,
+        kb:log,
+        <https://kb.example.org/research/raw/ardilla-2026-agentic>,
+        <https://kb.example.org/research/raw/index>,
+        <https://kb.example.org/research/raw/lewis-2020-rag>,
+        <https://kb.example.org/research/references/index>,
+        <https://kb.example.org/research/references/skills/run-eval>,
+        <https://kb.example.org/research/sources/ardilla-2026-agentic>,
+        <https://kb.example.org/research/sources/index>,
+        <https://kb.example.org/research/sources/lewis-2020-rag> ;
+    okf:hasSubdirectory <https://kb.example.org/research/computations/>,
+        <https://kb.example.org/research/concepts/>,
+        <https://kb.example.org/research/entities/>,
+        <https://kb.example.org/research/raw/>,
+        <https://kb.example.org/research/references/>,
+        <https://kb.example.org/research/sources/> ;
+    okf:okfVersion "0.2" .
+

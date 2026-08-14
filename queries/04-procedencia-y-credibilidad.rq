@@ -1,0 +1,30 @@
+# ¿De dónde sale esto y cuánto me fío de la fuente?
+#
+# OKF registra señales objetivas por fuente y se niega a almacenar una
+# puntuación, porque una puntuación es subjetiva, no portable entre consumidores
+# y se queda obsoleta. La credibilidad se INFIERE en el momento de consumir, que
+# es exactamente lo que hace esta consulta: reúne las señales y deja el juicio a
+# quien pregunta.
+
+PREFIX okf:     <https://w3id.org/okf/ns#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?pagina ?fuente ?autor ?usos ?desde ?hasta ?modificada
+WHERE {
+    ?doc okf:conceptId ?pagina ;
+         okf:hasSourceReference ?ref .
+    ?ref prov:entity ?entidad .
+
+    OPTIONAL { ?entidad dcterms:title    ?fuente }
+    OPTIONAL { ?entidad okf:sourceScope  ?fuente }
+    OPTIONAL { ?entidad dcterms:modified ?modificada }
+    OPTIONAL { ?entidad okf:sourceAuthor/okf:actorString ?autor }
+
+    OPTIONAL { ?ref okf:usageCount ?usos }
+    OPTIONAL {
+        ?ref okf:usageWindow ?w .
+        ?w okf:windowFrom ?desde ; okf:windowTo ?hasta .
+    }
+}
+ORDER BY ?pagina DESC(?usos)

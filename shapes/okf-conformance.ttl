@@ -1,0 +1,276 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix okfsh:   <https://w3id.org/okf/shapes#> .
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+#################################################################
+#  Conformidad OKF v0.2, en SHACL
+#
+#  OKF es deliberadamente permisivo: un consumidor NO DEBE rechazar un
+#  bundle por campos opcionales ausentes, tipos desconocidos, claves
+#  extra, enlaces rotos ni índices que falten. Estos shapes respetan esa
+#  postura y por eso reservan sh:Violation para las tres reglas duras de
+#  la §11; todo lo demás es sh:Warning o sh:Info.
+#
+#  Un aviso aquí no dice «esto está mal», dice «esto se puede consumir,
+#  pero con menos garantías».
+#################################################################
+
+okfsh: a owl:Ontology ;
+    rdfs:label   "Conformidad OKF v0.2 (SHACL)"@es ;
+    sh:declare [ sh:prefix "okf"  ; sh:namespace "https://w3id.org/okf/ns#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "xsd"  ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+#################################################################
+#  Reglas duras (§11)
+#################################################################
+
+okfsh:ConceptDocumentShape a sh:NodeShape ;
+    sh:targetClass okf:ConceptDocument ;
+    rdfs:label "Documento de concepto"@es ;
+
+    sh:property [
+        sh:path        okf:frontmatterType ;
+        sh:minCount    1 ;
+        sh:datatype    xsd:string ;
+        sh:minLength   1 ;
+        sh:severity    sh:Violation ;
+        sh:message     "Todo documento de concepto debe declarar un `type` no vacío: es el único campo obligatorio de OKF." ;
+    ] ;
+    sh:property [
+        sh:path        okf:conceptId ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:message     "Un documento tiene exactamente un identificador: su ruta sin .md." ;
+    ] ;
+    sh:property [
+        sh:path        okf:status ;
+        sh:maxCount    1 ;
+        sh:in          ( okf:Draft okf:Stable okf:Deprecated ) ;
+        sh:message     "`status` solo admite draft, stable o deprecated." ;
+    ] ;
+    sh:property [
+        sh:path        okf:staleAfter ;
+        sh:maxCount    1 ;
+        sh:datatype    xsd:date ;
+        sh:message     "`stale_after` es una fecha absoluta YYYY-MM-DD, no un TTL relativo." ;
+    ] ;
+    sh:property [
+        sh:path        okf:generatedAt ;
+        sh:maxCount    1 ;
+        sh:datatype    xsd:dateTime ;
+        sh:severity    sh:Warning ;
+        sh:message     "`generated.at` debería ser una marca ISO 8601 con hora." ;
+    ] ;
+    sh:property [
+        sh:path        dcterms:description ;
+        sh:maxCount    1 ;
+        sh:severity    sh:Warning ;
+        sh:message     "Una sola frase de `description`: la consumen los índices, los fragmentos de búsqueda y las vistas previas." ;
+    ] .
+
+okfsh:ReservedDocumentShape a sh:NodeShape ;
+    sh:targetClass okf:ReservedDocument ;
+    rdfs:label "Fichero reservado"@es ;
+    sh:property [
+        sh:path        okf:frontmatterType ;
+        sh:maxCount    0 ;
+        sh:severity    sh:Violation ;
+        sh:message     "`index.md` y `log.md` no son documentos de concepto y no llevan `type`." ;
+    ] .
+
+okfsh:BundleShape a sh:NodeShape ;
+    sh:targetClass okf:Bundle ;
+    sh:property [
+        sh:path        okf:okfVersion ;
+        sh:maxCount    1 ;
+        sh:pattern     "^[0-9]+\\.[0-9]+$" ;
+        sh:severity    sh:Warning ;
+        sh:message     "`okf_version` se escribe <mayor>.<menor>, y solo en el index.md raíz." ;
+    ] .
+
+#################################################################
+#  Familia de procedencia
+#################################################################
+
+okfsh:SourceReferenceShape a sh:NodeShape ;
+    sh:targetClass okf:SourceReference ;
+    rdfs:label "Entrada de `sources`"@es ;
+    sh:property [
+        sh:path        prov:entity ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:severity    sh:Violation ;
+        sh:message     "`resource` es obligatorio dentro de una entrada de `sources`: sin él la cita no apunta a nada." ;
+    ] ;
+    sh:property [
+        sh:path        okf:sourceId ;
+        sh:maxCount    1 ;
+        sh:message     "Un `id` por entrada; es la clave con la que el cuerpo atribuye afirmaciones." ;
+    ] ;
+    .
+
+okfsh:UsageWindowRequiredShape a sh:NodeShape ;
+    sh:targetClass okf:SourceReference ;
+    sh:severity    sh:Warning ;
+    sh:sparql [
+        sh:message     "Hay `usage_count` sin `usage_window`: un recuento sin ventana no es interpretable." ;
+        sh:prefixes    okfsh: ;
+        sh:select      """
+            SELECT $this WHERE {
+                $this okf:usageCount ?count .
+                FILTER NOT EXISTS { $this okf:usageWindow ?w }
+            }
+        """ ;
+    ] .
+
+okfsh:UsageWindowShape a sh:NodeShape ;
+    sh:targetClass okf:UsageWindow ;
+    sh:property [ sh:path okf:windowFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path okf:windowTo   ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+okfsh:AttributionIntegrityShape a sh:NodeShape ;
+    sh:targetClass okf:ConceptDocument ;
+    rdfs:label "Integridad de la atribución por afirmación"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "El cuerpo atribuye una afirmación con una nota al pie cuya etiqueta no existe en `sources`." ;
+        sh:prefixes okfsh: ;
+        sh:select   """
+            SELECT $this ?label WHERE {
+                $this okf:citesSourceId ?label .
+                FILTER NOT EXISTS {
+                    $this okf:hasSourceReference ?ref .
+                    ?ref okf:sourceId ?label .
+                }
+            }
+        """ ;
+    ] .
+
+#################################################################
+#  Familia de confianza
+#################################################################
+
+okfsh:VerificationShape a sh:NodeShape ;
+    sh:targetClass okf:Verification ;
+    sh:property [
+        sh:path        prov:wasAssociatedWith ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:severity    sh:Violation ;
+        sh:message     "Una verificación sin actor no verifica nada: `by` es obligatorio." ;
+    ] ;
+    sh:property [
+        sh:path        prov:endedAtTime ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:severity    sh:Warning ;
+        sh:message     "Sin `at` no se puede saber cuán reciente es la verificación." ;
+    ] .
+
+okfsh:ActorShape a sh:NodeShape ;
+    sh:targetClass okf:Actor ;
+    sh:property [
+        sh:path        okf:actorString ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:message     "Todo actor conserva su forma literal del frontmatter." ;
+    ] .
+
+okfsh:TrustTierShape a sh:NodeShape ;
+    sh:targetClass okf:ConceptDocument ;
+    rdfs:label "Coherencia del nivel de confianza"@es ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message  "El nivel de confianza no concuerda con `verified`: hay un verificador humano pero no está marcado como revisado por humano." ;
+        sh:prefixes okfsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                $this okf:verifiedByActor ?actor .
+                ?actor a okf:HumanActor .
+                FILTER NOT EXISTS { $this okf:trustTier okf:HumanReviewed }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message  "Se declara nivel de confianza sin ninguna verificación que lo sostenga." ;
+        sh:prefixes okfsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                { $this okf:trustTier okf:HumanReviewed } UNION { $this okf:trustTier okf:MachineConfirmed }
+                FILTER NOT EXISTS { $this okf:wasVerifiedBy ?v }
+            }
+        """ ;
+    ] .
+
+#################################################################
+#  Ciclo de vida
+#################################################################
+
+okfsh:FreshnessShape a sh:NodeShape ;
+    sh:targetClass okf:ConceptDocument ;
+    rdfs:label "Frescura"@es ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        sh:message  "Documento rancio: hoy es igual o posterior a su `stale_after`. Un consumidor debería avisar o negarse a mostrarlo. (La comparación es léxica sobre fechas ISO, que ordenan igual que como fechas.)" ;
+        sh:prefixes okfsh: ;
+        sh:select   """
+            SELECT $this WHERE {
+                $this okf:staleAfter ?date .
+                BIND (SUBSTR(STR(NOW()), 1, 10) AS ?today)
+                FILTER (STR(?date) <= ?today)
+            }
+        """ ;
+    ] .
+
+#################################################################
+#  Computaciones atestadas
+#################################################################
+
+okfsh:AttestedComputationShape a sh:NodeShape ;
+    sh:targetClass okf:AttestedComputation ;
+    rdfs:label "Computación atestada"@es ;
+    sh:property [
+        sh:path        okf:runtimeName ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:severity    sh:Violation ;
+        sh:message     "`runtime` es obligatorio en este tipo: es lo que define qué significan los parámetros." ;
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path okf:computationText     ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path okf:computationResource ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "Una computación atestada tiene su computación en el cuerpo bajo `# Computation` o en el fichero que señala `computation`, pero en alguno de los dos." ;
+    sh:property [
+        sh:path        okf:hasExecutor ;
+        sh:maxCount    1 ;
+        sh:severity    sh:Warning ;
+        sh:message     "Sin ejecutor nadie puede producir el recibo que el atestador inspecciona." ;
+    ] ;
+    sh:property [
+        sh:path        okf:hasAttester ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:severity    sh:Warning ;
+        sh:message     "Sin atestador la computación es sancionada pero no comprobable: queda la procedencia, se pierde la atestación." ;
+    ] .
+
+okfsh:ExecutorShape a sh:NodeShape ;
+    sh:targetClass okf:Executor ;
+    sh:property [
+        sh:path        okf:executorResource ;
+        sh:minCount    1 ; sh:maxCount 1 ;
+        sh:message     "El ejecutor señala las instrucciones o el código que se ejecutan." ;
+    ] ;
+    sh:property [
+        sh:path        okf:receiptField ;
+        sh:minCount    1 ;
+        sh:severity    sh:Warning ;
+        sh:message     "Sin campos de recibo declarados, el atestador no sabe qué evidencia esperar." ;
+    ] .
+
+okfsh:ParameterShape a sh:NodeShape ;
+    sh:targetClass okf:Parameter ;
+    sh:property [ sh:path okf:parameterName ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path okf:parameterType ; sh:maxCount 1 ; sh:severity sh:Warning ;
+                  sh:message "Un parámetro sin tipo deja de ser un hueco tipado y vuelve a ser texto libre." ] ;
+    sh:property [ sh:path okf:required ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .

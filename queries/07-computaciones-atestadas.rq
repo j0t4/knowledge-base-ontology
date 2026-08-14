@@ -1,0 +1,28 @@
+# El inventario de cifras sancionadas: qué se puede calcular de forma atestada,
+# con qué runtime, qué parámetros admite y en qué estado de confianza está.
+#
+# Como cada computación es su propio concepto, una puede estar fresca mientras
+# otra ha pasado su fecha de caducidad, y cada una se atesta en su propia
+# ejecución. Esta consulta es lo que un consumidor lee antes de decidir si
+# muestra un número o se niega a mostrarlo.
+
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX okf: <https://w3id.org/okf/ns#>
+
+SELECT ?computacion ?runtime
+       (GROUP_CONCAT(CONCAT(?param, ":", ?tipo); separator=", ") AS ?parametros)
+       ?caduca ?confianza ?atestador
+WHERE {
+    ?c a/rdfs:subClassOf* okf:AttestedComputation ;
+       okf:conceptId ?computacion ;
+       okf:runtimeName ?runtime .
+
+    OPTIONAL {
+        ?c okf:hasParameter ?p .
+        ?p okf:parameterName ?param ; okf:parameterType ?tipo .
+    }
+    OPTIONAL { ?c okf:staleAfter ?caduca }
+    OPTIONAL { ?c okf:trustTier ?t BIND(REPLACE(STR(?t), "^.*#", "") AS ?confianza) }
+    OPTIONAL { ?c okf:hasAttester/okf:attesterResource ?atestador }
+}
+GROUP BY ?computacion ?runtime ?caduca ?confianza ?atestador

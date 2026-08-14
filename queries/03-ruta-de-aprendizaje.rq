@@ -1,0 +1,21 @@
+# ¿Qué tengo que entender antes, y en qué orden?
+#
+# Recorre transitivamente prerrequisitos y «se construye sobre». Una ruta de
+# aprendizaje es un cierre transitivo, y un cierre transitivo es justamente lo
+# que un montón de ficheros markdown no puede darte sin que alguien lo recorra
+# a mano abriendo página tras página.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?destino ?requisito
+WHERE {
+    ?pagina okf:conceptId "concepts/agentic-search" ;
+            <http://xmlns.com/foaf/0.1/primaryTopic> ?tema .
+    ?tema skos:prefLabel ?destino .
+
+    ?tema (kbw:requiresPrerequisite|kbw:buildsOn)+ ?previo .
+    ?previo skos:prefLabel ?requisito .
+}
+ORDER BY ?requisito
