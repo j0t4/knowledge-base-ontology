@@ -1,0 +1,432 @@
+# Concepts
+
+Ideas, techniques, patterns, and mental models mined from the videos. Grouped by theme.
+
+## Procesamiento de texto
+- [Atestación remota del hardware](atestacion-remota.md) - Proceso del onboarding donde el emisor interroga al dispositivo para verificar que es hardware auténtico e inviolable, no un emulador, mediante certificado de atestación.
+- [Comparar hashes con awk](awk-comparar-hash.md) - Con NR==1 se guarda el hash de referencia en una variable y se compara contra las siguientes líneas.
+- [Imprimir la línea anterior con awk](awk-linea-anterior.md) - Acumular la línea actual en una variable y, al encontrar el patrón, imprimir la guardada antes de reasignar.
+- [awk NR==25](awk-nr.md) - NR (number of records) guarda el número de la línea actual; si NR==25, imprimir la línea.
+- [awk '/get/{print $0}'](awk-patron.md) - awk procesa el fichero de arriba a abajo: el patrón entre barras y la acción de imprimir la línea.
+- [Sumar con awk](awk-suma.md) - awk '{sum=sum+$1} END {print sum}' acumula cada línea en una variable e imprime el total al final.
+- [Tabuladores con awk](awk-tabulador.md) - awk '/\\t/' imprime las líneas que contienen un tabulador sin más complicaciones.
+- [basename: el nombre sin el path](basename.md) - basename procesa una ruta y extrae solo el nombre del fichero; con -a acepta varios parámetros.
+- [Crawler en bash con cola](crawler-propio.md) - Crawler minimalista: fichero de cola + fichero de URLs únicas; extrae hrefs con grep -oP, procesa con head/sed -i/sort -u y evita duplicados con grep -qx.
+- [Diccionario de contraseñas desde la web](diccionario-personalizado.md) - Generar un diccionario personalizado extrayendo palabras visibles del sitio con sed y tr, limpiando puntuación con regex de inicio/fin de string.
+- [dirname + sort -u](dirname-duplicados.md) - dirname extrae el directorio de cada path y sort -u elimina los repetidos.
+- [Descubrimiento del objetivo con grep -R](discovery-con-grep.md) - Buscar la subred escrita en cualquier fichero del sistema con grep -R, excluyendo /sys /proc /dev /run, para encontrar scripts que revelen IP y puerto del objetivo.
+- [dracut vs initramfs-tools](dracut.md) - Generador de initramfs modular de Fedora/Arch/openSUSE que incluye systemd-gpt-auto-generator; Debian usa initramfs-tools que no lo incluye y choca con el autodescubrimiento.
+- [ELF (Executable and Linkable Format)](elf.md) - El formato de los ejecutables y objetos de Linux, sean con dependencias estáticas o dinámicas.
+- [find + basename + grep](find-basename-grep.md) - Extraer solo el nombre del fichero con basename y filtrar por primer carácter con grep -E '^[0-9]'.
+- [find -delete](find-delete.md) - Igual que find tiene -exec, tiene -delete: elimina directamente todo lo encontrado.
+- [find -name '*.doc' -delete](find-delete-doc.md) - find localiza los .doc recursivamente con -name y -delete los elimina.
+- [Sintaxis de find -exec](find-exec-sintaxis.md) - find -exec exige terminar con un carácter escapado y punto y coma (\\;).
+- [find -name '(0-9)*' -printf](find-name-printf.md) - Un único find: filtrar por patrón de nombre y formatear la salida solo con el nombre.
+- [find con -not y -exec](find-not-name.md) - Eliminar con un solo comando: find -type f -not -name ... -exec rm {} ;
+- [find -printf '%h' para el directorio padre](find-printf-h.md) - El operando %h de find -printf devuelve el path del directorio padre, sin el nombre del fichero.
+- [find -printf '%p' para rutas relativas](find-printf-p.md) - El operando %p de find -printf devuelve el path relativo desde el directorio actual.
+- [find desde la raíz para descubrir pistas](find-raiz.md) - Enumerar el sistema completo con find / en busca de ficheros y directorios que revelen la ruta de ataque.
+- [Contar ficheros con find | wc -l](find-wc.md) - find . -type f lista los ficheros y wc -l cuenta las líneas: el número de ficheros.
+- [find + xargs grep](find-xargs-grep.md) - find localiza los ficheros y xargs los pasa como argumentos a grep -h.
+- [grep + cut + uniq](grep-cut-uniq.md) - La salida de grep se recorta con cut por los dos puntos y se eliminan repeticiones con uniq.
+- [Construir un diccionario con grep](grep-diccionario.md) - Extraer de documentos (notas de Obsidian) todas las cadenas de una longitud concreta para montar un wordlist a medida.
+- [grep -l: solo nombres de fichero](grep-l.md) - -l elimina el output normal de grep y en su lugar escribe el nombre del fichero que contiene el patrón.
+- [grep para patrones en ficheros](grep-patron.md) - grep patrón fichero imprime las líneas que contienen el patrón; es el comando natural para buscarlo.
+- [grep con el comodín punto](grep-punto.md) - grep '.' imprime todas las líneas que contengan al menos un carácter.
+- [grep -r con expresiones extendidas](grep-recursivo.md) - -r busca recursivamente dentro de los ficheros y -E activa las expresiones regulares extendidas.
+- [grep -r y -h](grep-rh.md) - -r busca recursivamente en los subdirectorios y -h suprime el nombre del archivo en la salida.
+- [Buscar tabuladores con grep -P](grep-tabulador.md) - grep -P '\\t' fichero encuentra las líneas con tabulador usando un patrón compatible con Perl.
+- [Iterar un diccionario de nombres con xargs](iterar-dict-xargs.md) - Probar cada nombre candidato de dict.txt contra el directorio restringido hasta acertar el fichero que esconde la contraseña.
+- [El comando man](man.md) - El paginador de los manuales del sistema: man comando muestra su documentación de uso.
+- [Eliminar duplicados sin ordenar](orden-sin-sort.md) - Cuando el orden importa, uniq no vale: se mantiene el orden guardando lo visto en un array.
+- [Ordenación carácter a carácter](ordenacion-caracter.md) - sort sin opciones ordena lexicográficamente, carácter a carácter, lo que con IPs produce un orden numérico parcial.
+- [Parsear salida de netstat](parsear-netstat.md) - Filtrar conexiones tcp (no tcp6) en estado LISTEN y extraer los puertos con grep, awk y cut.
+- [Parsear con grep, cut, awk y sed](parsing-bash.md) - Cadena de filtrado de texto en bash puro: grep para seleccionar líneas, cut/awk para campos, sed para sustituciones.
+- [Patrón regex de una IP](patron-ip.md) - '([0-9]{1,3}\\.){3}[0-9]{1,3}': cuatro bloques de uno a tres dígitos separados por puntos.
+- [El operando =~ para expresiones regulares](regex-igual-virgulilla.md) - Comparar un string contra una expresión regular en dobles corchetes: [[ $s =~ patrón ]].
+- [sed -n '/get/p'](sed-n-p.md) - -n suprime la impresión por defecto y el patrón con p imprime solo las líneas que lo contienen.
+- [Quitar el path con sed](sed-quitar-path.md) - Con sed -E se sustituye la parte de cada línea hasta la última barra por nada.
+- [sort por columnas](sort-columnas.md) - Ordenar por una columna concreta indicando el separador (-t) y la clave (-k) numérica.
+- [sort con -t y -k](sort-keys.md) - Ordenar por campos concretos del nombre: -t fija el delimitador y -k las posiciones de cada clave de ordenación.
+- [Ordenar numéricamente con sort -n](sort-n.md) - Ordenar un array antes de iterar para que las parejas queden consecutivas y el solitario se detecte comparando de dos en dos.
+- [uniq y sort -u](sort-u-uniq.md) - Eliminar líneas repetidas con uniq, o ahorrar la tubería usando directamente sort -u.
+- [Contar únicos con sort -u y wc -l](sort-u-wc.md) - sort -u elimina duplicados y wc -l cuenta las líneas resultantes.
+- [sort -u -n -r](sort-unico.md) - Ordenar numéricamente de mayor a menor eliminando duplicados con una sola llamada a sort.
+- [uniq -d: duplicados contiguos](uniq-d.md) - uniq -d filtra de un listado ordenado las líneas contiguas que se hayan repetido.
+
+## Comandos esenciales
+- [El comando cat](cat.md) - Concatena ficheros e imprime en la salida estándar; sin argumentos, recoge la entrada estándar.
+- [cat para imprimir contenidos](cat-contenidos.md) - cat fichero vuelca el contenido a la salida estándar; es la forma natural de imprimirlo.
+- [Opciones de cat](cat-opciones.md) - -n numera líneas, -b solo las no vacías, -s elimina vacías, -E marca fin de línea, -T tabulaciones y -v expone no imprimibles.
+- [El comando cd](cd.md) - Cambia el directorio de trabajo al pasado por parámetro; es un builtin de la shell.
+- [cd con enlaces simbólicos](cd-enlaces.md) - Por defecto cd sigue los enlaces simbólicos (-L); con -P los resuelve y usa la estructura física.
+- [Comandos simples y compuestos](comando-simple.md) - Los comandos compuestos se reducen a grupos de comandos simples; cada simple es una asignación o un comando con argumentos.
+- [El comando echo](echo.md) - Escribe cada string en la salida estándar; puede ser el builtin de la shell o el programa echo.
+- [echo -e y las secuencias de escape](echo-escape.md) - Con -e se interpretan \\b, \\n, \\r, \\t, \\v y \\\\ para formatear la salida.
+- [find -exec rm -rf](find-exec-rm.md) - -exec ejecuta un comando (rm -rf) para cada path que find ha recuperado recursivamente.
+- [Bucle for con echo -n](for-echo-n.md) - for i in {1..100}; do echo -n $i' '; done imprime el rango en una línea separado por espacios.
+- [find + grep -v + xargs](grep-v-eliminar.md) - Listar ficheros con find, negar el patrón con grep -vE y borrarlos pasando el listado a xargs rm.
+- [Enlace duro (hard link)](hard-link.md) - Apunta al mismo inode; rm no elimina el fichero hasta que se borran todas las referencias.
+- [Hard links](hard-links.md) - Nombre adicional apuntando al mismo inodo: comparten contenido, resisten el borrado del original, no cruzan sistemas de ficheros ni enlazan directorios.
+- [El comando head](head.md) - Imprime las 10 primeras líneas por defecto; con -n se elige el número de líneas o de bytes con -c.
+- [Cabeceras y opciones de head](head-cabeceras.md) - -q suprime las cabeceras de los ficheros (útil para unir salidas), -v las muestra siempre y -z trata bytes null.
+- [head y tail con 10 líneas](head-tail-10.md) - head imprime las 10 primeras líneas y tail las 10 últimas; con -n se elige el número.
+- [Imprimir texto con echo](imprimir-texto.md) - echo 'texto' es la forma más directa de imprimir un string en el terminal.
+- [El comando ls](ls.md) - Lista la información de ficheros y directorios: por defecto el contenido del directorio actual, sin ocultos, en orden alfabético.
+- [ls -1](ls-1.md) - ls lista los ficheros; con -1 lo hace un archivo por línea.
+- [El ls directo y el error del challenge](ls-directo.md) - Un simple ls ya imprimía las rutas relativas pedidas, lo que sugiere un fallo en el planteamiento del ejercicio.
+- [Opciones: cómo ordena ls](ls-ordenar.md) - -c por ctime, -f sin orden, -r inverso, -S por tamaño, -t por modificación, -u por acceso, -U almacenamiento, -X por extensión.
+- [Opciones: qué información muestra ls](ls-que-informacion.md) - -l formato largo (permisos, propietario, tamaño, fecha), -g sin grupo, -h tamaños legibles, -i inode, -s tamaño en bloques.
+- [Opciones: qué ficheros lista ls](ls-que-listar.md) - -a ocultos, -A casi todos, -B backups, -d solo directorios, -L resuelve enlaces, --hide/--ignore patrones, -R recursivo.
+- [Por qué ls -l | wc -l es incorrecto](ls-wc-incorrecto.md) - ls -l añade una línea de cabecera, así que el conteo de líneas no equivale al número de ficheros.
+- [Navegar y buscar en man](man-navegacion.md) - Dentro del manual (paginador less): q salir, flechas, z/Z, g/G, búsqueda con / y n/N.
+- [Opciones de man](man-opciones.md) - -f descripción breve, -k palabras clave en las descripciones, -K búsqueda por fuerza bruta en todas las páginas.
+- [El comando mkdir](mkdir.md) - Crea directorios, con -p para los intermedios que falten y -m para el modo de permisos.
+- [Alternativas con && y cd](mkdir-and.md) - mkdir tmp && mkdir tmp/files (o con cd) funciona como one-liner, pero va en contra del espíritu del ejercicio.
+- [mkdir -p](mkdir-p.md) - -p crea los directorios padre intermedios necesarios en un solo comando.
+- [El comando mv](mv.md) - Renombra o traslada ficheros y directorios; el resultado depende de si el destino existe o no.
+- [Mover un fichero a un directorio](mv-fichero-directorio.md) - mv fichero directorio traslada el fichero al interior del directorio.
+- [Opciones de mv](mv-opciones.md) - -i pregunta antes de sobreescribir, -f fuerza, -n nunca sobreescribe, -b crea backups y -S cambia el sufijo.
+- [El comando pwd](pwd.md) - Imprime el path absoluto del directorio de trabajo actual; útil para orientarse y para scripts.
+- [pwd -L y -P con enlaces simbólicos](pwd-enlaces.md) - -L imprime los enlaces simbólicos sin resolver; -P imprime el path real con los enlaces resueltos.
+- [pwd para el directorio de trabajo](pwd-imprimir.md) - pwd imprime por pantalla el directorio de trabajo actual; no admite casi parámetros.
+- [El comando rm](rm.md) - Elimina cada archivo pasado por parámetro; por defecto no elimina directorios.
+- [Modos de interacción de rm](rm-interactivo.md) - -i pregunta por cada fichero, -I pregunta una vez por la operación; --interactive tiene tres modos: never, once, always.
+- [Opciones de seguridad de rm](rm-seguridad.md) - --one-file-system limita el borrado recursivo al sistema de ficheros actual; --preserve-root protege la raíz.
+- [El comando rmdir](rmdir.md) - Elimina directorios vacíos; con -p los padres intermedios, con --ignore-fail-on-non-empty solo poda lo vacío.
+- [Enlace simbólico (soft link)](soft-link.md) - Apunta al path del fichero original, como un acceso directo; se rompe si el original se borra, traslada o renombra.
+- [Soft links (symlinks)](soft-links.md) - Archivo especial cuyo contenido es una ruta hacia otro archivo o carpeta: pueden cruzar discos y apuntar a directorios, pero se rompen si el destino desaparece.
+- [sort con el fichero como parámetro](sort-sin-cat.md) - sort access.log es suficiente: no hace falta cat previo, y con ficheros grandes el cat es contraproducente.
+- [tac: cat al revés](tac.md) - tac concatena e imprime las líneas de un fichero en orden inverso.
+- [tail -n N](tail-n.md) - tail imprime las últimas líneas de un fichero; por defecto 10, con -n se indica el número.
+- [El comando touch](touch.md) - Cambia los timestamps de un fichero (acceso, modificación) y, por defecto, crea ficheros vacíos.
+- [Opciones de touch](touch-opciones.md) - -a acceso, -m modificación, -d tiempo arbitrario, -r fichero de referencia, -h enlaces simbólicos, -t timestamp concreto.
+- [Crear un fichero vacío con touch](touch-vacio.md) - touch cambia timestamps, pero si el archivo no existe, crea ese fichero vacío.
+
+## Bash scripting
+- [El comando alias](alias.md) - Builtin de la shell que sustituye un comando por una única palabra en formato clave-valor.
+- [Concatenar comandos con &&](and-concatenar.md) - El && encadena comandos (el segundo solo si el primero tiene éxito), pero no siempre es lo más correcto.
+- [Anidar expansiones](anidar-expansiones.md) - Dentro de la expansión aritmética se pueden incluir otras expansiones, como la sustitución de comandos o la expansión de variables.
+- [Arrays en bash](array-bash.md) - Estructura para listas de valores; ${#array[@]} da su longitud y ${array[i]} accede a un índice.
+- [Arrays asociativos](arrays-asociativos.md) - Arrays que se referencian con un string arbitrario en lugar de un entero, creados con declare -A.
+- [Arrays indexados](arrays-indexados.md) - Estructura de posiciones numeradas (empiezan en 0) donde guardar valores; pueden ser dispersos.
+- [Asignar el resultado de un comando](asignacion-comando.md) - Se asigna la salida de un comando con backticks o, más novedoso, con $(comando).
+- [Asignación con let](asignacion-let.md) - let es un comando propio de la shell para asignar valores numéricos y expresiones aritméticas.
+- [Asignación simple](asignacion-simple.md) - nombre=valor: sin espacios en la asignación y con comillas si el valor tiene espacios.
+- [Detectar repeticiones con un array en awk](awk-array-repeticiones.md) - Añadir cada campo a un array y comprobar si ya estaba dentro para detectar duplicados.
+- [Primera instancia de cada duplicado con awk](awk-primera-instancia.md) - Guardar las líneas vistas en un array y solo imprimir las que aún no están dentro.
+- [Imprimir con base64](base64-decode.md) - Un echo del texto en base64 concatenado con base64 -d decodifica y da el string original.
+- [bash -c y variables de bash](bash-c.md) - Ejecutar un comando en una subshell de bash; el repertorio de variables ($?, $#, $0, $RANDOM) para controlar el script.
+- [Comportamiento de bash ante las señales](bash-senales.md) - Bash ignora SIGTERM y SIGQUIT, maneja SIGINT (sale de bucles), sale con SIGHUP y reenvía señales a sus jobs.
+- [La variable CDPATH](cdpath.md) - CDPATH, como PATH, lista rutas donde cd busca el destino antes que en el directorio actual.
+- [Comillas dobles](comillas-dobles.md) - Eliminan el significado especial del contenido con excepciones: dólar, backticks y backslash limitado.
+- [Comillas simples](comillas-simples.md) - Las más estrictas: literalizan todo lo que pongas dentro, sin excepciones.
+- [Comillas simples para literales](comillas-simples-literal.md) - Las comillas simples son las más restrictivas: pasan el texto literal sin que la shell interprete nada.
+- [Utilidades de echo](echo-utilidades.md) - echo * lista como ls, vacía ficheros con redirección, imprime variables y visualiza expansiones sin lanzarlas.
+- [Escape de una shell restringida](escape-rbash.md) - Encontrar un comando o aplicación que permita hacer spawn de una shell, como el escape :! de un editor de texto.
+- [Expandir y mostrar arrays](expandir-array.md) - ${arr[@]} expande todos los valores, ${!arr[@]} los índices, ${#arr[@]} la longitud; las llaves son obligatorias.
+- [Usos de la expansión de llaves](expansion-aplicaciones.md) - Crear varios directorios con un solo mkdir o acortar comandos con origen y destino como mv.
+- [La expansión aritmética $(( ))](expansion-aritmetica.md) - Expansión de la shell que evalúa una expresión matemática y se expande a su resultado.
+- [Expansión de llaves](expansion-llaves.md) - Las llaves {} generan strings, secuencias y rangos que la shell expande antes de ejecutar el comando.
+- [find *](find-asterisco.md) - find * evita que find anteponga el punto barra a cada resultado.
+- [Funciones de shell](funcion-bash.md) - Agrupación de comandos bajo un nombre, invocable como un comando regular, que se ejecuta en el contexto de la shell.
+- [Función frente a script](funcion-vs-script.md) - Un script sirve para varios usuarios y no ocupa memoria continua; una función reside en memoria y se limita al contexto de la shell.
+- [Doble asterisco (**) en la expansión](globbing-doble-asterisco.md) - En bash, ** expande a través de cualquier directorio de forma recursiva; los errores de expansión se silencian con 2>/dev/null.
+- [Globbing recursivo con **](globbing-recursivo.md) - **/*access.log* expande la shell a todos los ficheros que matcheen, en este directorio y hacia abajo.
+- [Globstar (**) y la opción -s](globstar.md) - El doble asterisco ** en la expansión requiere el parámetro globstar activado para funcionar.
+- [rm -rf con globstar](globstar-doc.md) - El doble asterisco (**) matchea archivos y cero o más directorios, permitiendo un rm recursivo.
+- [Línea concreta con head + tail](head-tail-linea.md) - head -25 f | tail -1 devuelve la línea 25 sin conocer sed ni awk.
+- [Arrancar ISO desde GRUB (loopback)](loopback-iso.md) - Cargar una imagen ISO desde el menú de GRUB con el módulo loopback y la directiva de menú personalizado, sin USB ni escritura en disco.
+- [mv + cut para quitar la extensión](mv-cut-extension.md) - Con find -exec sh -c se calcula el destino sin extensión con $(echo {} | cut -d. -f1).
+- [El lenguaje no tipado de bash](no-tipado.md) - Las variables de bash no tienen tipo: todo son strings y el contexto de la operación decide cómo se interpretan.
+- [El ampersand simple (&)](operador-ampersand.md) - Como final de línea lanza el comando en segundo plano, en una subshell, de forma asíncrona.
+- [El doble ampersand (&&)](operador-and.md) - AND lógico: si el primer comando no tiene éxito (estado distinto de cero), el segundo no se ejecuta.
+- [El doble pipe (||)](operador-or.md) - OR lógico: de izquierda a derecha busca el primer comando que se ejecute correctamente e ignora el resto.
+- [El punto y coma (;)](operador-punto-y-coma.md) - Encadena instrucciones que se ejecutan secuencialmente: la shell espera a que una termine para la siguiente.
+- [El operador =~ (regex)](operador-regex.md) - Operando del doble corchete que matchea un string contra una expresión regular.
+- [La variable PATH](path-variable.md) - Variable de entorno que contiene los directorios donde la shell busca los comandos que se ejecutan.
+- [Orden de precedencia de comandos](precedencia-comandos.md) - Alias → funciones → builtins → rutas de PATH (con tabla hash); si nada coincide, command_not_found_handle o error 127.
+- [PWD y OLDPWD](pwd-oldpwd.md) - Variables de entorno ya definidas que se modifican en función de la navegación entre directorios.
+- [rbash (restricted shell)](rbash.md) - Modalidad restringida de bash que limita funciones (cd, PATH, comandos con slash, redirecciones) para usuarios, pero es vulnerable y se combina con jaulas.
+- [Eliminar ficheros que empiezan con guion](rm-guiones.md) - Usar rutas relativas (rm ./-*) o find para que los guiones del nombre no se interpreten como opciones.
+- [Borrar también los ocultos con rm](rm-ocultos.md) - rm -rf * no toca los ficheros ocultos; añadiendo la expansión .[^.]* se eliminan también.
+- [sed -i: editar el fichero en el sitio](sed-i-inplace.md) - La opción -i de sed hace la sustitución directamente en el fichero, no en la salida.
+- [sed s/ /./g](sed-sustitucion.md) - El stream editor sed sustituye el espacio por un punto; la g lo hace en toda la línea y el espacio se escapa.
+- [sed s/;/\\n/g](sed-sustitucion-salto.md) - Sustitución en sed que convierte todos los puntos y comas de una línea en saltos de línea.
+- [Señales de Linux](senales-linux.md) - Interrupciones enviadas a los programas para indicar que algo importante fuera del flujo normal ha ocurrido.
+- [Señales típicas](senales-tipicas.md) - SIGINT (Ctrl+C), SIGQUIT, SIGFPE (división por cero), SIGKILL (imparable), SIGALRM (timers) y SIGTERM (la versión suave).
+- [Sustitución de comandos](sustitucion-comandos.md) - Expansión que reemplaza $(comando) por la salida de ese comando, permitida en asignaciones y comandos.
+- [Sustitución de comandos con rm](sustitucion-rm.md) - Usar la salida de un comando como argumentos de otro envolviéndolo en $( ): rm $(find ...).
+- [tail sin tubería](tail-sin-cat.md) - No hace falta cat | tail: tail acepta el fichero como parámetro directamente.
+- [tr para sustituir caracteres](tr-sustitucion.md) - tr sustituye caracteres de un stream; como no admite fichero, la entrada se pasa con una tubería.
+- [tr: traducir caracteres](tr-traducir.md) - tr sustituye directamente un conjunto de caracteres por otro en la entrada.
+- [kill y trap](trap.md) - Enviar señales con kill -señal PID (número o nombre) y capturarlas con trap 'acción' señal.
+- [Las tuberías no son secuenciales](tuberia-no-secuencial.md) - Cada comando de una cadena con tuberías se ejecuta en un proceso separado o subshell; la shell espera a que terminen todos.
+- [La tubería (|)](tuberia-pipe.md) - Pasa la salida estándar de un comando a la entrada del siguiente, sin ficheros intermedios.
+- [La salida de error en las tuberías](tuberia-stderr.md) - La tubería solo pasa el stdout; para incluir el stderr del primer comando se redirige con 2>&1.
+- [Variables locales y shadowing](variable-local.md) - Las variables creadas con local solo existen dentro de la función y sus llamadas; una redefinición ensombrece a la anterior.
+- [Variables no declaradas](variable-no-declarada.md) - Una variable no declarada vale cero en una operación aritmética; se puede operar con ellas directamente.
+- [La virgulilla (~)](virgulilla.md) - Expansión de la shell que se transforma en el home del usuario, otro home, el directorio actual o el anterior.
+- [Sumar con while y expansión aritmética](while-sum.md) - Un bucle 'while read line' suma cada línea en una variable con la expansión $((sum+line)).
+- [find + xargs rm](xargs-rm.md) - xargs usa cada línea de la salida de find como argumento del siguiente comando, rm.
+- [xargs como separador de líneas](xargs-separador.md) - xargs recibe las líneas de la entrada y las pasa como parámetros; sin comando, las imprime separadas por espacios.
+
+## Linux y sistemas
+- [Actualizaciones atómicas](actualizaciones-atomicas.md) - El sistema nunca está en un estado intermedio: o se aplica la nueva imagen completa o no se aplica nada, con la versión anterior lista para volver atrás.
+- [Cifrado híbrido: AES-256 + RSA](aes-rsa.md) - Los ficheros se cifran con una clave simétrica AES-256, que a su vez se cifra con una clave pública RSA embebida en el malware.
+- [Age signal y rangos de edad](age-signal.md) - Señal de edad que el sistema operativo comparte con las aplicaciones a través de una API; Colorado propone rangos (menor de 13, 13-17, mayor de 18) para ser menos intrusivo.
+- [Agrupación de comandos con llaves](agrupacion-comandos.md) - Ejecutar varios comandos en el contexto actual (sin subshell), a diferencia de los paréntesis que lanzan un proceso hijo.
+- [IA como arquitecto, humano como manos](ai-as-architect.md) - Prompt engineering para delegar diseño: fijar límites y decisiones obligatorias, dejar el resto a la IA, y ejecutar sus órdenes en la terminal.
+- [Archivos de dispositivo](archivos-dispositivo.md) - Representaciones en forma de fichero de los dispositivos del sistema: las interfaces que enlazan con los drivers del kernel.
+- [El backup como defensa](backup-defensa.md) - Una copia de seguridad reciente permite restaurar el sistema y no ceder al chantaje del rescate.
+- [.bashrc](bashrc.md) - El fichero de inicio de la shell interactiva donde se definen alias y funciones persistentes por usuario.
+- [Instalar binarios propios](bin-propio.md) - Para uso de todos: /usr/local/bin; para uso personal: ~/bin agregado a PATH desde .profile.
+- [break y continue](break-continue.md) - Palabras reservadas para controlar el bucle: continue pasa a la siguiente iteración, break rompe y sale.
+- [Bucles infinitos](bucle-infinito.md) - Si la condición nunca llega a cumplirse, nunca saldrás del bucle: hay que tener cuidado al establecerla.
+- [Bucle for inverso con sed](bucle-inverso-sed.md) - Recorrer las líneas de la última a la primera con un for y extraer cada una con sed -n.
+- [Dispositivos de caracteres y de bloques](caracter-vs-bloques.md) - Caracteres: información en chorro de bits continuo; bloques: con caché o buffer temporal, típicos del almacenamiento.
+- [Comentarios HTML como información oculta](comentarios-html.md) - Los comentarios HTML (<!-- -->) no se muestran al navegar pero contienen datos valiosos; un diccionario que no los procesa se pierde esa información.
+- [Condición ternaria (&& / ||)](condicion-ternaria.md) - Un if-then-else en una sola línea: si la condición se cumple ejecuta lo del &&, si no, lo del ||.
+- [curl como herramienta de recon](curl-bash.md) - curl con -w '%{http_code}', -o /dev/null y -s para consultar recursos y filtrar por código de respuesta en scripts.
+- [Cygwin](cygwin.md) - Colección de utilidades GNU y software de código abierto que aporta una consola minimalista de Linux dentro de Windows.
+- [Degradación del sistema](degradacion-del-sistema.md) - Fenómeno por el que Windows se vuelve más lento con el tiempo (registro, procesos en segundo plano, actualizaciones); Linux está diseñado para no degradarse.
+- [Dependencias dinámicas de un binario](dependencias-dinamicas.md) - Un ejecutable como bash no es autosuficiente: requiere librerías ubicadas en el sistema operativo; copiar solo el binario no basta para ejecutarlo.
+- [/dev/zero, /dev/random y /dev/null](dev-virtuales.md) - Dispositivos virtuales clásicos: ceros infinitos, números aleatorios y el agujero negro que se traga todo.
+- [disown: desligar un proceso de la consola](disown.md) - Comando que elimina un job de la lista de la shell, de modo que el proceso sobrevive al cierre de la terminal.
+- [Distribución Linux](distribucion-linux.md) - Kernel + herramientas + gestor de paquetes + entorno: el ecosistema que envuelve al kernel y lo adapta a cada usuario.
+- [Divulgación selectiva](divulgacion-selectiva.md) - Mecanismo de la Eudi Wallet por el que se demuestra un atributo (mayoría de edad) sin entregar ningún dato extra como nombre, dirección o nacionalidad.
+- [El doble corchete (( ))](doble-corchete.md) - Extensión moderna de bash para comparaciones: strings, patrones, lógica con &&/|| y regex =~.
+- [/usr/bin/env bash y la portabilidad](env-shebang.md) - Usar /usr/bin/env bash es más portable que /bin/bash porque env encuentra el intérprete por el PATH.
+- [Ficheros system-wide: services, shells, mime.types](etc-services.md) - Relación de puertos con servicios, shells confiables del sistema y tipos MIME de extensiones, entre los ficheros de configuración global.
+- [Detectar primos con factor](factor-primos.md) - La función factor descompone un número; si solo produce un factor (él mismo), el número es primo.
+- [Recuperar ficheros borrados por /proc/PID/fd](file-recovery-via-fd.md) - Si un proceso mantiene abierto un fichero que se borró, su contenido sigue accesible y recuperable copiando el descriptor: cp /proc/PID/fd/N.
+- [fsck](fsck.md) - La herramienta que chequea la coherencia del sistema de ficheros y recupera bloques huérfanos o corruptos.
+- [Funciones y entorno de bash](funciones-bash.md) - Definir funciones como w_raw y w_clean para reutilizar comandos complejos; pasarlas a scripts con export -f y persistirlas en .bashrc.
+- [Fuzzing de rutas con http_code](fuzzing-http.md) - Descubrir rutas ocultas del servidor probando un diccionario de rutas (SecLists) y discriminando por el código HTTP devuelto con curl -w '%{http_code}'.
+- [Autenticación de git con token en variable de entorno](git-token-auth.md) - Incluir un token clásico de desarrollador en la URL remota para que el push no pida credenciales.
+- [GNU/Linux como sistema operativo](gnu-linux.md) - El sistema operativo completo: el kernel Linux más las herramientas GNU (shell, coreutils, compiladores) que lo hacen usable.
+- [if/then/else en una línea](if-command-line.md) - Condicionales en la línea de comandos: los puntos y coma reemplazan a los saltos de línea, y el if se cierra siempre con fi.
+- [Búsqueda de librerías con /etc/ld.so.conf](ld-so-conf.md) - El fichero que lista los directorios donde el loader busca las librerías dinámicas.
+- [Librerías estáticas (.a) y dinámicas (.so)](librerias-estaticas-dinamicas.md) - Estáticas: se enlazan en compilación y el ejecutable se lleva una copia; dinámicas: se enlazan en ejecución y se comparten entre procesos.
+- [Living off the land](living-off-the-land.md) - Técnica ofensiva que consiste en operar usando solo las herramientas y utilidades ya presentes en la máquina objetivo, sin instalar ni subir nada.
+- [IA local en hardware limitado](local-llm-on-old-hardware.md) - Elegir el modelo según la RAM del dispositivo: en 4GB un modelo de 0.5B parámetros va fluido, uno de 1.5B satura y congela la terminal.
+- [logrotate](logrotate.md) - La utilidad que rota y limpia los ficheros de log según cuotas de tamaño, configurada en /etc/logrotate.
+- [LVM (Logical Volume Manager)](lvm.md) - Capa de abstracción sobre los discos que permite agrupar discos físicos en volúmenes lógicos redimensionables.
+- [Manjaro: el equilibrio Arch](manjaro.md) - Distribución basada en Arch que busca todo su poder sin su dificultad, con actualización continua.
+- [md5sum como discriminante de igualdad](md5sum-discriminante.md) - El hash md5 de un fichero sirve para saber si dos ficheros tienen exactamente el mismo contenido.
+- [Modelo híbrido Snap/.deb](modelo-hibrido-snap-deb.md) - Ubuntu 26.04 mantiene la convivencia de paquetes Snap con .deb clásicos; el App Center ignora Flatpak y AppImage, fragmentando la gestión de software.
+- [Integración nativa vs Flatpak](native-vs-flatpak.md) - Instalar software nativo comparte las librerías del sistema (más rápido y ligero); Flatpak aísla apps grandes pero es menos eficiente, aunque ideal para el usuario de escritorio.
+- [openSUSE: YaST y comunidad](opensuse.md) - Distribución con herramientas propias (YaST), dos líneas de desarrollo (Leap y Tumbleweed) y espíritu comunitario.
+- [Cadenas PAM con fallback](pam-fallback-authentication.md) - Con 'auth sufficient' un módulo PAM concede acceso si tiene éxito pero deja pasar a la siguiente forma de autenticación (la contraseña) si falla.
+- [Paralelismo con subshells en background](paralelismo-bash.md) - Lanzar comprobaciones en procesos hijo con ( ) & y esperar a todos con wait para acelerar el escaneo.
+- [Técnica Pomodoro](pomodoro-technique.md) - Franjas de 25 minutos de trabajo intenso con 5 de descanso, integrables como gadget en la barra de estado para mantener el foco visible.
+- [POSIX y la portabilidad](posix.md) - El doble corchete no está en la estandarización POSIX, por lo que no garantiza que el script funcione en otros sistemas.
+- [printf](printf.md) - printf formatea e imprime texto en la salida estándar, como alternativa a echo.
+- [Tipos de programas](program-types.md) - Scripts (interpretados en tiempo real), binarios (compilados a lenguaje máquina) y bytecode (ejecutado por una VM como la JVM).
+- [Prueba de conocimiento cero (ZKP)](prueba-de-conocimiento-cero.md) - Prueba matemática que verifica que un usuario cumple un requisito (ser adulto) sin revelar ningún dato personal, generada y firmada por el chip del dispositivo.
+- [La limpieza en cada reinicio](reinicio-limpieza.md) - En cada reinicio del sistema /tmp se limpia: los ficheros temporales se pierden, por eso nadie quiere dejar allí nada valioso.
+- [El comando rename](rename.md) - rename renombra múltiples ficheros a la vez con una sintaxis de sustitución similar a sed.
+- [Requisito mínimo de 6 GB de RAM](requisito-6gb-ram.md) - Ubuntu 26.04 sube el mínimo de RAM a 6 GB (más que los 4 GB de Windows 11) por el peso de los snaps, GNOME 50 y los navegadores modernos, alejándolo de PCs antiguos.
+- [Reconocimiento con robots.txt](robots-txt-recon.md) - Los Disallow de robots.txt son un mapa de recursos ocultos para el atacante; se filtran y se comprueban uno a uno con curl.
+- [Estabilidad en rolling release](rolling-release-stability.md) - La estabilidad absoluta es un mito: en un rolling release los fallos se mitigan con snapshots (BTRFS), downgrade de paquetes y diagnóstico en terminal.
+- [Automatización con feeds RSS](rss-feed-automation.md) - Los feeds RSS son la versión máquina de una web: parsearlos permite a un script digerir noticias y pasárselas a una IA para extraer tags o resúmenes.
+- [rsyslogd y /var/log](rsyslog.md) - El demonio de logging clásico que recopila mensajes del sistema a través del socket /dev/log y los reparte en ficheros.
+- [/run/user/UID](run-user.md) - Subdirectorio por usuario logado donde los servicios del usuario guardan sus sockets, locks y ficheros.
+- [El primer script](script-hello-world.md) - Editor + shebang + echo + chmod +x: los cuatro pasos para el primer script de bash.
+- [Servicio persistente que se lanza al inicio](servicio-persistente.md) - Un proceso malicioso se convierte en demonio creando los ficheros de servicio y habilitándolo para que se lance con cada arranque.
+- [set -e (abortar en error)](set-e.md) - Directiva de bash que hace que el script salga inmediatamente si cualquiera de los comandos devuelve un estado de error.
+- [El shebang (#!)](shebang.md) - La primera línea de un script indica qué intérprete debe ejecutarlo; es un magic number de dos bytes.
+- [Slackware: la pureza](slackware.md) - La distribución más antigua mantenida, Linux sin adulterar, fiel a los principios clásicos.
+- [Binarios estáticos vs dinámicos](static-vs-dynamic-binaries.md) - Un binario estático es autocontenido (no necesita librerías del sistema); uno dinámico requiere las .so que ldd muestra.
+- [SysVinit y los niveles de arranque](sysvinit.md) - El init clásico de la era System V: arrancaba por niveles (runlevels) con scripts secuenciales en /etc/rc.d.
+- [Telemetría en Linux](telemetria-cero.md) - A diferencia de Windows, Linux no reporta datos de uso por defecto; si una distro quiere reportes de errores remotos, lo pide durante la instalación y es auditable.
+- [3-way merge de /etc](three-way-merge.md) - Mecanismo que compara la configuración original, tus cambios personales y la de la nueva versión para fusionarlas automáticamente al actualizar.
+- [Tiny Core: la ligereza](tiny-core.md) - Distribución ultraligera capaz de funcionar en hardware muy modesto, resucitando equipos viejos.
+- [tmpfs: sistema de ficheros en memoria](tmpfs.md) - Sistema de ficheros residente en memoria virtual: los ficheros no se guardan en disco sino en RAM, y se pierden al reiniciar.
+- [Todo es un archivo en Linux](todo-es-un-archivo.md) - Filosofía de diseño de Linux donde el disco duro, la batería o los procesos se representan y se pueden leer como ficheros de texto.
+- [Trusted Platform Module (TPM)](tpm.md) - Microchip dedicado soldado a la placa base que gestiona claves criptográficas; su clave privada se genera y reside dentro del chip y jamás sale de él.
+- [Login: TTYs de texto y gestor de pantalla](tty-login.md) - El final de la cadena: el sistema devuelve el control al usuario mediante consolas de texto (Alt+F1-F6) o el gestor gráfico.
+- [Eliminar alias](unalias.md) - Backslash + alias lo salta temporalmente; unalias elimina uno y unalias -a los elimina todos.
+- [until](until-bucle.md) - Itera mientras el estado de salida de la condición sea distinto de cero; un while a la inversa.
+- [/var/run y /var/lock como enlaces a /run](var-run-symlink.md) - Los directorios históricos siguen existiendo por retrocompatibilidad pero están desviados mediante enlace simbólico a /run.
+- [Verificación de edad a nivel de sistema operativo](verificacion-de-edad-en-so.md) - Nuevo paradigma legal que obliga al SO a conocer y señalar la edad del usuario (age signal) en vez de verificar en cada web o app por separado.
+- [Virtualización con hipervisor](virtualizacion.md) - Instalar un software (VirtualBox o VMware) que reparte el hardware del anfitrión entre máquinas virtuales Linux.
+- [Vulkan vs DirectX](vulkan-graphics-api.md) - Vulkan es una API gráfica de bajo nivel, open source y multiplataforma, que da acceso más directo al hardware; DirectX es el conjunto propietario de Microsoft.
+- [while](while-bucle.md) - Itera mientras el estado de salida de la condición sea cero; al dejar de serlo, sale del bucle.
+- [Zorin: la amigable para recién llegados](zorin.md) - Distribución pensada para facilitar la transición desde Windows al ecosistema Linux.
+
+## Sistema de archivos
+- [chmod +x](chmod-x.md) - chmod +x añade el permiso de ejecución a un fichero, imprescindible para correr un script.
+- [chroot](chroot.md) - Cambia la raíz del sistema de ficheros de un proceso: crea la ilusión de un sistema Linux completo dentro de un directorio controlado.
+- [/bin y /sbin](directorio-bin.md) - Directorios de binarios: /bin para los ejecutables esenciales de todos los usuarios, /sbin para las utilidades de administración de root.
+- [/etc: configuración del sistema](directorio-etc.md) - El directorio de los ficheros de configuración del sistema: servicios, shells, red, usuarios y seguridad.
+- [/home: el directorio personal](directorio-home.md) - El espacio privado de cada usuario del sistema, donde guarda sus ficheros y configuraciones personales.
+- [/lib y el loader ld.so](directorio-lib.md) - El directorio de las librerías del sistema, gestionado por ld-linux que enlaza las dependencias de los ejecutables.
+- [/lost+found](directorio-lostfound.md) - Directorio de la raíz del sistema de ficheros donde fsck deposita los ficheros recuperados de inconsistencias.
+- [/root: el home de root](directorio-root.md) - El directorio personal del superusuario, privado y de solo acceso para él, con sus scripts y zona de pruebas.
+- [/run: información de tiempo de ejecución](directorio-run.md) - Tmpfs de primer nivel con la información generada en tiempo de ejecución desde el arranque del sistema.
+- [/srv: datos servidos a terceros](directorio-srv.md) - Directorio del FHS para los datos que el sistema sirve a terceros (web, FTP, Samba, CGI), organizado por protocolo.
+- [/tmp](directorio-tmp.md) - El directorio temporal escribible por todos donde acaba la basura del sistema, limpiado en cada reinicio.
+- [/usr: Unix System Resources](directorio-usr.md) - El directorio más grande del sistema: ejecutables, bibliotecas, datos de solo lectura y manuales.
+- [/var: datos variables](directorio-var.md) - El directorio de los ficheros cuyo contenido es variable: logs, spool, estado de aplicaciones y temporales persistentes.
+- [Espacio de usuario (userspace)](espacio-de-usuario.md) - Todo lo que no es kernel: procesos, programas, servicios; init es quien lo construye y lo mantiene vivo.
+- [Inmutabilidad como paradigma](inmutabilidad.md) - Arquitectura de sistema de archivos donde el sistema base (especialmente /usr) está montado como solo lectura, separando los archivos críticos de los datos personales.
+- [El inode](inode.md) - Un fichero se representa con un inode: metadatos (permisos, tamaño, tiempos) y contenido (punteros a datos).
+- [/mnt y /media](mnt-media.md) - Dos puntos de montaje del FHS: /mnt para montajes temporales del administrador, /media para medios extraíbles automontados.
+- [Montaje de la raíz real (switch_root)](montar-raiz.md) - La última tarea del initramfs: localizar la partición raíz, montarla en / y entregar el control al init del sistema real.
+- [Directorio de solo ejecución (traversable)](permiso-ejecucion-sin-lectura.md) - Un directorio con permiso de ejecución pero sin lectura permite entrar y conocer rutas exactas, pero no listar su contenido.
+- [El pseudo-filesystem /proc](proc-filesystem.md) - Ventana virtual al kernel: ficheros y directorios que no ocupan espacio y reflejan en tiempo real métricas globales y procesos vivos.
+- [Rutas relativas vs absolutas en enlaces](relative-vs-absolute-paths.md) - Regla de oro: si el enlace simbólico va a vivir en una carpeta distinta de su destino, usa rutas absolutas; las relativas se resuelven desde la posición del enlace y se rompen al moverlo.
+- [El ritual de bindings](ritual-de-bindings.md) - Montar con --bind los directorios /dev, /dev/pts, /proc, /sys y /run del sistema anfitrión dentro del objetivo para que los comandos no fallen por carencias.
+- [El permiso sudo](sudo-permisos.md) - La capacidad privilegiada que permite ejecutar comandos con permisos de root; sin ella un usuario queda muy limitado.
+- [Estructura de /sys: block, bus, class, devices, module, power](sys-bus-class.md) - Los subdirectorios esenciales de sysfs: dispositivos de bloques, buses, categorías, todos los dispositivos físicos, módulos y alimentación.
+- [Llamadas al sistema (syscalls)](syscalls.md) - La única puerta de entrada del espacio de usuario al kernel: peticiones formales de las aplicaciones al núcleo para usar el hardware.
+- [udev y el automontaje](udev-automount.md) - El gestor de dispositivos que dispara reglas con eventos y monta los medios extraíbles automáticamente.
+- [/usr/local: software del administrador](usr-local.md) - Directorio reservado para el software que instala el administrador, separado de los paquetes de la distribución.
+- [/usr/share y /usr/share/man](usr-share.md) - Datos de solo lectura compartidos por las aplicaciones (wordlists, imágenes) y las páginas del manual organizadas por secciones.
+- [/var/tmp vs /tmp](var-tmp-vs-tmp.md) - Ambos son temporales, pero /var/tmp persiste a los reinicios mientras /tmp se limpia.
+
+## Arranque y kernel
+- [Anti-cheat a nivel de kernel](anti-cheat.md) - Sistemas de seguridad de juegos como Valorant, Fortnite o Call of Duty que ven Linux como terreno desconocido y bloquean el acceso, el muro del gaming en Linux.
+- [Gestor de arranque (bootloader)](boot-manager.md) - El pequeño software entre el firmware y el kernel que decide qué sistema operativo se carga y cómo.
+- [bootctl](bootctl.md) - Comando aliado de systemd-boot para instalar (bootctl install), diagnosticar (status, list) y gestionar entradas desde la terminal.
+- [Casos de uso de chroot](casos-de-uso-chroot.md) - Situaciones reales donde se usa chroot: instalar Arch Linux, reparar el gestor de arranque GRUB, recuperar la contraseña de root o actualizar un sistema desde otro Linux.
+- [Cgroups (control groups)](cgroups.md) - Mecanismo del kernel que agrupa procesos y les asigna límites estrictos de recursos: CPU, memoria y número de procesos.
+- [Chainload entre gestores de arranque](chainload.md) - Técnica de migración segura: el menú del gestor antiguo apunta al nuevo hasta validar que todo funciona.
+- [El problema del huevo y la gallina de los drivers](chicken-egg-drivers.md) - El kernel no puede leer el disco para cargar los drivers de disco porque necesita esos drivers para leer el disco.
+- [EFI Stub: el kernel como aplicación EFI](efi-stub.md) - Opción de compilación que permite al kernel de Linux arrancar directamente desde el firmware UEFI, sin gestor de arranque.
+- [efibootmgr](efibootmgr.md) - Utilidad para crear, reordenar y gestionar las entradas de arranque que el firmware UEFI muestra en su propio menú.
+- [Partición ESP (EFI System Partition)](esp-uefi.md) - Partición pequeña tipo FAT32 donde el firmware UEFI busca y ejecuta los binarios .efi de los sistemas instalados.
+- [systemd y sus scripts en /etc](etc-init-scripts.md) - Los scripts de inicio del sistema en /etc/init.d y los runlevels en /etc/rc.d, gestionados por systemd con systemctl.
+- [File descriptors](file-descriptors.md) - Todo es un archivo en Linux: el kernel entrega un número (fd) por cada recurso abierto (fichero, socket), visible en /proc/PID/fd.
+- [El firmware: BIOS y UEFI](firmware-bios-uefi.md) - El único software ejecutable en una máquina recién encendida; hace el POST, detecta dispositivos y busca algo arrancable.
+- [GRUB Legacy](grub-legacy.md) - La primera generación de GRUB (versión 0.97 de 2005), obsoleta por seguridad y compatibilidad.
+- [grub-mkconfig / update-grub](grub-mkconfig.md) - El comando que regenera /boot/grub/grub.cfg a partir de /etc/default/grub y los scripts de /etc/grub.d.
+- [Protección con contraseña de GRUB](grub-password.md) - Pedir credenciales antes de permitir editar o arrancar entradas, con grub-mkpasswd-pbkdf2, superusers y la directiva --unrestricted.
+- [Consola de rescate de GRUB (grub> / grub rescue)](grub-rescue.md) - Shell de emergencia que GRUB presenta cuando no encuentra su configuración: permite localizar y arrancar el kernel a mano.
+- [Personalización de GRUB (temas y fondos)](grub-themes.md) - Cambiar la estética del menú de arranque con GRUB_BACKGROUND, gfxmode y temas descargados de GNOME Look o GitHub.
+- [GRUB2 (GRand Unified Bootloader)](grub2.md) - El gestor de arranque estándar de Linux: navaja suiza que arranca casi cualquier sistema, con consola propia de rescate y configuración por capas.
+- [Reset desde GRUB con init=/bin/bash](init-bin-bash.md) - Arrancar a una shell editando la entrada del kernel en GRUB y montar la raíz en rw para ejecutar passwd.
+- [initrd/initramfs](initramfs.md) - Sistema de ficheros temporal montado como raíz para cargar drivers mínimos hasta que el kernel tiene su espacio raíz.
+- [El comando ip](ip-command.md) - Utilidad de iproute2 (sucesor de ifconfig) que configura la red hablando directamente con el kernel, de forma temporal.
+- [Kernel Linux 7.0](kernel-7.md) - Salto de versión mayor del kernel incluido en Ubuntu 26.04, con soporte para NPU, procesadores nuevos y mejoras de energía en portátiles.
+- [Anticheat a nivel de kernel](kernel-level-anticheat.md) - Juegos como Valorant o League of Legends exigen un anticheat con control a nivel de kernel, algo que Linux no permite por seguridad y arquitectura: son el muro real.
+- [Kernel de Linux](kernel-linux.md) - El núcleo del sistema operativo: gestor de recursos que media entre las aplicaciones y el hardware en modo privilegiado.
+- [Kernel panic y fallos del initramfs](kernel-panic.md) - Lo que se ve cuando el kernel no consigue montar su sistema raíz: disco no aparece, driver ausente o raíz no montable.
+- [Limine, la joven promesa](limine.md) - Gestor moderno con protocolo de arranque propio, integración perfecta con snapshots de Btrfs y soporte de BIOS y UEFI.
+- [Límites del sandboxing nativo](linux-sandboxing-limits.md) - Unshare+chroot no es virtualización: compartes el kernel, no filtras syscalls (seccomp) y los file descriptors se heredan, así que un exploit real puede escapar.
+- [El MBR (Master Boot Record)](mbr.md) - Los 512 primeros bytes del disco que la BIOS lee para encontrar y ejecutar el gestor de arranque en sistemas BIOS.
+- [El modelo de dispositivos del kernel](modelo-dispositivos.md) - Objetos, atributos y relaciones del kernel representados como directorios, ficheros regulares y enlaces simbólicos en /sys.
+- [Namespaces](namespaces.md) - Dimensiones paralelas del kernel que aíslan recursos globales (mount, UTS, IPC, red, PID) para que un proceso vea un mundo propio.
+- [Tres niveles de error en systemd-boot](niveles-de-error-boot.md) - Diagnóstico de fallos de arranque: nivel BIOS/UEFI (no aparece el menú, NVRAM), nivel bootloader (faltan entradas, /loader/entries) y nivel kernel (panic, UUID mal).
+- [NPU (Neural Processing Unit)](npU.md) - Chip dentro de procesadores modernos (Intel Core Ultra, AMD Ryzen 8000/9000) dedicado a la multiplicación de matrices, el lenguaje de los modelos de IA; soportado en kernel 7.0.
+- [NT Sync](nt-sync.md) - Módulo del kernel para gaming que mejora el rendimiento de los juegos de Windows en Wine/Proton; Fedora lo habilita como infraestructura, Ubuntu lo vende como producto.
+- [OOM Killer](oom-killer.md) - El 'sicario' del kernel que mata procesos cuando el sistema se queda sin memoria RAM, mirando su oom_score.
+- [/proc/sys: parámetros del kernel](proc-sys.md) - Subsistema de /proc que permite cambiar parámetros del kernel en caliente escribiendo valores, solo como root.
+- [Proceso](process.md) - Un programa en acción: el código estático cobra vida cuando el kernel le asigna CPU, memoria y un PID.
+- [/proc (procfs)](procfs.md) - Sistema de ficheros virtual en memoria que mapea objetos del kernel: procesos (un directorio por PID) e información del sistema.
+- [rEFInd, el artista](refind.md) - Gestor gráfico que escanea los discos en cada arranque y muestra un icono por sistema detectado, con ratón, temas y drivers de fs propios.
+- [Secuencia de arranque completa](secuencia-arranque.md) - La cadena botón → firmware (POST) → gestor de arranque → kernel → initramfs → init → login.
+- [seq](seq.md) - seq imprime una lista de números; con -s se indica el separador entre ellos.
+- [Soporte de BitLocker en el instalador](soporte-bitlocker.md) - Ubuntu 26.04 permite instalar Linux al lado de Windows sin pelearse con el cifrado del disco, derribando el último muro del dual boot.
+- [/sys (sysfs)](sysfs.md) - Sistema de ficheros virtual del kernel que expone dispositivos de hardware, controladores y atributos al espacio de usuario.
+- [System calls (syscalls)](system-calls.md) - El único canal legal entre un proceso y el kernel: un binario traduce sus instrucciones en llamadas al sistema que fluyen hacia el kernel.
+- [systemd-boot, el velocista](systemd-boot.md) - Gestor minimalista de systemd: cada entrada es un fichero de texto plano y se limita a lanzar el kernel y quitarse de en medio.
+- [systemd-boot con cifrado LUKS](systemd-boot-y-luks.md) - systemd-boot no sabe desencriptar discos; el kernel e initramfs deben estar en una partición sin cifrar y el initramfs con módulo crypt pide la passphrase al arrancar.
+- [SysV init vs systemd](sysvinit-vs-systemd.md) - Los dos tipos de inicio: SysV con runlevels y scripts secuenciales, systemd con targets y servicios en paralelo.
+- [Targets de systemd](targets-systemd.md) - Objetivos que representan modos del sistema (texto, gráfico, multiusuario) hacia los que systemd orquesta los servicios.
+- [Unified Kernel Images (UKI)](uki.md) - Un único ejecutable .efi que empaqueta el cargador UEFI stub, el kernel, el initramfs y la cmdline; más seguro, limpio y con menos configuración.
+- [WSL2 (Windows Subsystem for Linux)](wsl2.md) - Característica de Windows que lanza un Linux con un kernel real dentro de Windows, sin dual boot ni virtualización.
+- [Partición XBOOTLDR](xbootldr.md) - Partición de arranque extendida de al menos 1 GB desarrollada por Systemd para alojar kernels e initramfs cuando la ESP es demasiado pequeña (ej. 100 MB de Windows).
+
+## Gaming en Linux
+- [Auditoría de gaming antes del salto](gaming-audit.md) - Antes de cambiar: audita tu biblioteca en ProtonDB contando horas (no títulos) con la regla del 90%, y verifica anticheat en AreWeAntiCheatYet.
+- [Efecto Steam Deck](steam-deck-effect.md) - La Steam Deck (2022) convirtió Linux en un estándar con el sello Deck Verified: de golpe los estudios tuvieron millones de usuarios que optimizar.
+- [VRR y escalado fraccional](vrr-escalado.md) - Tasa de refresco variable sincronizada con los FPS de la GPU y escalado de interfaz en valores no enteros (125%, 150%) sin borrosidad ni consumo extra.
+- [Wayland para gaming](wayland-gaming.md) - El estándar gráfico moderno frente al X11 de los 80: explicit sync (clave para Nvidia), HDR real, mejor gestión multi-monitor y menos input lag.
+- [Wine/Proton: traducción, no emulación](wine-proton-translation.md) - Wine intercepta las llamadas a la API de Windows y las traduce a llamadas POSIX del kernel de Linux en tiempo real; Proton es esa capa vitaminada e integrada en Steam.
+
+## Procesos y servicios
+- [Adopción de huérfanos por init](adopcion-init.md) - Cuando un proceso pierde a su padre, es adoptado por el proceso 1 (init), que pasa a ser su nuevo padre.
+- [Árbol de procesos y adopción de huérfanos](arbol-de-procesos.md) - Todos los procesos descienden de init en un árbol; cuando un proceso muere, sus hijos huérfanos son adoptados por init.
+- [Autodescubrimiento de particiones (systemd-gpt-auto-generator)](autodescubrimiento-gpt.md) - Systemd escanea la tabla de particiones buscando el GUID de tipo Linux root (8304) y monta la partición sin necesidad de root= en la cmdline.
+- [Campo birthdate en userdb](birthdate.md) - Campo de fecha de nacimiento que Systemd añadió a los metadatos de usuario en userdb, junto a email, nombre real y localización, para alimentar la verificación de edad.
+- [Demonio (daemon)](demonio.md) - Proceso en background, independiente de la sesión, con cwd en la raíz y los descriptores 0, 1 y 2 redirigidos a /dev/null.
+- [/dev/tcp: sockets TCP desde bash](dev-tcp.md) - Pseudo-dispositivo de bash que permite abrir conexiones TCP (y UDP) sin ninguna herramienta de red, la base del escáner artesanal.
+- [Fork de protesta](fork-de-protesta.md) - Bifurcación del código de Systemd creada por la comunidad para eliminar la parte de verificación de edad, como 'Systemd No age verification' o 'Liberated Systemd'.
+- [fork → exec → wait → exit](fork-exec-wait-exit.md) - El ciclo de vida canónico de un proceso: el kernel clona al padre (fork), el hijo carga el nuevo programa (execve), el padre espera (wait) y el hijo termina (exit).
+- [Init (PID 1)](init.md) - El primer proceso que crea el kernel al terminar su arranque; orquesta y construye todo el espacio de usuario.
+- [Sockets de internet](internet-sockets.md) - Combinación de IP + puerto que un programa abre para enviar y recibir datos por la red (TCP o UDP).
+- [journald y journalctl](journald.md) - El logger de systemd que guarda logs en binario con metadatos, se consultan con journalctl y no se leen directamente.
+- [journald como registro del sistema](journald-log.md) - El componente de systemd que recopila los logs; silenciarlo deja al administrador sin visibilidad de lo que ocurre.
+- [PID 1 (init / systemd)](pid-1-init.md) - El primer proceso del espacio de usuario, ancestro de todo lo que corre en la máquina; de él descienden red, montajes y entorno gráfico.
+- [Escribir en la memoria de un proceso (/proc/PID/mem)](proc-mem-protection.md) - El fichero mem es el mapa real de la memoria del proceso: escribir directamente está bloqueado por el kernel aunque seas root; solo herramientas como GDB vía ptrace lo permiten.
+- [Directorio por PID](proc-pid.md) - Cada proceso tiene un directorio en /proc con su PID: cmdline, cwd, environ, exe, fd, maps, status...
+- [/proc/PID: el expediente de cada proceso](proc-process-dirs.md) - Cada proceso vivo tiene un directorio en /proc con su binario (exe), cwd, argumentos (cmdline), entorno, fds, límites, mapa de memoria y más.
+- [Variantes de creación de procesos](process-creation-variants.md) - clone (elige qué compartir con el hijo), vfork (el hijo toma prestada la memoria del padre, sistemas embebidos) y posix_spawn (la forma moderna eficiente).
+- [El revert de los desarrolladores de Systemd](revert-de-systemd.md) - Decisión de la rama principal de Systemd de no implementar la atestación de edad, citando privacidad, riesgo de normalizar controles y extralimitación legal.
+- [Comunicación por sockets cifrada](secure-socket-communication.md) - Intercambio entre procesos/máquinas sobre TLS con socat y certificados OpenSSL, en lugar de netcat en texto plano que cualquiera puede falsificar.
+- [Ciclo de vida de un socket (syscalls)](socket-lifecycle-syscalls.md) - socket() crea el fd, bind() lo asocia a IP:puerto, listen() lo pone en escucha con una cola, accept() crea un fd nuevo por cliente.
+- [Sockets](sockets.md) - El enchufe virtual que usan los programas para hablar entre sí: de internet (IP+puerto) para la red y de dominio Unix (fichero) para procesos locales.
+- [systemd-homed](systemd-homed.md) - Servicio de Systemd que gestiona los directorios home como volúmenes autónomos cifrados (LUKS2), con cifrado en reposo e invisibilidad ante root.
+- [systemd-networkd](systemd-networkd.md) - El demonio de red de systemd, sin D-Bus, orientado a servidores, contenedores, máquinas virtuales y sistemas embebidos.
+- [udev como consumidor de /sys](udev.md) - El demonio que consulta /sys para obtener información del hardware y crear los nodos necesarios en /dev según sus reglas.
+- [udev y la creación de nodos](udev-dev.md) - El demonio que recibe las señales del kernel, mapea los dispositivos a /dev y ejecuta sus reglas al conectar o desconectar hardware.
+- [Sockets de dominio Unix](unix-domain-sockets.md) - Comunicación interna entre programas del mismo sistema mediante un fichero de tipo socket: más rápidos que los de red y controlables con permisos de fichero.
+
+## Distros y escritorio
+- [Btrfs atómico y bootloader unificado](btrfs-atomico.md) - Fedora mueve /boot a un subvolumen de Btrfs y unifica el cargador de arranque hacia un sistema atómico: actualizar es tan seguro como actualizar un móvil.
+- [Distro de trabajo profundo (deep work)](deep-work-distro.md) - Axiom Linux: una distro opinada y centrada en teclado para máxima concentración, donde el camino de menor resistencia es el trabajo enfocado.
+- [Distrobox](distrobox.md) - Herramienta de contenerización que permite correr una distro mutable (ej. Debian) dentro de una distro inmutable para instalar compiladores o paquetes de otros repos.
+- [DNF5](dnf5.md) - Nueva generación del gestor de paquetes de Fedora que promete una gran reducción de CPU y RAM durante las actualizaciones, considerado ingeniería pura.
+- [Full Wayland en Ubuntu 26.04](full-wayland.md) - Ubuntu elimina la sesión X11 con soporte oficial; las apps X11 corren a través de Xwayland de forma automática, pero la sesión X11 ya no tiene soporte.
+- [GNOME vanilla vs GNOME con identidad de marca](gnome-vanilla-vs-marca.md) - Fedora entrega GNOME 50 tal y como lo diseñaron sus autores; Ubuntu lo retoca con escalado fraccional y Sysprof para ser productivo desde el minuto uno.
+- [HDR y color de acento en Wayland](hdr-en-wayland.md) - GNOME 50 integra el protocolo de gestión de color de Wayland para HDR de 10 bits (mínimo 400 nits) y cambia el color de acento con variables de color nativas, sin temas externos.
+- [IA local con inference snaps](ia-local-en-ubuntu.md) - Canonical empaqueta modelos como DeepSeek y Gemma en snaps con aceleración automática por GPU (CUDA/ROCm) o NPU; IA privada, offline y sin telemetría.
+- [Mutter como compositor Wayland puro](mutter-wayland-puro.md) - El gestor de ventanas y compositor de GNOME elimina todo el soporte de sesiones X11 obsoletas y se convierte en un compositor Wayland puro: más fino, rápido y mantenible.
+- [OSTree](ostree.md) - El 'Git del sistema operativo': el sistema se gestiona por commits o imágenes completas firmadas en lugar de parches sueltos, con deployments activos y de respaldo.
+- [Perfiles de usuario: producto vs plataforma](perfiles-filosoficos.md) - Ubuntu 26 es producto de consumo (tienda de apps, experiencia de usuario); Fedora 44 es plataforma de innovación para quienes disfrutan el camino tanto como el destino.
+- [Gestores de ventanas en mosaico](tiling-window-manager.md) - Los tiling WMs (como Hyprland) organizan las ventanas automáticamente y se controlan por teclado; su problema histórico era la configuración de dotfiles, que una distro puede preconfigurar.
+
+## CTF y seguridad
+- [chroot y jaulas para usuarios](chroot-jaula.md) - El complemento habitual de una shell restringida para aislar a un usuario en un entorno limitado.
+- [Doble extorsión](doble-extorsion.md) - Variante del ransomware que exfiltra los datos a internet además de cifrarlos, amenazando con publicarlos.
+- [passwd, shadow y sudoers](etc-seguridad.md) - Los ficheros de seguridad de /etc: usuarios y logins, contraseñas en shadow (no legible) y la lista de sudoers con permisos restringidos.
+- [Fuerza bruta al login con while read](fuerza-bruta-login.md) - Probar el diccionario contra el formulario de login con un bucle while read, brace expansion para los usuarios y discriminación por substring 'Denegado'.
+- [Bucle de fuerza bruta SSH con diccionario propio](fuerza-bruta-ssh.md) - Probar cada candidata del diccionario contra el servicio SSH en un bucle hasta acertar la contraseña.
+- [Glycin y el sandboxing de imágenes](glycin-sandboxing.md) - Biblioteca de cargadores de imágenes que separa el proceso de decodificación del resto del sistema usando Bubblewrap, aislando los códecs de la imagen.
+- [Reset desde Live CD con chroot](livecd-chroot.md) - Arrancar una distribución desde USB/CD, montar la partición del sistema local y usar chroot para cambiar la contraseña.
+- [LUKS (Linux Unified Key Setup)](luks.md) - Estándar de cifrado de disco completo de Linux; con LVM permite tener el sistema entero dentro de un contenedor cifrado.
+- [PAM (Pluggable Authentication Modules)](pam.md) - El motor de autenticación de Linux: módulos intercambiables que gestionan cómo se autentican los usuarios, desde sudo hasta el login gráfico.
+- [Fuerza bruta paralelizada con parallel](parallel-bash.md) - Probar contraseñas en varios cores a la vez con parallel, cortando en cuanto una acierta para no perder tiempo.
+- [Parrot: el ninja del hacking](parrot-os.md) - Distribución orientada a seguridad ofensiva, sigilosa y poderosa.
+- [Ransomware](ransomware.md) - Malware que cifra los datos del usuario y exige un rescate a cambio de la clave de descifrado.
+- [Rustificación de herramientas del sistema](rustificacion.md) - Ubuntu reescribe herramientas importantes como sudo en Rust para eliminar de raíz los problemas de seguridad relacionados con la memoria.
+- [Reset con sudo passwd](sudo-passwd.md) - La vía más simple: un usuario con permisos sudo cambia la contraseña de root con sudo passwd root.
+- [sudo passwd root](sudo-passwd-root.md) - La vía trivial: cualquier usuario con permisos sudo puede cambiar la contraseña de root desde la terminal.
+- [zip2john + john (John the Ripper)](zip2john.md) - Extraer el hash de un zip protegido con zip2john y crackearlo con john usando un wordlist como rockyou.txt.
+
+## Redes y copias
+- [Consola Linux online por SSH](consola-ssh-remota.md) - Servicios como sdf.org dan una consola remota accesible con un cliente SSH como PuTTY desde Windows.
+- [D-Bus](dbus.md) - Bus del sistema por el que se envían señales y mensajes entre la red y las aplicaciones, como el icono de red del escritorio.
+- [DHCP: IP dinámica](dhcp.md) - Protocolo por el que un servidor (normalmente el router) entrega IP, gateway y DNS automáticamente a cada dispositivo que se conecta.
+- [Escáner de puertos con /dev/tcp](escaneo-devtcp.md) - Abrir conexiones TCP desde bash escribiendo en /dev/tcp/host/puerto dentro de un for, con timeout y derivación de errores a /dev/null.
+- [Escáner de puertos artesanal en bash](escaneo-puertos-bash.md) - Barrer una subred probando puertos con /dev/tcp, paralelizando con subshells en background y filtrando por código de salida.
+- [Heredoc (cat << EOF)](heredoc.md) - Redirección de entrada que permite escribir un bloque de texto multilínea, usado para generar ficheros de plantilla desde la shell.
+- [ifupdown](ifupdown.md) - El sistema de configuración de red clásico de Debian: comandos ifup/ifdown y fichero /etc/network/interfaces.
+- [Netplan](netplan.md) - Capa de configuración intermedia de Canonical en YAML que renderiza hacia NetworkManager o systemd-networkd.
+- [NetworkManager (nmcli)](networkmanager.md) - Gestor de red dinámico de Red Hat que administra Ethernet, WiFi, VPN y VLAN, con API D-Bus y configuración por nmcli.
+- [Red Hat: la estabilidad empresarial](redhat-enterprise.md) - La distribución de referencia en entornos empresariales críticos: bancos, hospitales y la NASA.
+- [Redirecciones para crear ficheros vacíos](redireccion-vacia.md) - ': > fichero', 'true > fichero', '> fichero', 'echo -n > fichero' o 'cp /dev/null fichero' crean un fichero vacío.
+- [rsync](rsync.md) - Utilidad de copia de ficheros y directorios con transmisión delta: solo envía las diferencias entre origen y destino.
+- [Check rápido vs -c checksum](rsync-checksum.md) - Por defecto rsync compara tamaño y fecha; con -c hace un checksum archivo por archivo, más preciso pero más lento.
+- [Push y pull con rsync](rsync-push-pull.md) - En remoto, rsync se usa en dos direcciones: pull (traer del destino) o push (enviar al destino), sobre SSH.
+
+## Termux y móvil
+- [Librería C de Android (Bionic)](bionic-libc.md) - La libc de Android con la que Termux compila sus paquetes, en contraste con glibc (Debian/Ubuntu) o musl (Alpine).
+- [Linux en Android sin root](linux-on-android.md) - Ejecutar un entorno Linux real sobre el kernel de Android aprovechando su espacio de usuario, sin rootear ni destruir el sistema.
+- [Móvil antiguo como servidor casero](old-phone-as-home-server.md) - Un teléfono viejo consume ~1W, tiene batería como SAI y suficiente potencia para automatizaciones ligeras, evitando tener el PC principal encendido 24/7.
+- [Particiones A/B](particiones-ab.md) - Modelo de actualización usado por SteamOS y Android: dos particiones idénticas, se actualiza la inactiva y se intercambian en el arranque.
+- [proot-distro](proot-distro.md) - Utilidad en Python que gestiona contenedores y ejecuta distribuciones Linux completas (ej. Ubuntu) dentro de Android sin root.
+- [Secure Enclave y StrongBox](secure-enclave.md) - Equivalentes del TPM en Apple (Secure Enclave en Apple Silicon) y en móviles Android de gama alta (StrongBox, TEE), requeridos para el nivel de seguridad más alto.
+- [Ecosistema de paquetes de Termux](termux-package-ecosystem.md) - Termux gestiona más de 60 repositorios de herramientas; pkg para instalar utilidades y apt solo para mantenimiento, más add-ons como Termux:API, Styling, Float y Boot.

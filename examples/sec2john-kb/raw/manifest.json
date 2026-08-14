@@ -1,0 +1,1300 @@
+{
+  "channel": "https://www.youtube.com/@sec2john/videos",
+  "fetched_at": "2026-08-08",
+  "total_videos": 129,
+  "transcripts_fetched": 129,
+  "skipped": 0,
+  "videos": [
+    {
+      "slug": "termux-everything-you-need-to-know",
+      "title": "Termux: everything you need to know",
+      "youtube_id": "fyV8jjaoZMI",
+      "url": "https://www.youtube.com/watch?v=fyV8jjaoZMI",
+      "published": "2026-08-04",
+      "duration": "18:43",
+      "segments": 0,
+      "paragraphs": 65
+    },
+    {
+      "slug": "linux-links-most-people-get-confused-by-this-you-wont",
+      "title": "Linux Links. Most people get confused by this (you won't)",
+      "youtube_id": "Fe2I22mv1cE",
+      "url": "https://www.youtube.com/watch?v=Fe2I22mv1cE",
+      "published": "2026-07-28",
+      "duration": "12:27",
+      "segments": 0,
+      "paragraphs": 45
+    },
+    {
+      "slug": "how-to-unlock-sudo-on-your-linux-pc-using-your-mobile-fingerprint-termux-pam",
+      "title": "How to Unlock SUDO on Your Linux PC Using Your Mobile Fingerprint (Termux + PAM)",
+      "youtube_id": "gPDoHMVg14I",
+      "url": "https://www.youtube.com/watch?v=gPDoHMVg14I",
+      "published": "2026-07-21",
+      "duration": "15:00",
+      "segments": 0,
+      "paragraphs": 58
+    },
+    {
+      "slug": "im-using-a-2018-phone-with-local-ai-that-sends-me-notifications",
+      "title": "I’m Using a 2018 Phone with Local AI That Sends Me Notifications",
+      "youtube_id": "9-kGKQeMba8",
+      "url": "https://www.youtube.com/watch?v=9-kGKQeMba8",
+      "published": "2026-07-15",
+      "duration": "20:34",
+      "segments": 0,
+      "paragraphs": 75
+    },
+    {
+      "slug": "i-detonate-a-suspicious-binary-in-a-native-linux-container",
+      "title": "I detonate a suspicious binary in a native Linux container",
+      "youtube_id": "AzzxC6Lpiw8",
+      "url": "https://www.youtube.com/watch?v=AzzxC6Lpiw8",
+      "published": "2026-07-07",
+      "duration": "15:46",
+      "segments": 0,
+      "paragraphs": 57
+    },
+    {
+      "slug": "almost-nobody-understands-them-and-theyre-actually-very-simple",
+      "title": "Almost nobody understands them and they’re actually very simple",
+      "youtube_id": "Q40tbjXzxOk",
+      "url": "https://www.youtube.com/watch?v=Q40tbjXzxOk",
+      "published": "2026-06-24",
+      "duration": "13:02",
+      "segments": 0,
+      "paragraphs": 47
+    },
+    {
+      "slug": "te-explicaron-bien-lo-que-es-un-proceso-en-linux",
+      "title": "¿Te explicaron bien lo que es un proceso en Linux?",
+      "youtube_id": "QWt2cgxQ_jg",
+      "url": "https://www.youtube.com/watch?v=QWt2cgxQ_jg",
+      "published": "2026-06-18",
+      "duration": "13:00",
+      "segments": 0,
+      "paragraphs": 46
+    },
+    {
+      "slug": "what-the-proc-directory-hides-in-linux-and-why-you-should-know",
+      "title": "What the /proc directory hides in Linux (and why you should know)",
+      "youtube_id": "XvTG0V9oOA8",
+      "url": "https://www.youtube.com/watch?v=XvTG0V9oOA8",
+      "published": "2026-06-03",
+      "duration": "17:19",
+      "segments": 0,
+      "paragraphs": 63
+    },
+    {
+      "slug": "i-lend-my-hands-to-ai-to-create-this-linux-distro",
+      "title": "I lend my hands to AI to create this Linux Distro",
+      "youtube_id": "nDfc5L7Kybc",
+      "url": "https://www.youtube.com/watch?v=nDfc5L7Kybc",
+      "published": "2026-05-27",
+      "duration": "20:00",
+      "segments": 0,
+      "paragraphs": 74
+    },
+    {
+      "slug": "a-guide-to-getting-started-with-gaming-on-linux-audits-hardware-and-myths",
+      "title": "A Guide to Getting Started with Gaming on Linux: Audits, Hardware, and Myths",
+      "youtube_id": "bikdy-e8YfQ",
+      "url": "https://www.youtube.com/watch?v=bikdy-e8YfQ",
+      "published": "2026-05-19",
+      "duration": "15:56",
+      "segments": 0,
+      "paragraphs": 59
+    },
+    {
+      "slug": "6-signs-that-linux-is-for-you",
+      "title": "6 Signs That Linux Is For You",
+      "youtube_id": "1SIfnddbTOs",
+      "url": "https://www.youtube.com/watch?v=1SIfnddbTOs",
+      "published": "2026-05-11",
+      "duration": "11:59",
+      "segments": 0,
+      "paragraphs": 44
+    },
+    {
+      "slug": "this-is-how-the-eu-wants-to-use-your-operating-system",
+      "title": "This is how the EU wants to use your operating system",
+      "youtube_id": "cBU-2axRao4",
+      "url": "https://www.youtube.com/watch?v=cBU-2axRao4",
+      "published": "2026-05-03",
+      "duration": "20:09",
+      "segments": 0,
+      "paragraphs": 72
+    },
+    {
+      "slug": "are-you-going-to-install-ubuntu-2604-ill-tell-you-what-im-going-to-do",
+      "title": "Are you going to install Ubuntu 26.04? (I'll tell you what I'm going to do)",
+      "youtube_id": "UNdvHK_Wc2Y",
+      "url": "https://www.youtube.com/watch?v=UNdvHK_Wc2Y",
+      "published": "2026-04-21",
+      "duration": "12:58",
+      "segments": 0,
+      "paragraphs": 46
+    },
+    {
+      "slug": "solo-bash-para-hackers-ticos-lotl2-living-off-the-land",
+      "title": "Solo Bash para hackers éticos - LOTL2 - Living off the land",
+      "youtube_id": "NjQ_ldajU6c",
+      "url": "https://www.youtube.com/watch?v=NjQ_ldajU6c",
+      "published": "2026-04-12",
+      "duration": "2:04:20",
+      "segments": 0,
+      "paragraphs": 351
+    },
+    {
+      "slug": "the-moment-has-arrived-ubuntu-2604-or-fedora-44",
+      "title": "The moment has arrived: UBUNTU 26.04 or FEDORA 44?",
+      "youtube_id": "O4kl5ZpzdNk",
+      "url": "https://www.youtube.com/watch?v=O4kl5ZpzdNk",
+      "published": "2026-04-09",
+      "duration": "10:48",
+      "segments": 0,
+      "paragraphs": 36
+    },
+    {
+      "slug": "ive-seen-the-systemd-code-its-been-deleted",
+      "title": "I've seen the Systemd code (It's been deleted)",
+      "youtube_id": "QP7VmekNEHo",
+      "url": "https://www.youtube.com/watch?v=QP7VmekNEHo",
+      "published": "2026-04-05",
+      "duration": "15:17",
+      "segments": 0,
+      "paragraphs": 54
+    },
+    {
+      "slug": "unchanging-distros-are-they-for-you-with-proofs",
+      "title": "Unchanging distros: Are they for you? (with proofs)",
+      "youtube_id": "gU6ezBnbkbY",
+      "url": "https://www.youtube.com/watch?v=gU6ezBnbkbY",
+      "published": "2026-03-26",
+      "duration": "16:44",
+      "segments": 0,
+      "paragraphs": 56
+    },
+    {
+      "slug": "gnome-50-is-here",
+      "title": "GNOME 50 is here",
+      "youtube_id": "paUeccIAT-I",
+      "url": "https://www.youtube.com/watch?v=paUeccIAT-I",
+      "published": "2026-03-18",
+      "duration": "13:27",
+      "segments": 0,
+      "paragraphs": 44
+    },
+    {
+      "slug": "understand-the-chroot-command-once-and-for-all",
+      "title": "Understand the CHROOT Command Once and For All",
+      "youtube_id": "GbbzllDqTQ4",
+      "url": "https://www.youtube.com/watch?v=GbbzllDqTQ4",
+      "published": "2026-03-12",
+      "duration": "7:40",
+      "segments": 0,
+      "paragraphs": 26
+    },
+    {
+      "slug": "systemd-boot-gua-total",
+      "title": "Systemd-boot Guía Total",
+      "youtube_id": "hIcwbHWp_bc",
+      "url": "https://www.youtube.com/watch?v=hIcwbHWp_bc",
+      "published": "2026-03-10",
+      "duration": "1:16:13",
+      "segments": 0,
+      "paragraphs": 241
+    },
+    {
+      "slug": "grub2-gua-total",
+      "title": "GRUB2 Guía Total",
+      "youtube_id": "DPuJogG09ak",
+      "url": "https://www.youtube.com/watch?v=DPuJogG09ak",
+      "published": "2026-02-26",
+      "duration": "1:12:41",
+      "segments": 0,
+      "paragraphs": 238
+    },
+    {
+      "slug": "init-in-linux-everything-about-the-first-process-in-the-system",
+      "title": "INIT in Linux: Everything about the first process in the system",
+      "youtube_id": "zg0W9X90pkg",
+      "url": "https://www.youtube.com/watch?v=zg0W9X90pkg",
+      "published": "2026-02-24",
+      "duration": "17:00",
+      "segments": 0,
+      "paragraphs": 60
+    },
+    {
+      "slug": "hackmyvm-venus-level-50",
+      "title": "HackMyVM - Venus - Level 50",
+      "youtube_id": "4bcLyNpL3_s",
+      "url": "https://www.youtube.com/watch?v=4bcLyNpL3_s",
+      "published": "2026-02-20",
+      "duration": "3:22",
+      "segments": 0,
+      "paragraphs": 12
+    },
+    {
+      "slug": "why-the-linux-kernel-needs-a-backpack",
+      "title": "Why the Linux kernel needs a \"backpack\"",
+      "youtube_id": "FriScK6b8y0",
+      "url": "https://www.youtube.com/watch?v=FriScK6b8y0",
+      "published": "2026-02-13",
+      "duration": "12:00",
+      "segments": 0,
+      "paragraphs": 40
+    },
+    {
+      "slug": "the-engine-that-moves-the-world-linux-kernel-explained",
+      "title": "The engine that moves the world (Linux Kernel Explained)",
+      "youtube_id": "bsBux7dFQbs",
+      "url": "https://www.youtube.com/watch?v=bsBux7dFQbs",
+      "published": "2026-02-05",
+      "duration": "16:07",
+      "segments": 0,
+      "paragraphs": 57
+    },
+    {
+      "slug": "bash-only-for-ethical-hackers-using-the-system-against-itself",
+      "title": "Bash only for ethical hackers: using the system against itself",
+      "youtube_id": "4TZLbhAFbIg",
+      "url": "https://www.youtube.com/watch?v=4TZLbhAFbIg",
+      "published": "2026-02-02",
+      "duration": "43:53",
+      "segments": 0,
+      "paragraphs": 130
+    },
+    {
+      "slug": "hackmyvm-venus-level-23",
+      "title": "HackMyVM - Venus - Level 23",
+      "youtube_id": "BFG2-OCon9M",
+      "url": "https://www.youtube.com/watch?v=BFG2-OCon9M",
+      "published": "2026-01-24",
+      "duration": "3:32",
+      "segments": 0,
+      "paragraphs": 13
+    },
+    {
+      "slug": "linux-does-not-need-a-boot-manager-but-why-should-you-use-one",
+      "title": "Linux does NOT need a boot manager (But why should you use one?)",
+      "youtube_id": "H9VZk1_fB00",
+      "url": "https://www.youtube.com/watch?v=H9VZk1_fB00",
+      "published": "2026-01-22",
+      "duration": "9:20",
+      "segments": 0,
+      "paragraphs": 33
+    },
+    {
+      "slug": "hackmyvm-venus-level-18",
+      "title": "HackMyVM - Venus - Level 18",
+      "youtube_id": "SZa-Vw6H4BE",
+      "url": "https://www.youtube.com/watch?v=SZa-Vw6H4BE",
+      "published": "2026-01-19",
+      "duration": "3:06",
+      "segments": 0,
+      "paragraphs": 11
+    },
+    {
+      "slug": "this-happens-when-you-start-linux-from-the-power-button-to-the-login",
+      "title": "This happens when you start Linux (from the power button to the login)",
+      "youtube_id": "Xcmv2svAPyw",
+      "url": "https://www.youtube.com/watch?v=Xcmv2svAPyw",
+      "published": "2026-01-13",
+      "duration": "11:07",
+      "segments": 0,
+      "paragraphs": 38
+    },
+    {
+      "slug": "gitup",
+      "title": "Gitup",
+      "youtube_id": "s4kSvX5hNvk",
+      "url": "https://www.youtube.com/watch?v=s4kSvX5hNvk",
+      "published": "2025-11-27",
+      "duration": "3:32",
+      "segments": 0,
+      "paragraphs": 13
+    },
+    {
+      "slug": "network-configuration-in-linux-from-scratch-networkmanager-netplan-systemd-ifupdown-ip-command",
+      "title": "Network configuration in Linux from scratch (NetworkManager, Netplan, systemd, ifupdown, ip command)",
+      "youtube_id": "liR6BeQgF20",
+      "url": "https://www.youtube.com/watch?v=liR6BeQgF20",
+      "published": "2025-11-13",
+      "duration": "25:44",
+      "segments": 0,
+      "paragraphs": 78
+    },
+    {
+      "slug": "bash-shell-plantilla-para-scripts",
+      "title": "Bash Shell: Plantilla para scripts",
+      "youtube_id": "gJvcPNdA70c",
+      "url": "https://www.youtube.com/watch?v=gJvcPNdA70c",
+      "published": "2025-10-31",
+      "duration": "3:01",
+      "segments": 0,
+      "paragraphs": 11
+    },
+    {
+      "slug": "es-fcil-crear-un-demonio-de-linux",
+      "title": "¿Es fácil crear un demonio de Linux?",
+      "youtube_id": "xrKdOdZuClk",
+      "url": "https://www.youtube.com/watch?v=xrKdOdZuClk",
+      "published": "2025-09-18",
+      "duration": "3:00",
+      "segments": 0,
+      "paragraphs": 11
+    },
+    {
+      "slug": "el-gran-debate-de-las-distros-de-linux-parte-2",
+      "title": "El gran debate de las distros de Linux (Parte 2)",
+      "youtube_id": "K99uBUOJg9M",
+      "url": "https://www.youtube.com/watch?v=K99uBUOJg9M",
+      "published": "2025-09-16",
+      "duration": "3:38",
+      "segments": 0,
+      "paragraphs": 12
+    },
+    {
+      "slug": "hacker-rank-linux-shell-20",
+      "title": "Hacker Rank Linux Shell #20",
+      "youtube_id": "eHxYQUIyVlM",
+      "url": "https://www.youtube.com/watch?v=eHxYQUIyVlM",
+      "published": "2025-06-27",
+      "duration": "3:16",
+      "segments": 80,
+      "paragraphs": 11
+    },
+    {
+      "slug": "ordenar-por-fecha-en-nombre-del-fichero",
+      "title": "Ordenar por fecha en nombre del fichero",
+      "youtube_id": "Jzy-qbtv-jE",
+      "url": "https://www.youtube.com/watch?v=Jzy-qbtv-jE",
+      "published": "2025-06-17",
+      "duration": "3:03",
+      "segments": 81,
+      "paragraphs": 11
+    },
+    {
+      "slug": "reset-de-la-contrasea-de-root-linux-explained",
+      "title": "Reset de la contraseña de root - Linux Explained",
+      "youtube_id": "NF0JNikTJWc",
+      "url": "https://www.youtube.com/watch?v=NF0JNikTJWc",
+      "published": "2025-04-07",
+      "duration": "4:21",
+      "segments": 108,
+      "paragraphs": 15
+    },
+    {
+      "slug": "ransomware-linux-explained",
+      "title": "Ransomware - Linux Explained",
+      "youtube_id": "VnrRdrvb3wM",
+      "url": "https://www.youtube.com/watch?v=VnrRdrvb3wM",
+      "published": "2025-04-04",
+      "duration": "4:04",
+      "segments": 95,
+      "paragraphs": 12
+    },
+    {
+      "slug": "actualizacin-de-grub-legacy-linux-explained",
+      "title": "Actualización de GRUB Legacy - Linux Explained",
+      "youtube_id": "muuV3Ue0Vqs",
+      "url": "https://www.youtube.com/watch?v=muuV3Ue0Vqs",
+      "published": "2025-04-01",
+      "duration": "3:56",
+      "segments": 89,
+      "paragraphs": 11
+    },
+    {
+      "slug": "directorio-home-linux-explained",
+      "title": "Directorio /home - Linux Explained",
+      "youtube_id": "m7EN95mMlOA",
+      "url": "https://www.youtube.com/watch?v=m7EN95mMlOA",
+      "published": "2025-03-30",
+      "duration": "6:57",
+      "segments": 125,
+      "paragraphs": 15
+    },
+    {
+      "slug": "directorio-root-linux-explained",
+      "title": "Directorio /root - Linux Explained",
+      "youtube_id": "W6rI_S6WVPs",
+      "url": "https://www.youtube.com/watch?v=W6rI_S6WVPs",
+      "published": "2025-03-27",
+      "duration": "5:03",
+      "segments": 109,
+      "paragraphs": 13
+    },
+    {
+      "slug": "directorio-srv-linux-explained",
+      "title": "Directorio /srv - Linux Explained",
+      "youtube_id": "9ZU9Kt2PAfo",
+      "url": "https://www.youtube.com/watch?v=9ZU9Kt2PAfo",
+      "published": "2025-03-24",
+      "duration": "4:55",
+      "segments": 100,
+      "paragraphs": 12
+    },
+    {
+      "slug": "directorio-lostfound-linux-explained",
+      "title": "Directorio /lost+found - Linux Explained",
+      "youtube_id": "FI45t23UOvc",
+      "url": "https://www.youtube.com/watch?v=FI45t23UOvc",
+      "published": "2025-03-22",
+      "duration": "3:48",
+      "segments": 90,
+      "paragraphs": 12
+    },
+    {
+      "slug": "directorio-usr-linux-explained",
+      "title": "Directorio /usr - Linux Explained",
+      "youtube_id": "CnHgglV144U",
+      "url": "https://www.youtube.com/watch?v=CnHgglV144U",
+      "published": "2025-03-19",
+      "duration": "5:44",
+      "segments": 149,
+      "paragraphs": 19
+    },
+    {
+      "slug": "directorio-run-linux-explained",
+      "title": "Directorio /run - Linux Explained",
+      "youtube_id": "wZ6dTniKQgA",
+      "url": "https://www.youtube.com/watch?v=wZ6dTniKQgA",
+      "published": "2025-03-16",
+      "duration": "3:29",
+      "segments": 93,
+      "paragraphs": 12
+    },
+    {
+      "slug": "linux-boot-sequence-linux-explained",
+      "title": "Linux Boot Sequence - Linux Explained",
+      "youtube_id": "AyLZ5tpKQfs",
+      "url": "https://www.youtube.com/watch?v=AyLZ5tpKQfs",
+      "published": "2025-03-13",
+      "duration": "4:50",
+      "segments": 122,
+      "paragraphs": 16
+    },
+    {
+      "slug": "directorios-mnt-y-media-linux-explained",
+      "title": "Directorios /mnt y /media  - Linux Explained",
+      "youtube_id": "N3jTuC01LVU",
+      "url": "https://www.youtube.com/watch?v=N3jTuC01LVU",
+      "published": "2025-03-11",
+      "duration": "3:24",
+      "segments": 88,
+      "paragraphs": 11
+    },
+    {
+      "slug": "directorio-proc-linux-explained",
+      "title": "Directorio /proc - Linux Explained",
+      "youtube_id": "oFg_1FFA3-M",
+      "url": "https://www.youtube.com/watch?v=oFg_1FFA3-M",
+      "published": "2025-03-08",
+      "duration": "7:10",
+      "segments": 184,
+      "paragraphs": 23
+    },
+    {
+      "slug": "directorio-var-linux-explained",
+      "title": "Directorio /var - Linux Explained",
+      "youtube_id": "r8w_pCy77BI",
+      "url": "https://www.youtube.com/watch?v=r8w_pCy77BI",
+      "published": "2025-03-03",
+      "duration": "5:34",
+      "segments": 127,
+      "paragraphs": 15
+    },
+    {
+      "slug": "directorio-sys-linux-explained",
+      "title": "Directorio /sys- Linux Explained",
+      "youtube_id": "tcabny2S4Qg",
+      "url": "https://www.youtube.com/watch?v=tcabny2S4Qg",
+      "published": "2025-02-28",
+      "duration": "5:08",
+      "segments": 136,
+      "paragraphs": 16
+    },
+    {
+      "slug": "directorio-bin-linux-explained",
+      "title": "Directorio /bin - Linux Explained",
+      "youtube_id": "renE1tdQKsI",
+      "url": "https://www.youtube.com/watch?v=renE1tdQKsI",
+      "published": "2025-02-25",
+      "duration": "3:31",
+      "segments": 87,
+      "paragraphs": 11
+    },
+    {
+      "slug": "bash-39-rbash-shell-restrictiva-restricted-shell",
+      "title": "#! Bash 39 - RBash, shell restrictiva (restricted shell)",
+      "youtube_id": "N_fkhgSdh1A",
+      "url": "https://www.youtube.com/watch?v=N_fkhgSdh1A",
+      "published": "2025-02-24",
+      "duration": "4:13",
+      "segments": 94,
+      "paragraphs": 11
+    },
+    {
+      "slug": "directorio-etc-linux-explained",
+      "title": "Directorio /etc - Linux Explained",
+      "youtube_id": "qFEqOcRuT7E",
+      "url": "https://www.youtube.com/watch?v=qFEqOcRuT7E",
+      "published": "2025-02-23",
+      "duration": "4:42",
+      "segments": 108,
+      "paragraphs": 14
+    },
+    {
+      "slug": "bash-38-indexed-and-associative-arrays",
+      "title": "#! Bash 38 - Indexed and associative arrays",
+      "youtube_id": "edXhBJNR0Ss",
+      "url": "https://www.youtube.com/watch?v=edXhBJNR0Ss",
+      "published": "2025-02-21",
+      "duration": "3:13",
+      "segments": 83,
+      "paragraphs": 11
+    },
+    {
+      "slug": "directorio-lib-linux-explained",
+      "title": "Directorio /lib - Linux Explained",
+      "youtube_id": "Kl47qL5OYCI",
+      "url": "https://www.youtube.com/watch?v=Kl47qL5OYCI",
+      "published": "2025-02-19",
+      "duration": "3:53",
+      "segments": 95,
+      "paragraphs": 12
+    },
+    {
+      "slug": "bash-36-while-and-until-loops",
+      "title": "#! Bash 36 - While and Until Loops",
+      "youtube_id": "WE-mVnh6tHY",
+      "url": "https://www.youtube.com/watch?v=WE-mVnh6tHY",
+      "published": "2025-02-16",
+      "duration": "3:13",
+      "segments": 83,
+      "paragraphs": 11
+    },
+    {
+      "slug": "directorio-dev-linux-explained",
+      "title": "Directorio /dev - Linux Explained",
+      "youtube_id": "MynfW5mQ4ZY",
+      "url": "https://www.youtube.com/watch?v=MynfW5mQ4ZY",
+      "published": "2025-02-15",
+      "duration": "3:56",
+      "segments": 91,
+      "paragraphs": 12
+    },
+    {
+      "slug": "directorio-tmp-linux-explained",
+      "title": "Directorio /tmp - Linux Explained",
+      "youtube_id": "ZS5tczbBePA",
+      "url": "https://www.youtube.com/watch?v=ZS5tczbBePA",
+      "published": "2025-02-10",
+      "duration": "3:06",
+      "segments": 71,
+      "paragraphs": 9
+    },
+    {
+      "slug": "bash-32-seales-signals",
+      "title": "#! Bash 32 - Señales (Signals)",
+      "youtube_id": "6qq5nk-MXc8",
+      "url": "https://www.youtube.com/watch?v=6qq5nk-MXc8",
+      "published": "2025-02-05",
+      "duration": "3:07",
+      "segments": 81,
+      "paragraphs": 11
+    },
+    {
+      "slug": "bash-30-sustitucin-de-comandos",
+      "title": "#! Bash 30 - Sustitución de comandos",
+      "youtube_id": "mKplZVU5YUU",
+      "url": "https://www.youtube.com/watch?v=mKplZVU5YUU",
+      "published": "2025-02-01",
+      "duration": "3:08",
+      "segments": 93,
+      "paragraphs": 13
+    },
+    {
+      "slug": "bash-29-shell-functions",
+      "title": "#! Bash 29 - Shell Functions",
+      "youtube_id": "_jNocUeBCtU",
+      "url": "https://www.youtube.com/watch?v=_jNocUeBCtU",
+      "published": "2025-01-30",
+      "duration": "3:38",
+      "segments": 94,
+      "paragraphs": 13
+    },
+    {
+      "slug": "reset-a-password-in-linux",
+      "title": "Reset a password in Linux",
+      "youtube_id": "zVgcO7mmJOs",
+      "url": "https://www.youtube.com/watch?v=zVgcO7mmJOs",
+      "published": "2025-01-17",
+      "duration": "5:06",
+      "segments": 141,
+      "paragraphs": 18
+    },
+    {
+      "slug": "bash-24-if-then-else-on-the-command-line",
+      "title": "#! Bash 24 - if-then-else on the command line",
+      "youtube_id": "5nnvgdxsMw8",
+      "url": "https://www.youtube.com/watch?v=5nnvgdxsMw8",
+      "published": "2025-01-17",
+      "duration": "4:11",
+      "segments": 89,
+      "paragraphs": 11
+    },
+    {
+      "slug": "bash-23-comparison-with-double-brackets-and-operand",
+      "title": "#! Bash 23 - Comparison with double brackets [[ ... ]] and Operand \" =~ \"",
+      "youtube_id": "50BZaPhpaOg",
+      "url": "https://www.youtube.com/watch?v=50BZaPhpaOg",
+      "published": "2025-01-14",
+      "duration": "4:14",
+      "segments": 94,
+      "paragraphs": 12
+    },
+    {
+      "slug": "cmdchallenge-42",
+      "title": "CmdChallenge 42",
+      "youtube_id": "cMqyw5kRcx8",
+      "url": "https://www.youtube.com/watch?v=cMqyw5kRcx8",
+      "published": "2024-12-20",
+      "duration": "3:15",
+      "segments": 75,
+      "paragraphs": 10
+    },
+    {
+      "slug": "cmdchallenge-41",
+      "title": "CmdChallenge 41",
+      "youtube_id": "nsIB8q3iD3E",
+      "url": "https://www.youtube.com/watch?v=nsIB8q3iD3E",
+      "published": "2024-12-18",
+      "duration": "1:44",
+      "segments": 42,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-40",
+      "title": "CmdChallenge 40",
+      "youtube_id": "BCB2JFfXu6M",
+      "url": "https://www.youtube.com/watch?v=BCB2JFfXu6M",
+      "published": "2024-12-12",
+      "duration": "1:28",
+      "segments": 33,
+      "paragraphs": 5
+    },
+    {
+      "slug": "copia-de-ficheros-entre-mquinas-linux-con-rsync",
+      "title": "Copia de ficheros entre máquinas linux con rsync",
+      "youtube_id": "0_W-E7deuRk",
+      "url": "https://www.youtube.com/watch?v=0_W-E7deuRk",
+      "published": "2024-12-11",
+      "duration": "4:56",
+      "segments": 136,
+      "paragraphs": 18
+    },
+    {
+      "slug": "cmdchallenge-39",
+      "title": "CmdChallenge 39",
+      "youtube_id": "THD2JhXpfPg",
+      "url": "https://www.youtube.com/watch?v=THD2JhXpfPg",
+      "published": "2024-12-10",
+      "duration": "3:10",
+      "segments": 75,
+      "paragraphs": 10
+    },
+    {
+      "slug": "cmdchallenge-38",
+      "title": "CmdChallenge 38",
+      "youtube_id": "2iYafaKU-6Y",
+      "url": "https://www.youtube.com/watch?v=2iYafaKU-6Y",
+      "published": "2024-12-06",
+      "duration": "1:34",
+      "segments": 37,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-37",
+      "title": "CmdChallenge 37",
+      "youtube_id": "fwAMIMBhidg",
+      "url": "https://www.youtube.com/watch?v=fwAMIMBhidg",
+      "published": "2024-12-04",
+      "duration": "2:01",
+      "segments": 52,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-36",
+      "title": "CmdChallenge 36",
+      "youtube_id": "W51agtME-wk",
+      "url": "https://www.youtube.com/watch?v=W51agtME-wk",
+      "published": "2024-12-02",
+      "duration": "1:57",
+      "segments": 46,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-35",
+      "title": "CmdChallenge 35",
+      "youtube_id": "d3RU1-YwEfY",
+      "url": "https://www.youtube.com/watch?v=d3RU1-YwEfY",
+      "published": "2024-11-30",
+      "duration": "1:59",
+      "segments": 49,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-34",
+      "title": "CmdChallenge 34",
+      "youtube_id": "5rc3yy7cbOg",
+      "url": "https://www.youtube.com/watch?v=5rc3yy7cbOg",
+      "published": "2024-11-28",
+      "duration": "2:37",
+      "segments": 62,
+      "paragraphs": 9
+    },
+    {
+      "slug": "cmdchallenge-33",
+      "title": "CmdChallenge 33",
+      "youtube_id": "EzhcZRfPPdY",
+      "url": "https://www.youtube.com/watch?v=EzhcZRfPPdY",
+      "published": "2024-11-26",
+      "duration": "2:15",
+      "segments": 54,
+      "paragraphs": 8
+    },
+    {
+      "slug": "cmdchallenge-32",
+      "title": "CmdChallenge 32",
+      "youtube_id": "knHEI7l4WVg",
+      "url": "https://www.youtube.com/watch?v=knHEI7l4WVg",
+      "published": "2024-11-25",
+      "duration": "2:04",
+      "segments": 52,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-31",
+      "title": "CmdChallenge 31",
+      "youtube_id": "cyLaIef6KLE",
+      "url": "https://www.youtube.com/watch?v=cyLaIef6KLE",
+      "published": "2024-11-23",
+      "duration": "2:45",
+      "segments": 63,
+      "paragraphs": 9
+    },
+    {
+      "slug": "prueba-linux-desde-windows-sin-instalaciones-complejas-4-formas",
+      "title": "Prueba Linux desde Windows sin instalaciones complejas (4 formas)",
+      "youtube_id": "U03uLTjbJWU",
+      "url": "https://www.youtube.com/watch?v=U03uLTjbJWU",
+      "published": "2024-11-21",
+      "duration": "6:16",
+      "segments": 177,
+      "paragraphs": 22
+    },
+    {
+      "slug": "cmdchallenge-30",
+      "title": "CmdChallenge 30",
+      "youtube_id": "99o6K8U5YfA",
+      "url": "https://www.youtube.com/watch?v=99o6K8U5YfA",
+      "published": "2024-11-21",
+      "duration": "2:03",
+      "segments": 53,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-29",
+      "title": "CmdChallenge 29",
+      "youtube_id": "RHzTbMsa05A",
+      "url": "https://www.youtube.com/watch?v=RHzTbMsa05A",
+      "published": "2024-11-19",
+      "duration": "2:59",
+      "segments": 79,
+      "paragraphs": 11
+    },
+    {
+      "slug": "bash-10-operadores-y",
+      "title": "#! Bash 10 - Operadores ; &, || y &&",
+      "youtube_id": "IO8dp-XGY3U",
+      "url": "https://www.youtube.com/watch?v=IO8dp-XGY3U",
+      "published": "2024-11-18",
+      "duration": "2:48",
+      "segments": 70,
+      "paragraphs": 9
+    },
+    {
+      "slug": "cmdchallenge-28",
+      "title": "CmdChallenge 28",
+      "youtube_id": "B_9_2xK4AQc",
+      "url": "https://www.youtube.com/watch?v=B_9_2xK4AQc",
+      "published": "2024-11-16",
+      "duration": "2:14",
+      "segments": 51,
+      "paragraphs": 7
+    },
+    {
+      "slug": "bash-09-tuberas",
+      "title": "#! Bash 09 - Tuberías",
+      "youtube_id": "7-fsjsT_828",
+      "url": "https://www.youtube.com/watch?v=7-fsjsT_828",
+      "published": "2024-11-13",
+      "duration": "1:46",
+      "segments": 44,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-27",
+      "title": "CmdChallenge 27",
+      "youtube_id": "7Ixd_90SFCk",
+      "url": "https://www.youtube.com/watch?v=7Ixd_90SFCk",
+      "published": "2024-11-12",
+      "duration": "1:25",
+      "segments": 33,
+      "paragraphs": 5
+    },
+    {
+      "slug": "bash-08-expansin-aritmtica",
+      "title": "#! Bash 08 - Expansión aritmética $(( ... ))",
+      "youtube_id": "4oA1a7O_Ijw",
+      "url": "https://www.youtube.com/watch?v=4oA1a7O_Ijw",
+      "published": "2024-11-07",
+      "duration": "1:17",
+      "segments": 31,
+      "paragraphs": 4
+    },
+    {
+      "slug": "cmdchallenge-26",
+      "title": "CmdChallenge 26",
+      "youtube_id": "0lp2dWxZrhY",
+      "url": "https://www.youtube.com/watch?v=0lp2dWxZrhY",
+      "published": "2024-11-07",
+      "duration": "2:30",
+      "segments": 61,
+      "paragraphs": 8
+    },
+    {
+      "slug": "cmdchallenge-25",
+      "title": "CmdChallenge 25",
+      "youtube_id": "MUH3icPvXrU",
+      "url": "https://www.youtube.com/watch?v=MUH3icPvXrU",
+      "published": "2024-11-05",
+      "duration": "2:31",
+      "segments": 69,
+      "paragraphs": 9
+    },
+    {
+      "slug": "bash-07-virgulilla",
+      "title": "#! Bash 07 - Virgulilla!!",
+      "youtube_id": "YlIKak2foQ8",
+      "url": "https://www.youtube.com/watch?v=YlIKak2foQ8",
+      "published": "2024-11-03",
+      "duration": "1:32",
+      "segments": 41,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-24",
+      "title": "CmdChallenge 24",
+      "youtube_id": "yhiSg3hdvTQ",
+      "url": "https://www.youtube.com/watch?v=yhiSg3hdvTQ",
+      "published": "2024-10-31",
+      "duration": "2:19",
+      "segments": 52,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-23",
+      "title": "CmdChallenge 23",
+      "youtube_id": "Vc1iBf4uAbs",
+      "url": "https://www.youtube.com/watch?v=Vc1iBf4uAbs",
+      "published": "2024-10-29",
+      "duration": "2:27",
+      "segments": 62,
+      "paragraphs": 8
+    },
+    {
+      "slug": "bash-06-expansin-de-la-shell",
+      "title": "#! Bash 06 - Expansión de la Shell",
+      "youtube_id": "DAbuTsT2eQw",
+      "url": "https://www.youtube.com/watch?v=DAbuTsT2eQw",
+      "published": "2024-10-25",
+      "duration": "2:48",
+      "segments": 70,
+      "paragraphs": 9
+    },
+    {
+      "slug": "cmdchallenge-22",
+      "title": "CmdChallenge 22",
+      "youtube_id": "jgpiK8XCXOc",
+      "url": "https://www.youtube.com/watch?v=jgpiK8XCXOc",
+      "published": "2024-10-24",
+      "duration": "1:56",
+      "segments": 47,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-21",
+      "title": "CmdChallenge 21",
+      "youtube_id": "aqDWIhkxwpE",
+      "url": "https://www.youtube.com/watch?v=aqDWIhkxwpE",
+      "published": "2024-10-22",
+      "duration": "2:00",
+      "segments": 48,
+      "paragraphs": 7
+    },
+    {
+      "slug": "13-comando-rm",
+      "title": "13: Comando RM",
+      "youtube_id": "jJnXAHnTNqY",
+      "url": "https://www.youtube.com/watch?v=jJnXAHnTNqY",
+      "published": "2024-10-20",
+      "duration": "2:37",
+      "segments": 59,
+      "paragraphs": 8
+    },
+    {
+      "slug": "bash-05-comillas-dobles-y-simples",
+      "title": "#! Bash 05 - Comillas dobles y simples",
+      "youtube_id": "SJVyvOGRM5Y",
+      "url": "https://www.youtube.com/watch?v=SJVyvOGRM5Y",
+      "published": "2024-10-16",
+      "duration": "1:11",
+      "segments": 36,
+      "paragraphs": 4
+    },
+    {
+      "slug": "cmdchallenge-19",
+      "title": "CmdChallenge 19",
+      "youtube_id": "56JnzBQ1jQI",
+      "url": "https://www.youtube.com/watch?v=56JnzBQ1jQI",
+      "published": "2024-10-15",
+      "duration": "1:29",
+      "segments": 39,
+      "paragraphs": 5
+    },
+    {
+      "slug": "12-comando-head",
+      "title": "12: Comando HEAD",
+      "youtube_id": "pfGbSjpwjv8",
+      "url": "https://www.youtube.com/watch?v=pfGbSjpwjv8",
+      "published": "2024-10-13",
+      "duration": "1:42",
+      "segments": 40,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-18",
+      "title": "CmdChallenge 18",
+      "youtube_id": "dZSwTI8SMdU",
+      "url": "https://www.youtube.com/watch?v=dZSwTI8SMdU",
+      "published": "2024-10-10",
+      "duration": "1:41",
+      "segments": 40,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-17",
+      "title": "CmdChallenge 17",
+      "youtube_id": "iTkCjGzq_sA",
+      "url": "https://www.youtube.com/watch?v=iTkCjGzq_sA",
+      "published": "2024-10-08",
+      "duration": "2:15",
+      "segments": 56,
+      "paragraphs": 8
+    },
+    {
+      "slug": "bash-04-lenguaje-no-tipado",
+      "title": "#! Bash 04 - Lenguaje NO tipado",
+      "youtube_id": "W6d60oM9B9U",
+      "url": "https://www.youtube.com/watch?v=W6d60oM9B9U",
+      "published": "2024-10-07",
+      "duration": "1:28",
+      "segments": 36,
+      "paragraphs": 5
+    },
+    {
+      "slug": "11-comando-touch",
+      "title": "11: Comando TOUCH",
+      "youtube_id": "Cb2IqaosGrA",
+      "url": "https://www.youtube.com/watch?v=Cb2IqaosGrA",
+      "published": "2024-10-06",
+      "duration": "2:40",
+      "segments": 72,
+      "paragraphs": 9
+    },
+    {
+      "slug": "bash-03-asignar-variables",
+      "title": "#! Bash 03 - Asignar Variables",
+      "youtube_id": "9uq0wL-AGSQ",
+      "url": "https://www.youtube.com/watch?v=9uq0wL-AGSQ",
+      "published": "2024-10-04",
+      "duration": "1:30",
+      "segments": 43,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-16",
+      "title": "CmdChallenge 16",
+      "youtube_id": "XBjtriRz1mA",
+      "url": "https://www.youtube.com/watch?v=XBjtriRz1mA",
+      "published": "2024-10-03",
+      "duration": "1:31",
+      "segments": 36,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-15",
+      "title": "CmdChallenge 15",
+      "youtube_id": "P8myyeuIGxA",
+      "url": "https://www.youtube.com/watch?v=P8myyeuIGxA",
+      "published": "2024-10-01",
+      "duration": "1:39",
+      "segments": 46,
+      "paragraphs": 7
+    },
+    {
+      "slug": "09-comando-ls",
+      "title": "09: Comando LS",
+      "youtube_id": "-koyGujsJeI",
+      "url": "https://www.youtube.com/watch?v=-koyGujsJeI",
+      "published": "2024-09-29",
+      "duration": "4:15",
+      "segments": 114,
+      "paragraphs": 15
+    },
+    {
+      "slug": "cmdchallenge-14",
+      "title": "CmdChallenge 14",
+      "youtube_id": "h0cXQmD_CLE",
+      "url": "https://www.youtube.com/watch?v=h0cXQmD_CLE",
+      "published": "2024-09-26",
+      "duration": "1:16",
+      "segments": 34,
+      "paragraphs": 5
+    },
+    {
+      "slug": "bash-02-shebang",
+      "title": "#! Bash 02 - Shebang!",
+      "youtube_id": "YJtbQ6mRbAI",
+      "url": "https://www.youtube.com/watch?v=YJtbQ6mRbAI",
+      "published": "2024-09-25",
+      "duration": "1:16",
+      "segments": 35,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-13",
+      "title": "CmdChallenge 13",
+      "youtube_id": "2dPD1Qaslj4",
+      "url": "https://www.youtube.com/watch?v=2dPD1Qaslj4",
+      "published": "2024-09-24",
+      "duration": "1:32",
+      "segments": 44,
+      "paragraphs": 6
+    },
+    {
+      "slug": "09-mkdirrmdir-command",
+      "title": "09: MKDIR/RMDIR Command",
+      "youtube_id": "NMxP0WMwx8M",
+      "url": "https://www.youtube.com/watch?v=NMxP0WMwx8M",
+      "published": "2024-09-22",
+      "duration": "2:05",
+      "segments": 56,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-12",
+      "title": "CmdChallenge 12",
+      "youtube_id": "qbAgX-ogvbE",
+      "url": "https://www.youtube.com/watch?v=qbAgX-ogvbE",
+      "published": "2024-09-19",
+      "duration": "2:14",
+      "segments": 53,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-11",
+      "title": "CmdChallenge 11",
+      "youtube_id": "tJgLllfb9hA",
+      "url": "https://www.youtube.com/watch?v=tJgLllfb9hA",
+      "published": "2024-09-17",
+      "duration": "2:02",
+      "segments": 49,
+      "paragraphs": 7
+    },
+    {
+      "slug": "bash-01-hello-world",
+      "title": "#! Bash 01 - Hello World!!",
+      "youtube_id": "4Qp6HQl0qgY",
+      "url": "https://www.youtube.com/watch?v=4Qp6HQl0qgY",
+      "published": "2024-09-16",
+      "duration": "1:24",
+      "segments": 37,
+      "paragraphs": 5
+    },
+    {
+      "slug": "08-mv-command",
+      "title": "08: MV Command",
+      "youtube_id": "C1yx1pmp2so",
+      "url": "https://www.youtube.com/watch?v=C1yx1pmp2so",
+      "published": "2024-09-15",
+      "duration": "1:57",
+      "segments": 57,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-9",
+      "title": "CmdChallenge 9",
+      "youtube_id": "fft2S8AbJYg",
+      "url": "https://www.youtube.com/watch?v=fft2S8AbJYg",
+      "published": "2024-06-19",
+      "duration": "1:00",
+      "segments": 22,
+      "paragraphs": 3
+    },
+    {
+      "slug": "07-pwd-command",
+      "title": "07: PWD Command",
+      "youtube_id": "cLPj487tluA",
+      "url": "https://www.youtube.com/watch?v=cLPj487tluA",
+      "published": "2024-06-18",
+      "duration": "1:33",
+      "segments": 42,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-7",
+      "title": "CmdChallenge #7",
+      "youtube_id": "98CZBuTNj0M",
+      "url": "https://www.youtube.com/watch?v=98CZBuTNj0M",
+      "published": "2024-06-16",
+      "duration": "1:36",
+      "segments": 37,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-6",
+      "title": "CmdChallenge 6",
+      "youtube_id": "UEQVdao3R08",
+      "url": "https://www.youtube.com/watch?v=UEQVdao3R08",
+      "published": "2023-11-09",
+      "duration": "1:24",
+      "segments": 34,
+      "paragraphs": 4
+    },
+    {
+      "slug": "06-comando-cat",
+      "title": "06: Comando CAT",
+      "youtube_id": "yhfExbQ28lY",
+      "url": "https://www.youtube.com/watch?v=yhfExbQ28lY",
+      "published": "2023-11-09",
+      "duration": "1:19",
+      "segments": 38,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-5",
+      "title": "CmdChallenge 5",
+      "youtube_id": "Tewy-HGOMRU",
+      "url": "https://www.youtube.com/watch?v=Tewy-HGOMRU",
+      "published": "2023-11-03",
+      "duration": "1:49",
+      "segments": 29,
+      "paragraphs": 4
+    },
+    {
+      "slug": "05-the-cd-command",
+      "title": "05: The CD Command",
+      "youtube_id": "xuF1-ldse2c",
+      "url": "https://www.youtube.com/watch?v=xuF1-ldse2c",
+      "published": "2023-11-03",
+      "duration": "2:10",
+      "segments": 63,
+      "paragraphs": 7
+    },
+    {
+      "slug": "cmdchallenge-4",
+      "title": "CmdChallenge 4",
+      "youtube_id": "lXAI3TKm4LQ",
+      "url": "https://www.youtube.com/watch?v=lXAI3TKm4LQ",
+      "published": "2023-09-04",
+      "duration": "2:28",
+      "segments": 64,
+      "paragraphs": 9
+    },
+    {
+      "slug": "04-echo-command",
+      "title": "04: ECHO Command",
+      "youtube_id": "InYTfFnL6z0",
+      "url": "https://www.youtube.com/watch?v=InYTfFnL6z0",
+      "published": "2023-09-03",
+      "duration": "1:42",
+      "segments": 49,
+      "paragraphs": 6
+    },
+    {
+      "slug": "cmdchallenge-3",
+      "title": "CmdChallenge 3",
+      "youtube_id": "xOhnDU19hSQ",
+      "url": "https://www.youtube.com/watch?v=xOhnDU19hSQ",
+      "published": "2023-09-03",
+      "duration": "1:15",
+      "segments": 32,
+      "paragraphs": 4
+    },
+    {
+      "slug": "03-ln-command",
+      "title": "03 LN Command",
+      "youtube_id": "7NEPRsNtq_I",
+      "url": "https://www.youtube.com/watch?v=7NEPRsNtq_I",
+      "published": "2023-09-03",
+      "duration": "2:51",
+      "segments": 84,
+      "paragraphs": 10
+    },
+    {
+      "slug": "cmdchallenge-2",
+      "title": "CmdChallenge 2",
+      "youtube_id": "AoDcDFkxlsc",
+      "url": "https://www.youtube.com/watch?v=AoDcDFkxlsc",
+      "published": "2023-08-07",
+      "duration": "1:02",
+      "segments": 23,
+      "paragraphs": 3
+    },
+    {
+      "slug": "02-alias-command",
+      "title": "02 ALIAS Command",
+      "youtube_id": "uq0poe4VS7k",
+      "url": "https://www.youtube.com/watch?v=uq0poe4VS7k",
+      "published": "2023-08-04",
+      "duration": "1:29",
+      "segments": 38,
+      "paragraphs": 5
+    },
+    {
+      "slug": "cmdchallenge-1",
+      "title": "CmdChallenge 1",
+      "youtube_id": "rPnv6YPvW9M",
+      "url": "https://www.youtube.com/watch?v=rPnv6YPvW9M",
+      "published": "2023-08-03",
+      "duration": "1:29",
+      "segments": 30,
+      "paragraphs": 4
+    },
+    {
+      "slug": "01-comando-man",
+      "title": "01 Comando MAN",
+      "youtube_id": "-8fLceiKn7A",
+      "url": "https://www.youtube.com/watch?v=-8fLceiKn7A",
+      "published": "2023-08-02",
+      "duration": "1:42",
+      "segments": 50,
+      "paragraphs": 7
+    }
+  ],
+  "skipped_videos": []
+}

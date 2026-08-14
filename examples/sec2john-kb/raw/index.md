@@ -1,0 +1,133 @@
+# Raw Transcripts
+
+Immutable, timestamped transcripts (the source of truth); never hand-edit. Synthesized summaries live in [sources/](../sources/index.md).
+
+- [01 Comando MAN](01-comando-man.md) - 1:42
+- [02 ALIAS Command](02-alias-command.md) - 1:29
+- [03 LN Command](03-ln-command.md) - 2:51
+- [04: ECHO Command](04-echo-command.md) - 1:42
+- [05: The CD Command](05-the-cd-command.md) - 2:10
+- [06: Comando CAT](06-comando-cat.md) - 1:19
+- [07: PWD Command](07-pwd-command.md) - 1:33
+- [08: MV Command](08-mv-command.md) - 1:57
+- [09: Comando LS](09-comando-ls.md) - 4:15
+- [09: MKDIR/RMDIR Command](09-mkdirrmdir-command.md) - 2:05
+- [11: Comando TOUCH](11-comando-touch.md) - 2:40
+- [12: Comando HEAD](12-comando-head.md) - 1:42
+- [13: Comando RM](13-comando-rm.md) - 2:37
+- [6 Signs That Linux Is For You](6-signs-that-linux-is-for-you.md) - 11:59
+- [A Guide to Getting Started with Gaming on Linux: Audits, Hardware, and Myths](a-guide-to-getting-started-with-gaming-on-linux-audits-hardware-and-myths.md) - 15:56
+- [Actualización de GRUB Legacy - Linux Explained](actualizacin-de-grub-legacy-linux-explained.md) - 3:56
+- [Almost nobody understands them and they’re actually very simple](almost-nobody-understands-them-and-theyre-actually-very-simple.md) - 13:02
+- [Are you going to install Ubuntu 26.04? (I'll tell you what I'm going to do)](are-you-going-to-install-ubuntu-2604-ill-tell-you-what-im-going-to-do.md) - 12:58
+- [#! Bash 01 - Hello World!!](bash-01-hello-world.md) - 1:24
+- [#! Bash 02 - Shebang!](bash-02-shebang.md) - 1:16
+- [#! Bash 03 - Asignar Variables](bash-03-asignar-variables.md) - 1:30
+- [#! Bash 04 - Lenguaje NO tipado](bash-04-lenguaje-no-tipado.md) - 1:28
+- [#! Bash 05 - Comillas dobles y simples](bash-05-comillas-dobles-y-simples.md) - 1:11
+- [#! Bash 06 - Expansión de la Shell](bash-06-expansin-de-la-shell.md) - 2:48
+- [#! Bash 07 - Virgulilla!!](bash-07-virgulilla.md) - 1:32
+- [#! Bash 08 - Expansión aritmética $(( ... ))](bash-08-expansin-aritmtica.md) - 1:17
+- [#! Bash 09 - Tuberías](bash-09-tuberas.md) - 1:46
+- [#! Bash 10 - Operadores ; &, || y &&](bash-10-operadores-y.md) - 2:48
+- [#! Bash 23 - Comparison with double brackets (( ... )) and Operand \" =~ \"](bash-23-comparison-with-double-brackets-and-operand.md) - 4:14
+- [#! Bash 24 - if-then-else on the command line](bash-24-if-then-else-on-the-command-line.md) - 4:11
+- [#! Bash 29 - Shell Functions](bash-29-shell-functions.md) - 3:38
+- [#! Bash 30 - Sustitución de comandos](bash-30-sustitucin-de-comandos.md) - 3:08
+- [#! Bash 32 - Señales (Signals)](bash-32-seales-signals.md) - 3:07
+- [#! Bash 36 - While and Until Loops](bash-36-while-and-until-loops.md) - 3:13
+- [#! Bash 38 - Indexed and associative arrays](bash-38-indexed-and-associative-arrays.md) - 3:13
+- [#! Bash 39 - RBash, shell restrictiva (restricted shell)](bash-39-rbash-shell-restrictiva-restricted-shell.md) - 4:13
+- [Bash only for ethical hackers: using the system against itself](bash-only-for-ethical-hackers-using-the-system-against-itself.md) - 43:53
+- [Bash Shell: Plantilla para scripts](bash-shell-plantilla-para-scripts.md) - 3:01
+- [CmdChallenge 1](cmdchallenge-1.md) - 1:29
+- [CmdChallenge 11](cmdchallenge-11.md) - 2:02
+- [CmdChallenge 12](cmdchallenge-12.md) - 2:14
+- [CmdChallenge 13](cmdchallenge-13.md) - 1:32
+- [CmdChallenge 14](cmdchallenge-14.md) - 1:16
+- [CmdChallenge 15](cmdchallenge-15.md) - 1:39
+- [CmdChallenge 16](cmdchallenge-16.md) - 1:31
+- [CmdChallenge 17](cmdchallenge-17.md) - 2:15
+- [CmdChallenge 18](cmdchallenge-18.md) - 1:41
+- [CmdChallenge 19](cmdchallenge-19.md) - 1:29
+- [CmdChallenge 2](cmdchallenge-2.md) - 1:02
+- [CmdChallenge 21](cmdchallenge-21.md) - 2:00
+- [CmdChallenge 22](cmdchallenge-22.md) - 1:56
+- [CmdChallenge 23](cmdchallenge-23.md) - 2:27
+- [CmdChallenge 24](cmdchallenge-24.md) - 2:19
+- [CmdChallenge 25](cmdchallenge-25.md) - 2:31
+- [CmdChallenge 26](cmdchallenge-26.md) - 2:30
+- [CmdChallenge 27](cmdchallenge-27.md) - 1:25
+- [CmdChallenge 28](cmdchallenge-28.md) - 2:14
+- [CmdChallenge 29](cmdchallenge-29.md) - 2:59
+- [CmdChallenge 3](cmdchallenge-3.md) - 1:15
+- [CmdChallenge 30](cmdchallenge-30.md) - 2:03
+- [CmdChallenge 31](cmdchallenge-31.md) - 2:45
+- [CmdChallenge 32](cmdchallenge-32.md) - 2:04
+- [CmdChallenge 33](cmdchallenge-33.md) - 2:15
+- [CmdChallenge 34](cmdchallenge-34.md) - 2:37
+- [CmdChallenge 35](cmdchallenge-35.md) - 1:59
+- [CmdChallenge 36](cmdchallenge-36.md) - 1:57
+- [CmdChallenge 37](cmdchallenge-37.md) - 2:01
+- [CmdChallenge 38](cmdchallenge-38.md) - 1:34
+- [CmdChallenge 39](cmdchallenge-39.md) - 3:10
+- [CmdChallenge 4](cmdchallenge-4.md) - 2:28
+- [CmdChallenge 40](cmdchallenge-40.md) - 1:28
+- [CmdChallenge 41](cmdchallenge-41.md) - 1:44
+- [CmdChallenge 42](cmdchallenge-42.md) - 3:15
+- [CmdChallenge 5](cmdchallenge-5.md) - 1:49
+- [CmdChallenge 6](cmdchallenge-6.md) - 1:24
+- [CmdChallenge #7](cmdchallenge-7.md) - 1:36
+- [CmdChallenge 9](cmdchallenge-9.md) - 1:00
+- [Copia de ficheros entre máquinas linux con rsync](copia-de-ficheros-entre-mquinas-linux-con-rsync.md) - 4:56
+- [Directorio /bin - Linux Explained](directorio-bin-linux-explained.md) - 3:31
+- [Directorio /dev - Linux Explained](directorio-dev-linux-explained.md) - 3:56
+- [Directorio /etc - Linux Explained](directorio-etc-linux-explained.md) - 4:42
+- [Directorio /home - Linux Explained](directorio-home-linux-explained.md) - 6:57
+- [Directorio /lib - Linux Explained](directorio-lib-linux-explained.md) - 3:53
+- [Directorio /lost+found - Linux Explained](directorio-lostfound-linux-explained.md) - 3:48
+- [Directorio /proc - Linux Explained](directorio-proc-linux-explained.md) - 7:10
+- [Directorio /root - Linux Explained](directorio-root-linux-explained.md) - 5:03
+- [Directorio /run - Linux Explained](directorio-run-linux-explained.md) - 3:29
+- [Directorio /srv - Linux Explained](directorio-srv-linux-explained.md) - 4:55
+- [Directorio /sys- Linux Explained](directorio-sys-linux-explained.md) - 5:08
+- [Directorio /tmp - Linux Explained](directorio-tmp-linux-explained.md) - 3:06
+- [Directorio /usr - Linux Explained](directorio-usr-linux-explained.md) - 5:44
+- [Directorio /var - Linux Explained](directorio-var-linux-explained.md) - 5:34
+- [Directorios /mnt y /media  - Linux Explained](directorios-mnt-y-media-linux-explained.md) - 3:24
+- [El gran debate de las distros de Linux (Parte 2)](el-gran-debate-de-las-distros-de-linux-parte-2.md) - 3:38
+- [¿Es fácil crear un demonio de Linux?](es-fcil-crear-un-demonio-de-linux.md) - 3:00
+- [Gitup](gitup.md) - 3:32
+- [GNOME 50 is here](gnome-50-is-here.md) - 13:27
+- [GRUB2 Guía Total](grub2-gua-total.md) - 1:12:41
+- [Hacker Rank Linux Shell #20](hacker-rank-linux-shell-20.md) - 3:16
+- [HackMyVM - Venus - Level 18](hackmyvm-venus-level-18.md) - 3:06
+- [HackMyVM - Venus - Level 23](hackmyvm-venus-level-23.md) - 3:32
+- [HackMyVM - Venus - Level 50](hackmyvm-venus-level-50.md) - 3:22
+- [How to Unlock SUDO on Your Linux PC Using Your Mobile Fingerprint (Termux + PAM)](how-to-unlock-sudo-on-your-linux-pc-using-your-mobile-fingerprint-termux-pam.md) - 15:00
+- [I detonate a suspicious binary in a native Linux container](i-detonate-a-suspicious-binary-in-a-native-linux-container.md) - 15:46
+- [I lend my hands to AI to create this Linux Distro](i-lend-my-hands-to-ai-to-create-this-linux-distro.md) - 20:00
+- [I’m Using a 2018 Phone with Local AI That Sends Me Notifications](im-using-a-2018-phone-with-local-ai-that-sends-me-notifications.md) - 20:34
+- [INIT in Linux: Everything about the first process in the system](init-in-linux-everything-about-the-first-process-in-the-system.md) - 17:00
+- [I've seen the Systemd code (It's been deleted)](ive-seen-the-systemd-code-its-been-deleted.md) - 15:17
+- [Linux Boot Sequence - Linux Explained](linux-boot-sequence-linux-explained.md) - 4:50
+- [Linux does NOT need a boot manager (But why should you use one?)](linux-does-not-need-a-boot-manager-but-why-should-you-use-one.md) - 9:20
+- [Linux Links. Most people get confused by this (you won't)](linux-links-most-people-get-confused-by-this-you-wont.md) - 12:27
+- [Network configuration in Linux from scratch (NetworkManager, Netplan, systemd, ifupdown, ip command)](network-configuration-in-linux-from-scratch-networkmanager-netplan-systemd-ifupdown-ip-command.md) - 25:44
+- [Ordenar por fecha en nombre del fichero](ordenar-por-fecha-en-nombre-del-fichero.md) - 3:03
+- [Prueba Linux desde Windows sin instalaciones complejas (4 formas)](prueba-linux-desde-windows-sin-instalaciones-complejas-4-formas.md) - 6:16
+- [Ransomware - Linux Explained](ransomware-linux-explained.md) - 4:04
+- [Reset a password in Linux](reset-a-password-in-linux.md) - 5:06
+- [Reset de la contraseña de root - Linux Explained](reset-de-la-contrasea-de-root-linux-explained.md) - 4:21
+- [Solo Bash para hackers éticos - LOTL2 - Living off the land](solo-bash-para-hackers-ticos-lotl2-living-off-the-land.md) - 2:04:20
+- [Systemd-boot Guía Total](systemd-boot-gua-total.md) - 1:16:13
+- [¿Te explicaron bien lo que es un proceso en Linux?](te-explicaron-bien-lo-que-es-un-proceso-en-linux.md) - 13:00
+- [Termux: everything you need to know](termux-everything-you-need-to-know.md) - 18:43
+- [The engine that moves the world (Linux Kernel Explained)](the-engine-that-moves-the-world-linux-kernel-explained.md) - 16:07
+- [The moment has arrived: UBUNTU 26.04 or FEDORA 44?](the-moment-has-arrived-ubuntu-2604-or-fedora-44.md) - 10:48
+- [This happens when you start Linux (from the power button to the login)](this-happens-when-you-start-linux-from-the-power-button-to-the-login.md) - 11:07
+- [This is how the EU wants to use your operating system](this-is-how-the-eu-wants-to-use-your-operating-system.md) - 20:09
+- [Unchanging distros: Are they for you? (with proofs)](unchanging-distros-are-they-for-you-with-proofs.md) - 16:44
+- [Understand the CHROOT Command Once and For All](understand-the-chroot-command-once-and-for-all.md) - 7:40
+- [What the /proc directory hides in Linux (and why you should know)](what-the-proc-directory-hides-in-linux-and-why-you-should-know.md) - 17:19
+- [Why the Linux kernel needs a \"backpack\"](why-the-linux-kernel-needs-a-backpack.md) - 12:00

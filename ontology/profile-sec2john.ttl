@@ -1,0 +1,98 @@
+@prefix kbs:     <https://w3id.org/kbw/profile/sec2john#> .
+@prefix kbw:     <https://w3id.org/kbw/ns#> .
+@prefix okf:     <https://w3id.org/okf/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#  Perfil de dominio: sec2john (Linux, bash y hacking ético)
+#
+#  A diferencia de profile-research.ttl, este bundle (examples/sec2john-kb)
+#  no introduce NINGÚN `type` de página nuevo: sus páginas son concept,
+#  entity, source, raw-transcript y overview, los cinco tipos que
+#  kbw-core.ttl ya resuelve. El perfil se reduce, por tanto, a las tres
+#  cosas que el bundle real hace de otra manera:
+#
+#    1. alias de subtipo ......... kbw:subtypeName ("tools"/"people"/
+#                                   "organizations" en vez de las formas
+#                                   en singular que trae kbw-core)
+#    2. alias de encabezado ...... "## Transcript" sobre kbw:hasRawCapture
+#    3. campos de frontmatter ..... youtube_id, recency_rank
+#
+#  Es DESCARTABLE: quítalo y el bundle se sigue proyectando, solo que
+#  las entidades quedan sin subtipo, "## Transcript" produce únicamente
+#  el okf:linksTo genérico, y esos dos campos caen a okf:extraField.
+#################################################################
+
+<https://w3id.org/kbw/profile/sec2john>
+    a                             owl:Ontology ;
+    dcterms:title                 "Perfil KBW — sec2john (Linux, bash, hacking ético)"@es ;
+    dcterms:description           "Perfil que especializa la capa KBW para examples/sec2john-kb: 129 vídeos del canal @sec2john sobre Linux, bash y CTFs, sintetizados en conceptos y entidades."@es ;
+    vann:preferredNamespacePrefix "kbs" ;
+    vann:preferredNamespaceUri    "https://w3id.org/kbw/profile/sec2john#" ;
+    owl:versionInfo               "1.0.0" ;
+    owl:imports                   <https://w3id.org/kbw/ns> .
+
+#################################################################
+#  1. Alias de subtipo
+#
+#  El bundle escribe `subtype: "tools"` / `"people"` / "organizations"`
+#  (el nombre del directorio, en plural), no las formas en singular que
+#  kbw:Tool / kbw:Person / kbw:Organization ya declaran. kbw:subtypeName
+#  no es funcional: añadir un valor más sobre la misma clase no pisa el
+#  que trae el núcleo, solo lo complementa.
+#################################################################
+
+kbw:Tool         kbw:subtypeName "tools" .
+kbw:Person       kbw:subtypeName "people" .
+kbw:Organization kbw:subtypeName "organizations" .
+
+#################################################################
+#  2. Alias de encabezado sobre una propiedad existente
+#
+#  Toda página de fuente termina en "## Transcript" con un enlace a su
+#  transcripción cruda: exactamente lo que kbw:hasRawCapture ya expresa
+#  a partir de la clave `raw` del frontmatter. Sin este alias el enlace
+#  se proyecta igual (okf:linksTo genérico), pero sin el tipado.
+#################################################################
+
+kbw:hasRawCapture kbw:sectionHeading "Transcript" .
+
+#################################################################
+#  3. Campos de frontmatter propios del dominio
+#
+#  Ambos son señales del vídeo (el tema, kbw:SourceWork), no del
+#  documento que lo resume: por eso no anotan subjectLevel y heredan
+#  el "topic" por defecto.
+#################################################################
+
+kbs:youtubeId a owl:DatatypeProperty ;
+    rdfs:label   "id de YouTube"@es ;
+    rdfs:domain  kbw:SourceWork ; rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    kbw:frontmatterKey "youtube_id" .
+
+kbs:recencyRank a owl:DatatypeProperty ;
+    rdfs:label   "posición por antigüedad"@es ;
+    rdfs:comment "Posición del vídeo en la serie completa del canal ordenada de más a menos reciente (1 = el más reciente; 129 = el primero publicado). Señal de frescura relativa, análoga a kbr:citationCount: comparable por orden, jamás como puntuación de calidad."@es ;
+    rdfs:domain  kbw:SourceWork ; rdfs:range xsd:integer ;
+    kbw:frontmatterKey "recency_rank" .
+
+#################################################################
+#  Deliberadamente sin mapear
+#
+#  `videos:` (concept/entity) — lista de slugs SIN ruta ("chroot" no
+#  "../sources/chroot.md"), y el lifter resuelve frontmatterKey como
+#  ruta relativa al propio documento: bajo `concepts/`, un slug de
+#  `sources/` nunca resolvería, y aliasarlo aquí solo añadiría un aviso
+#  por cada entrada. La misma procedencia ya llega, resuelta y tipada,
+#  por la sección "## Sources" que toda página de concepto/entidad trae.
+#  El campo se conserva igualmente vía okf:extraField (round-trip).
+#
+#  `slug` — kbw-core.ttl no la declara y el propio lifter la excluye a
+#  propósito de los campos no reconocidos (CORE_KEYS): es redundante con
+#  la ruta del fichero, que ya es la identidad del documento.
+#################################################################
