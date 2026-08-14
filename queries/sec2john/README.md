@@ -1,6 +1,6 @@
 # Consultas de ejemplo — sec2john
 
-Ocho consultas SPARQL sobre `examples/sec2john-kb`, en el mismo espíritu que
+Diez consultas SPARQL sobre `examples/sec2john-kb`, en el mismo espíritu que
 las de `queries/` para `research-bundle`: cada una es una pregunta que el
 markdown solo no responde sin abrir decenas de páginas a mano.
 
@@ -21,6 +21,25 @@ python tools/okf_query.py examples/sec2john-kb.ttl queries/sec2john/*.rq
 | `06-personas-y-organizaciones.rq` | Catálogo corto de personas/organizaciones citadas. |
 | `07-puentes-ocultos.rq` | Pares de conceptos sin `## Related` entre sí que comparten herramienta. |
 | `08-distros-mas-citadas.rq` | Cuántos vídeos cubren cada organización de tipo distro. |
+| `09-temas-mas-tratados.rq` | Qué etiquetas dominan, en vídeos y en conceptos. |
+| `10-series-del-canal.rq` | Los 129 vídeos agrupados por serie, derivando la serie del título. |
+
+## Hallazgo: el tema más tratado
+
+`09` y `10` responden juntas, y por separado engañan. La etiqueta más frecuente
+en vídeos es `cmdchallenge` (39), pero es un **formato**: sus retos enseñan awk,
+find, grep y expansión de shell, no "cmdchallenge". La materia dominante es
+**bash y la línea de comandos** — 25 vídeos etiquetados, y sobre todo **72
+conceptos**, casi el triple que la siguiente (`kernel`, 25).
+
+Sumando las series shell-céntricas (CmdChallenge 39 + `#! Bash` 18 + comandos
+exprés 13) salen **70 de 129 vídeos, el 54 % del canal**. El segundo bloque, ya
+lejos, es arranque e internals: kernel 25, systemd 14, GRUB 10, boot 10, UEFI 9.
+
+La comparación entre las dos columnas de `09` dice algo que ninguna sola diría:
+15 vídeos de directorios producen 20 conceptos (uno por directorio, sin
+solaparse) y 25 de bash producen 72. Vídeos altos con conceptos bajos = serie
+repetitiva; al revés = tema denso tratado pocas veces.
 
 ## Hallazgo: la distro preferida de sec2john
 

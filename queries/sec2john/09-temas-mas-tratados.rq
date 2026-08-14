@@ -1,0 +1,30 @@
+# ¿De qué habla más el canal? Cada etiqueta, con cuántos vídeos la llevan y
+# cuántos conceptos han acabado bajo ella.
+#
+# Las dos columnas miden cosas distintas y por eso van juntas: los vídeos dicen
+# cuántas veces se ha vuelto sobre el tema; los conceptos, cuánta materia
+# distinta ha salido de ahí. Quince vídeos de directorios producen veinte
+# conceptos (uno por directorio, sin solaparse); veinticinco de bash producen
+# setenta y dos, porque la sintaxis se reutiliza y se enlaza consigo misma. Una
+# etiqueta alta en vídeos y baja en conceptos es una serie repetitiva; alta en
+# conceptos y baja en vídeos, un tema denso tratado pocas veces.
+#
+# En markdown esto es un grep por `tags:` y contar a mano sobre 658 páginas.
+#
+# Cuidado al leer el resultado: `cmdchallenge` sale la primera en vídeos y es
+# un FORMATO, no una materia. Su contenido real se reparte entre awk, find,
+# grep y expansión de shell. Para separar formato de materia,
+# ver 10-series-del-canal.rq.
+
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?tema (COUNT(DISTINCT ?video) AS ?videos) (COUNT(DISTINCT ?concepto) AS ?conceptos)
+WHERE {
+    { ?video okf:frontmatterType "source" ; dcat:keyword ?tema }
+    UNION
+    { ?concepto okf:frontmatterType "concept" ; dcat:keyword ?tema }
+}
+GROUP BY ?tema
+ORDER BY DESC(?conceptos) DESC(?videos) ?tema
+LIMIT 25
