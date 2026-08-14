@@ -1,0 +1,38 @@
+# El vecindario tipado de un tema: qué prerrequisitos, contrastes y
+# herramientas cuelgan de él, en las dos direcciones, con una sola consulta.
+#
+# En examples/sec2john-kb no hay "## Prerequisites" ni "## Builds on": la wiki
+# es plana, todo cuelga de "## Related" y "## Tools". Aun así la ganancia es
+# la misma que en el perfil de investigación: en markdown hay que abrir
+# concepts/chroot.md y leer los encabezados a ojo; aquí la relación viene
+# tipada y con su inversa ya resuelta.
+#
+# Cambia el filtro por el tema que te interese.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?direccion ?relacion ?vecino ?definicion
+WHERE {
+    ?pagina okf:conceptId "concepts/chroot" ;
+            foaf:primaryTopic ?tema .
+
+    {
+        ?tema ?p ?vecinoTema .
+        BIND("saliente" AS ?direccion)
+    } UNION {
+        ?vecinoTema ?p ?tema .
+        BIND("entrante" AS ?direccion)
+    }
+
+    ?p rdfs:subPropertyOf* kbw:topicallyRelatedTo .
+    FILTER (?p != kbw:topicallyRelatedTo)
+    ?p rdfs:label ?relacion .
+
+    ?vecinoTema skos:prefLabel ?vecino .
+    OPTIONAL { ?vecinoTema skos:definition ?definicion }
+}
+ORDER BY ?direccion ?relacion

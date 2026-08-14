@@ -1,0 +1,22 @@
+# Cuántos vídeos hablan de cada organización de tipo "distro" -señal
+# estructural de cuánto peso tiene en la wiki-, para contrastar contra el
+# juicio explícito del propio autor sobre cuál prefiere.
+#
+# "Cuánto se cita" no es kbw:citesSource (eso conecta página->fuente): la
+# entidad la CUBRE una fuente, vía "## Entities", que es kbw:coversTopic en
+# dirección fuente->tema. Hay que recorrerla al revés desde la entidad.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?organizacion ?descripcion (COUNT(DISTINCT ?fuenteDoc) AS ?videos_que_la_cubren)
+WHERE {
+    ?doc a kbw:EntityPage ; foaf:primaryTopic ?tema .
+    ?tema a kbw:Organization ;
+          skos:prefLabel ?organizacion ;
+          skos:definition ?descripcion .
+    OPTIONAL { ?fuenteDoc kbw:coversTopic ?tema }
+}
+GROUP BY ?organizacion ?descripcion
+ORDER BY DESC(?videos_que_la_cubren)

@@ -1,0 +1,39 @@
+# Qué enseña un vídeo, de un vistazo: los conceptos y entidades que cubre, su
+# transcripción cruda y sus metadatos propios del dominio (id de YouTube,
+# posición por antigüedad). Las tres últimas señales solo existen porque
+# ontology/profile-sec2john.ttl las declara: sin el perfil, youtube_id y
+# recency_rank caerían en okf:extraField, sin tipar.
+#
+# Cambia el filtro por el slug de la fuente que te interese.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX kbs:  <https://w3id.org/kbw/profile/sec2john#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?dato ?valor
+WHERE {
+    ?fuenteDoc okf:conceptId "sources/01-comando-man" ;
+               foaf:primaryTopic ?fuenteTema .
+
+    {
+        ?fuenteDoc kbw:coversTopic ?t .
+        ?t skos:prefLabel ?nombre .
+        BIND(IF(EXISTS { ?t a kbw:Idea }, "concepto cubierto", "entidad cubierta") AS ?dato)
+        BIND(?nombre AS ?valor)
+    } UNION {
+        ?fuenteDoc kbw:hasRawCapture ?raw .
+        BIND("transcripción" AS ?dato)
+        BIND(STR(?raw) AS ?valor)
+    } UNION {
+        ?fuenteTema kbs:youtubeId ?yid .
+        BIND("id de YouTube" AS ?dato)
+        BIND(?yid AS ?valor)
+    } UNION {
+        ?fuenteTema kbs:recencyRank ?rank .
+        BIND("posición por antigüedad" AS ?dato)
+        BIND(STR(?rank) AS ?valor)
+    }
+}
+ORDER BY ?dato ?valor

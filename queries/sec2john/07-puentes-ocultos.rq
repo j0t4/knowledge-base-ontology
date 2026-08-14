@@ -1,0 +1,45 @@
+# Puentes ocultos: pares de conceptos que NUNCA se enlazan bajo "## Related"
+# (en ninguna de las dos direcciones) pero que comparten una herramienta bajo
+# "## Tools" — es decir, la wiki los trata como ajenos entre sí aunque en la
+# práctica se apoyan en lo mismo. Para cada puente se trae el vídeo más
+# reciente (kbs:recencyRank) que enseña esa herramienta, como evidencia.
+#
+# Es la pregunta que ni grep ni la lectura humana de 400 páginas de concepto
+# responden razonablemente: cruza kbw:implementedBy consigo mismo, excluye por
+# partida doble la reciprocidad de kbw:relatedTo, y resuelve un "más reciente
+# por herramienta" con una subconsulta de agregación.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX kbs:     <https://w3id.org/kbw/profile/sec2john#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?conceptoA ?conceptoB ?herramienta ?fuenteMasReciente ?posicion
+WHERE {
+    ?a kbw:implementedBy ?herramientaTema .
+    ?b kbw:implementedBy ?herramientaTema .
+    FILTER (?a != ?b)
+    FILTER (STR(?a) < STR(?b))                    # cada par una sola vez
+    FILTER NOT EXISTS { ?a kbw:relatedTo ?b }
+    FILTER NOT EXISTS { ?b kbw:relatedTo ?a }      # relatedTo es simétrica de dominio,
+                                                    # no de asersión: se comprueban las dos
+
+    ?a skos:prefLabel ?conceptoA .
+    ?b skos:prefLabel ?conceptoB .
+    ?herramientaTema skos:prefLabel ?herramienta .
+
+    {
+        SELECT ?herramientaTema (MIN(?rank) AS ?posicion)
+        WHERE {
+            ?herramientaTema kbw:describedByPage/kbw:citesSource/foaf:primaryTopic/kbs:recencyRank ?rank .
+        }
+        GROUP BY ?herramientaTema
+    }
+
+    ?herramientaTema kbw:describedByPage/kbw:citesSource ?fuenteDoc .
+    ?fuenteDoc foaf:primaryTopic/kbs:recencyRank ?posicion ;
+               dcterms:title ?fuenteMasReciente .
+}
+ORDER BY ?posicion ?conceptoA ?conceptoB
+LIMIT 40

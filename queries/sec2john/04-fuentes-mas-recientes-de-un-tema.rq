@@ -1,0 +1,24 @@
+# Un mismo tema se enseña en vídeos de años distintos: ¿cuál es la explicación
+# más reciente? kbs:recencyRank (1 = el vídeo más nuevo del canal, 129 = el
+# más viejo) es justo la señal que permite responder sin comparar fechas ISO
+# a mano en 129 páginas de fuente.
+#
+# Cambia el filtro por el tema que te interese.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX okf:     <https://w3id.org/okf/ns#>
+PREFIX kbs:     <https://w3id.org/kbw/profile/sec2john#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?fuente ?publicada ?posicion ?youtube_id
+WHERE {
+    ?temaDoc okf:conceptId "concepts/chroot" .
+    ?temaDoc kbw:citesSource ?fuenteDoc .
+    ?fuenteDoc dcterms:title ?fuente ;
+               foaf:primaryTopic ?fuenteTema .
+    OPTIONAL { ?fuenteTema kbw:publishedOn ?publicada }
+    OPTIONAL { ?fuenteTema kbs:recencyRank ?posicion }
+    OPTIONAL { ?fuenteTema kbs:youtubeId ?youtube_id }
+}
+ORDER BY ?posicion

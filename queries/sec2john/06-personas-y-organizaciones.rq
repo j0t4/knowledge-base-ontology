@@ -1,0 +1,26 @@
+# Quién aparece en la base de conocimiento, más allá de las herramientas: el
+# puñado de personas y organizaciones citadas, y en qué vídeos. Un catálogo
+# corto (frente a los cientos de tools/) que sirve de comprobación rápida de
+# que subject/subtypeName resolvió bien "people"/"organizations" en plural,
+# la forma que usa este bundle en vez de la que trae kbw-core.ttl.
+
+PREFIX kbw:     <https://w3id.org/kbw/ns#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?tipo ?nombre ?descripcion (GROUP_CONCAT(DISTINCT ?fuente; separator=", ") AS ?citada_en)
+WHERE {
+    ?doc a kbw:EntityPage ; foaf:primaryTopic ?tema .
+    ?tema a ?clase .
+    FILTER (?clase IN (kbw:Person, kbw:Organization))
+    BIND(IF(?clase = kbw:Person, "persona", "organización") AS ?tipo)
+    ?tema skos:prefLabel ?nombre .
+    OPTIONAL { ?tema skos:definition ?descripcion }
+    OPTIONAL {
+        ?doc kbw:citesSource ?fuenteDoc .
+        ?fuenteDoc dcterms:title ?fuente .
+    }
+}
+GROUP BY ?tipo ?nombre ?descripcion
+ORDER BY ?tipo ?nombre

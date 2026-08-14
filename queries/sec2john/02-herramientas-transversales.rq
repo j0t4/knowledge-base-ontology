@@ -1,0 +1,18 @@
+# Qué herramientas son tejido conjuntivo: aparecen bajo "## Tools" en más
+# conceptos distintos, es decir, sostienen en la práctica más de una técnica.
+#
+# En markdown esto exige abrir cada entities/tools/*.md y contar a mano cuántas
+# páginas de concepto lo citan de vuelta (la reciprocidad del patrón lo
+# garantiza, pero no lo cuenta). Aquí es agregar sobre kbw:implementedBy, la
+# propiedad que "## Tools" produce.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?herramienta (COUNT(DISTINCT ?temaConcepto) AS ?conceptos_que_la_usan)
+WHERE {
+    ?temaConcepto kbw:implementedBy ?temaHerramienta .
+    ?temaHerramienta skos:prefLabel ?herramienta .
+}
+GROUP BY ?herramienta
+ORDER BY DESC(?conceptos_que_la_usan) ?herramienta

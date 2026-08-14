@@ -1,0 +1,21 @@
+# Conceptos enseñados en muchos vídeos pero sin ninguna herramienta asociada
+# bajo "## Tools": teoría bien cubierta que todavía no aterriza en la
+# práctica. Es una pista de dónde falta una página de entidad, ordenada por
+# cuántas fuentes ya hablan del tema sin que ninguna quede enlazada como
+# implementación.
+
+PREFIX kbw:  <https://w3id.org/kbw/ns#>
+PREFIX okf:  <https://w3id.org/okf/ns#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?concepto (COUNT(DISTINCT ?fuenteDoc) AS ?fuentes)
+WHERE {
+    ?doc a kbw:ConceptPage ;
+         foaf:primaryTopic ?tema .
+    ?tema skos:prefLabel ?concepto .
+    FILTER NOT EXISTS { ?tema kbw:implementedBy ?cualquiera }
+    OPTIONAL { ?doc kbw:citesSource ?fuenteDoc }
+}
+GROUP BY ?concepto
+ORDER BY DESC(?fuentes) ?concepto
