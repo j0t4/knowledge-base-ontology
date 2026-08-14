@@ -1,8 +1,8 @@
 __pycache__/
 *.pyc
 
-# ajustes locales del agente
-.claude/settings.local.json
+# estado local del agente
+.claude/
 
 # proyecciones RDF regenerables
 *.ttl.out
